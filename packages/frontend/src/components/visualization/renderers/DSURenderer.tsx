@@ -170,7 +170,7 @@ export default function DSURenderer({ config, steps, currentIndex, isSeek }: Ren
 
   const nodeList = Object.values(nodes);
   if (nodeList.length === 0) {
-    return <div style={{ color: '#9CA3AF', fontFamily: 'monospace', fontSize: 13 }}>No DSU data</div>;
+    return <div style={{ color: '#9CA3AF', fontFamily: "'JetBrains Mono', monospace", fontSize: 13 }}>No DSU data</div>;
   }
 
   const xs = nodeList.map(n => nodeLayout[n.id]?.x ?? 0);
@@ -211,7 +211,7 @@ export default function DSURenderer({ config, steps, currentIndex, isSeek }: Ren
               y1={fromPos.y + offsetY + NODE_SIZE / 2}
               x2={toPos.x + offsetX + NODE_SIZE / 2}
               y2={toPos.y + offsetY + NODE_SIZE / 2}
-              color="#94A3B8"
+              color="hsl(var(--muted-foreground))"
               opacity={1}
               directed={true}
               instant={isSeek}
@@ -245,7 +245,7 @@ export default function DSURenderer({ config, steps, currentIndex, isSeek }: Ren
                 width: NODE_SIZE,
                 height: NODE_SIZE,
                 borderRadius: 6,
-                border: '2px solid #6366F1',
+                border: '2px solid hsl(var(--foreground))',
                 boxSizing: 'border-box',
                 pointerEvents: 'none',
                 zIndex: 2,

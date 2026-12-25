@@ -130,6 +130,7 @@ src/
 │   ├── contest-status.ts        # getContestStatus() — runtime status derivation
 │   ├── contest-helpers.ts       # selectRandomProblems(), sendContestInvites(), scoring
 │   ├── judge0.ts                # Judge0 API wrapper (base64 encoding)
+│   ├── groq.ts                  # Shared Groq client for both agents
 │   ├── chatbot.ts               # LangChain main coaching agent
 │   ├── visualization-agent.ts   # LangChain visualization code generator
 │   └── problems.ts              # Problem data re-export
@@ -157,7 +158,7 @@ src/
                                     │
                     ┌───────────────┼───────────────┐
                     │               │               │
-              PostgreSQL       Judge0 CE      OpenAI API
+              PostgreSQL       Judge0 CE      Groq API  
               (Supabase)       (RapidAPI)     (LangChain)
 ```
 

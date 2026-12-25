@@ -1,3 +1,5 @@
+const CODE_FONT = ["JetBrains Mono", "ui-monospace", "SFMono-Regular", "Menlo", "Consolas", "monospace"];
+
 /** @type {import('tailwindcss').Config} */
 export default {
   content: [
@@ -7,6 +9,18 @@ export default {
   theme: {
     extend: {
       colors: {
+        brand: {
+          DEFAULT: "hsl(var(--brand))",
+          deep: "hsl(var(--brand-deep))",
+        },
+        // Status hues, deepened so the 300/400 steps stay readable on paper.
+        emerald: { 300: "#065f46", 400: "#047857" },
+        amber: { 300: "#92400e", 400: "#a34a07" },
+        yellow: { 400: "#8f5a06" },
+        red: { 400: "#b91c1c" },
+        blue: { 400: "#1d4ed8" },
+        purple: { 400: "#7e22ce" },
+        cyan: { 400: "#0e7490" },
         border: "hsl(var(--border))",
         input: "hsl(var(--input))",
         ring: "hsl(var(--ring))",
@@ -42,7 +56,12 @@ export default {
         },
       },
       fontFamily: {
-        mono: ["Monaspace Neon", "ui-monospace", "SFMono-Regular", "Menlo", "Monaco", "Consolas", "Liberation Mono", "Courier New", "monospace"],
+        sans: ["Outfit", "system-ui", "sans-serif"],
+        // Real code: editor, examples, test output. `mono` is the same face, so <pre> and <code> match.
+        code: CODE_FONT,
+        mono: CODE_FONT,
+        // Typewriter face for the landing, sign-in and onboarding copy only.
+        type: ["Libertinus Mono", "Monaspace Neon", "ui-monospace", "Menlo", "Courier New", "monospace"],
       },
       borderRadius: {
         lg: "var(--radius)",

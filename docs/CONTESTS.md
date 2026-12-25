@@ -90,9 +90,9 @@ Never stored in DB. Never cached.
 1. **Validate:** participant exists + contest is active
 2. **Find problem:** verify `problem_id` is in this contest's problem set
 3. **Run ALL test cases** via Judge0:
-   - Batch submit all test cases
-   - Poll for results
+   - `judgeCode()` in `packages/backend/src/lib/verdict.ts` (shared with `/api/judge`) runs every case; it stops early only on a compile error
    - All must pass for "Accepted"
+   - The response also carries `results`, one entry per case, which the workspace shows in `ResultsPanel`
 4. **Score by difficulty:**
    - easy = 100 points
    - medium = 200 points

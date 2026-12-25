@@ -103,7 +103,7 @@ export default function AnimatedElement({
         alignItems: 'center',
         justifyContent: 'center',
         borderRadius: 6,
-        fontFamily: 'monospace',
+        fontFamily: "'JetBrains Mono', monospace",
         fontWeight: 600,
         fontSize: size < 40 ? 11 : 14,
         border: groupColor ? `2px solid ${groupColor}` : '1px solid hsl(var(--border))',

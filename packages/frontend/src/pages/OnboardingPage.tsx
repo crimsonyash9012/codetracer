@@ -2,6 +2,8 @@ import { useState, useEffect, useRef } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useAuth } from '../contexts/AuthContext';
 import { api, API_BASE_URL } from '../lib/api-client';
+import { Chevrons } from '../components/effects/Chevrons';
+import { CodeField } from '../components/effects/CodeField';
 import {
   Dices,
   Eye,
@@ -176,56 +178,56 @@ export function OnboardingPage() {
       id: 'btn-randomize-all',
       label: 'All',
       desc: 'Randomize everything',
-      icon: <Dices className="w-4 h-4" />,
+      icon: <Dices className="h-5 w-5" />,
       action: randomizeAll,
     },
     {
       id: 'btn-randomize-eyes',
       label: 'Eyes',
       desc: 'Randomize eyes',
-      icon: <Eye className="w-4 h-4" />,
+      icon: <Eye className="h-5 w-5" />,
       action: () => setEyes(randomFrom(EYES_OPTIONS)),
     },
     {
       id: 'btn-randomize-face',
       label: 'Face',
       desc: 'Randomize face shape',
-      icon: <Square className="w-4 h-4" />,
+      icon: <Square className="h-5 w-5" />,
       action: () => setFace(randomFrom(FACE_OPTIONS)),
     },
     {
       id: 'btn-randomize-mouth',
       label: 'Mouth',
       desc: 'Randomize mouth',
-      icon: <SmilePlus className="w-4 h-4" />,
+      icon: <SmilePlus className="h-5 w-5" />,
       action: () => setMouth(randomFrom(MOUTH_OPTIONS)),
     },
     {
       id: 'btn-randomize-sides',
       label: 'Sides',
       desc: 'Randomize side accessories',
-      icon: <Radio className="w-4 h-4" />,
+      icon: <Radio className="h-5 w-5" />,
       action: () => setSides(randomFrom(SIDES_OPTIONS)),
     },
     {
       id: 'btn-randomize-top',
       label: 'Top',
       desc: 'Randomize top attachment',
-      icon: <Antenna className="w-4 h-4" />,
+      icon: <Antenna className="h-5 w-5" />,
       action: () => setTop(randomFrom(TOP_OPTIONS)),
     },
     {
       id: 'btn-randomize-texture',
       label: 'Skin',
       desc: 'Randomize body texture',
-      icon: <Layers className="w-4 h-4" />,
+      icon: <Layers className="h-5 w-5" />,
       action: () => setTexture(randomFrom(TEXTURE_OPTIONS)),
     },
     {
       id: 'btn-randomize-color',
       label: 'Color',
       desc: 'Randomize base color',
-      icon: <Palette className="w-4 h-4" />,
+      icon: <Palette className="h-5 w-5" />,
       action: () => setBaseColor(randomFrom(BASE_COLORS)),
     },
   ];
@@ -281,29 +283,43 @@ export function OnboardingPage() {
 
   const isValid = usernameStatus === 'available' && name.trim().length > 0;
 
+  const usernameMalformed = username !== '' && !/^[a-zA-Z0-9_]{3,20}$/.test(username);
+  const usernameError = usernameStatus === 'taken';
+
+  const inputClass =
+    'h-12 w-full rounded-md border border-border bg-card px-4 font-type text-foreground transition-colors focus:border-primary focus:outline-none';
+
   return (
-    <div className="min-h-screen bg-background flex items-center justify-center p-4 font-mono">
-      <div className="w-full max-w-md bg-card border border-border rounded-lg p-8 shadow-xl">
-        <div className="text-center mb-8">
-          <h1 className="text-3xl font-bold text-emerald-400 mb-2">Welcome to codetracer</h1>
-          <p className="text-muted-foreground">Set up your profile to get started</p>
+    <main className="relative flex min-h-[calc(100svh-3.5rem-1px)] items-center overflow-hidden bg-brand px-4 py-10 md:px-8 lg:py-6">
+      <Chevrons />
+      <CodeField color="#fff6ee" maxOpacity={1} />
+
+      <div className="relative grid w-full items-center gap-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,32rem)] lg:gap-12">
+        <div className="text-primary-foreground">
+          <h1 className="display text-[clamp(2.8rem,min(6.2vw,14svh),8rem)]">
+            <span data-code-avoid className="block w-fit">Welcome to</span>
+            <span data-code-avoid className="block w-fit">codetracer</span>
+          </h1>
+          <p data-code-avoid className="mt-5 w-fit max-w-[24rem] text-pretty font-type text-[1.02rem] leading-relaxed">
+            Set up your profile to get started. Build a bot, pick a name, and go solve something.
+          </p>
         </div>
 
-        <form onSubmit={handleSubmit} className="space-y-6">
-          {/* Avatar Preview + Controls */}
-          <div className="flex flex-col items-center space-y-4">
-            {/* Avatar */}
-            <div
-              className="w-28 h-28 rounded-full overflow-hidden border-2 border-emerald-500/30 bg-muted"
-              dangerouslySetInnerHTML={{ __html: avatarSvg }}
-            />
-
-            {/* Randomise buttons */}
-            <div className="w-full">
-              <p className="text-xs text-muted-foreground text-center mb-2 uppercase tracking-widest">
-                Customize your bot
-              </p>
-              <div className="grid grid-cols-4 gap-2">
+        <form
+          onSubmit={handleSubmit}
+          data-code-avoid
+          className="w-full max-w-[32rem] rounded-md bg-background p-5 text-foreground sm:p-7 lg:justify-self-end"
+        >
+          {/* Avatar preview and controls */}
+          <fieldset>
+            <legend className="label-dot mb-4 text-primary">Customize your bot</legend>
+            <div className="flex flex-col items-center gap-5 sm:flex-row">
+              <div
+                className="h-32 w-32 shrink-0 overflow-hidden rounded-full bg-muted [&>svg]:h-full [&>svg]:w-full"
+                dangerouslySetInnerHTML={{ __html: avatarSvg }}
+              />
+              {/* 1px gaps over a border-coloured backing draw the hairlines */}
+              <div className="grid w-full grid-cols-4 gap-px overflow-hidden rounded-md border border-border bg-border">
                 {buttons.map((btn) => (
                   <button
                     key={btn.id}
@@ -311,21 +327,18 @@ export function OnboardingPage() {
                     type="button"
                     onClick={btn.action}
                     title={btn.desc}
-                    className="flex flex-col items-center gap-1 py-2 px-1 bg-muted hover:bg-zinc-700 border border-border hover:border-emerald-500/50 rounded transition-all group"
+                    className="flex h-16 flex-col items-center justify-center gap-1.5 bg-background text-primary transition-colors hover:bg-brand hover:text-primary-foreground focus-visible:-outline-offset-2"
                   >
-                    <span className="text-emerald-400 group-hover:scale-110 transition-transform">
-                      {btn.icon}
-                    </span>
-                    <span className="text-muted-foreground text-[10px] leading-none">{btn.label}</span>
+                    {btn.icon}
+                    <span className="label-dot !text-[0.8rem] !leading-none !tracking-normal">{btn.label}</span>
                   </button>
                 ))}
               </div>
             </div>
-          </div>
+          </fieldset>
 
-          {/* Name Field */}
-          <div>
-            <label htmlFor="name" className="block text-sm font-medium text-muted-foreground mb-2">
+          <div className="mt-6">
+            <label htmlFor="name" className="label-dot mb-2 block text-muted-foreground">
               Name
             </label>
             <input
@@ -333,14 +346,14 @@ export function OnboardingPage() {
               id="name"
               value={name}
               onChange={(e) => setName(e.target.value)}
-              className="w-full px-4 py-2 bg-muted border border-border rounded text-foreground focus:outline-none focus:border-emerald-500 transition-colors"
+              autoComplete="name"
+              className={inputClass}
               required
             />
           </div>
 
-          {/* Username Field */}
-          <div>
-            <label htmlFor="username" className="block text-sm font-medium text-muted-foreground mb-2">
+          <div className="mt-5">
+            <label htmlFor="username" className="label-dot mb-2 block text-muted-foreground">
               Username
             </label>
             <div className="relative">
@@ -349,39 +362,42 @@ export function OnboardingPage() {
                 id="username"
                 value={username}
                 onChange={(e) => setUsername(e.target.value)}
-                className="w-full px-4 py-2 pr-10 bg-muted border border-border rounded text-foreground focus:outline-none focus:border-emerald-500 transition-colors"
-                placeholder="3-20 characters, alphanumeric and _"
+                autoComplete="username"
+                autoCapitalize="none"
+                spellCheck={false}
+                aria-describedby="username-hint"
+                aria-invalid={usernameError || usernameMalformed}
+                className={`${inputClass} pr-11`}
                 required
               />
               <div className="absolute right-3 top-1/2 -translate-y-1/2">
-                {usernameStatus === 'checking' && (
-                  <Loader2 className="w-5 h-5 text-muted-foreground animate-spin" />
-                )}
-                {usernameStatus === 'available' && <Check className="w-5 h-5 text-primary" />}
-                {usernameStatus === 'taken' && <X className="w-5 h-5 text-red-500" />}
+                {usernameStatus === 'checking' && <Loader2 className="h-5 w-5 animate-spin text-muted-foreground" />}
+                {usernameStatus === 'available' && <Check className="h-5 w-5 text-emerald-400" />}
+                {usernameStatus === 'taken' && <X className="h-5 w-5 text-destructive" />}
               </div>
             </div>
-            {usernameStatus === 'taken' && (
-              <p className="text-sm text-red-400 mt-1">Username is already taken</p>
-            )}
-            {username && !/^[a-zA-Z0-9_]{3,20}$/.test(username) && (
-              <p className="text-sm text-muted-foreground mt-1">
-                Must be 3-20 characters, alphanumeric and underscore only
-              </p>
-            )}
+            {/* Always present, so the panel doesn't jump as the status changes */}
+            <p
+              id="username-hint"
+              aria-live="polite"
+              className={`mt-2 font-type text-sm leading-snug ${
+                usernameError || usernameMalformed ? 'text-destructive' : 'text-muted-foreground'
+              }`}
+            >
+              {usernameError ? 'Username is already taken' : '3-20 letters, numbers or underscores'}
+            </p>
           </div>
 
-          {/* Submit */}
           <button
             id="btn-complete-setup"
             type="submit"
             disabled={!isValid || submitting}
-            className="w-full py-3 bg-primary hover:bg-emerald-700 disabled:bg-zinc-700 disabled:text-muted-foreground text-white font-semibold rounded transition-colors disabled:cursor-not-allowed"
+            className="btn-pill mt-6 w-full !border-transparent bg-primary text-primary-foreground hover:bg-foreground disabled:cursor-not-allowed disabled:bg-accent disabled:text-muted-foreground"
           >
-            {submitting ? 'Setting up...' : 'Complete Setup'}
+            {submitting ? 'Setting up...' : 'Complete setup'}
           </button>
         </form>
       </div>
-    </div>
+    </main>
   );
 }

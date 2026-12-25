@@ -5,8 +5,8 @@
  * authenticated user data to socket.data for downstream handlers.
  *
  * The client must pass the JWT as:
- *   - auth.token (recommended — explicit handshake auth object)
- *   - OR the "auth-token" cookie forwarded by the browser
+ *   - the "auth-token" cookie forwarded by the browser
+ *   - OR auth.token (handshake auth object, for browsers that block the cookie)
  */
 
 import jwt from 'jsonwebtoken';
@@ -52,21 +52,17 @@ function parseCookies(cookieHeader: string | undefined): Record<string, string> 
  * Extract JWT token from socket handshake (auth object or cookies)
  */
 function extractToken(socket: Socket): string | null {
-  // Try explicit handshake auth first
+  // Cookie first, like the HTTP middleware; the handshake token covers browsers that block it
+  const cookies = parseCookies(socket.request.headers.cookie);
+  if (cookies['auth-token']) return cookies['auth-token'];
+
   const handshakeToken = socket.handshake.auth?.token;
   if (typeof handshakeToken === 'string' && handshakeToken.length > 0) {
     return handshakeToken;
   }
 
-  // Try auth header
   const authHeader = socket.handshake.headers.authorization;
-  if (authHeader?.startsWith('Bearer ')) {
-    return authHeader.slice(7);
-  }
-
-  // Try cookies
-  const cookies = parseCookies(socket.request.headers.cookie);
-  return cookies['auth-token'] || null;
+  return authHeader?.startsWith('Bearer ') ? authHeader.slice(7) : null;
 }
 
 // ---------------------------------------------------------------------------

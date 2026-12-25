@@ -3,39 +3,31 @@
 import { useState, useMemo, useCallback, useEffect } from "react";
 import { useAuth } from "../../contexts/AuthContext";
 import { Panel, Group } from "react-resizable-panels";
-import { Problem, ProblemContext, SubmissionResult } from "../../types";
+import { Problem, SubmissionResult } from "../../types";
 import { CodeEditor } from "../../components/editor/CodeEditor";
 import { ChatPanel } from "../../components/chat/ChatPanel";
+import { ProblemStatement } from "../../components/problems/ProblemStatement";
+import { ResultsPanel } from "../../components/problems/ResultsPanel";
 import { RecommendModal } from "../../components/problems/RecommendModal";
 import { ResizeHandle } from "../../components/ui/ResizeHandle";
 import { useJudge } from "../../hooks/useJudge";
 import { useSubmissions } from "../../hooks/useSubmissions";
 import { useFriends } from "../friends/FriendsContext";
 import { Share2 } from "lucide-react";
-import ReactMarkdown from "react-markdown";
 import { api } from "../../lib/api-client";
 
-
-const STATUS_LABELS: Record<number, { label: string; color: string }> = {
-  3: { label: "Accepted", color: "text-emerald-400" },
-  4: { label: "Wrong Answer", color: "text-red-400" },
-  5: { label: "Time Limit Exceeded", color: "text-amber-400" },
-  6: { label: "Compilation Error", color: "text-red-400" },
-  7: { label: "Runtime Error (SIGSEGV)", color: "text-red-400" },
-  9: { label: "Runtime Error (SIGFPE)", color: "text-red-400" },
-  11: { label: "Runtime Error (NZEC)", color: "text-red-400" },
-};
 
 export function ProblemWorkspace({ problem }: { problem: Problem }) {
   const { user } = useAuth();
   const [code, setCode] = useState(problem.starterCode);
   const [activeTab, setActiveTab] = useState<"description" | "chat">("description");
-  const [selectedTestCase, setSelectedTestCase] = useState(0);
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const [mode, setMode] = useState<"run" | "submit">("run");
   const [solvedStatus, setSolvedStatus] = useState<{ solved: boolean; solved_at: string | null } | null>(null);
   const [showRecommendModal, setShowRecommendModal] = useState(false);
+  const [judgedCode, setJudgedCode] = useState<string | null>(null);
   const judge = useJudge();
-  const { solvedProblems, recordSubmission } = useSubmissions();
+  const { recordSubmission } = useSubmissions();
   const { refreshFriends } = useFriends();
 
   const isAuthenticated = !!user;
@@ -83,27 +75,19 @@ export function ProblemWorkspace({ problem }: { problem: Problem }) {
     return judge.results.find((r) => !r.passed) ?? judge.results[0];
   }, [judge.results]);
 
-  const problemContext = useMemo<ProblemContext>(
-    () => ({
-      problemDescription: problem.description,
-      editorial: problem.editorial,
-      testCases: problem.testCases,
-      codeContext: code,
-      lastSubmissionResult: lastFailedResult,
-      previouslySolved: solvedProblems,
-    }),
-    [problem, code, lastFailedResult, solvedProblems]
-  );
-
   const handleRun = useCallback(() => {
     setIsSubmitting(false);
+    setMode("run");
     const exampleCases = problem.testCases.slice(0, problem.examples.length);
+    setJudgedCode(code);
     judge.submit(code, exampleCases, problem.judge0Limits);
   }, [code, problem, judge]);
 
   const handleSubmit = useCallback(() => {
     if (!isAuthenticated) return;
     setIsSubmitting(true);
+    setMode("submit");
+    setJudgedCode(code);
     judge.submit(code, problem.testCases, problem.judge0Limits);
   }, [code, problem, judge, isAuthenticated]);
 
@@ -119,7 +103,7 @@ export function ProblemWorkspace({ problem }: { problem: Problem }) {
           isAuthenticated
         });
 
-        const bestResult = judge.results[0]; // use first result for time/memory
+        const bestResult = judge.results.find((r) => !r.passed) ?? judge.results[0];
         await recordSubmission(problem.id, {
           problemId: problem.id,
           timestamp: new Date().toISOString(),
@@ -159,7 +143,7 @@ export function ProblemWorkspace({ problem }: { problem: Problem }) {
 
   return (
     <>
-      <div className="h-[calc(100vh-3.5rem)]">
+      <div className="h-[calc(100vh-3.5rem-1px)]">
         <Group orientation="horizontal">
           {/* LEFT PANEL - Description / Chat */}
           <Panel defaultSize="45%" minSize="20%" maxSize="70%">
@@ -168,8 +152,8 @@ export function ProblemWorkspace({ problem }: { problem: Problem }) {
               <div className="flex border-b border-border">
                 <button
                   onClick={() => setActiveTab("description")}
-                  className={`px-4 py-2.5 font-mono text-xs font-medium transition-colors ${activeTab === "description"
-                    ? "border-b-2 border-emerald-500 text-emerald-400"
+                  className={`px-4 py-2.5 text-sm font-medium transition-colors ${activeTab === "description"
+                    ? "border-b-2 border-primary text-primary"
                     : "text-muted-foreground hover:text-muted-foreground"
                     }`}
                 >
@@ -177,8 +161,8 @@ export function ProblemWorkspace({ problem }: { problem: Problem }) {
                 </button>
                   <button
                     onClick={() => setActiveTab("chat")}
-                    className={`px-4 py-2.5 font-mono text-xs font-medium transition-colors ${activeTab === "chat"
-                      ? "border-b-2 border-emerald-500 text-emerald-400"
+                    className={`px-4 py-2.5 text-sm font-medium transition-colors ${activeTab === "chat"
+                      ? "border-b-2 border-primary text-primary"
                       : "text-muted-foreground hover:text-muted-foreground"
                       }`}
                   >
@@ -200,7 +184,9 @@ export function ProblemWorkspace({ problem }: { problem: Problem }) {
                 <div className="flex-1 overflow-hidden">
                   <ChatPanel
                     problemId={problem.id}
-                    problemContext={problemContext}
+                    code={code}
+                    lastSubmissionResult={lastFailedResult}
+                    codeChangedSinceRun={judgedCode !== null && judgedCode !== code}
                     isAuthenticated={isAuthenticated}
                   />
                 </div>
@@ -224,79 +210,16 @@ export function ProblemWorkspace({ problem }: { problem: Problem }) {
 
               {/* Bottom panel: test results */}
               <Panel defaultSize="35%" minSize="10%" maxSize="70%">
-                <div className="flex h-full flex-col border-t border-border">
-                  {/* Action buttons */}
-                  <div className="flex items-center gap-2 border-b border-border px-3 py-2">
-                    <button
-                      onClick={handleRun}
-                      disabled={judge.loading}
-                      className="rounded-md border border-zinc-600 px-4 py-1.5 font-mono text-xs text-muted-foreground transition-colors hover:bg-muted disabled:opacity-50"
-                    >
-                      {judge.loading ? "Running..." : "Run"}
-                    </button>
-                    <button
-                      onClick={handleSubmit}
-                      disabled={judge.loading || !isAuthenticated}
-                      className="rounded-md bg-primary px-4 py-1.5 font-mono text-xs font-medium text-white transition-colors hover:bg-primary disabled:opacity-50"
-                      title={!isAuthenticated ? "Sign in to submit" : undefined}
-                    >
-                      {judge.loading ? "Judging..." : "Submit"}
-                    </button>
-                    {judge.allPassed === true && (
-                      <span className="ml-2 font-mono text-xs text-emerald-400">
-                        All test cases passed!
-                      </span>
-                    )}
-                    {judge.allPassed === false && (
-                      <span className="ml-2 font-mono text-xs text-red-400">
-                        Some test cases failed.
-                      </span>
-                    )}
-                    {judge.error && (
-                      <span className="ml-2 font-mono text-xs text-red-400">
-                        {judge.error}
-                      </span>
-                    )}
-                  </div>
-
-                  {/* Test case tabs + output */}
-                  <div className="flex-1 overflow-y-auto">
-                    {judge.results.length > 0 ? (
-                      <div>
-                        {/* Test case tabs */}
-                        <div className="flex gap-1 border-b border-border px-3 py-1">
-                          {judge.results.map((r, i) => (
-                            <button
-                              key={i}
-                              onClick={() => setSelectedTestCase(i)}
-                              className={`rounded px-2 py-1 font-mono text-xs transition-colors ${selectedTestCase === i
-                                ? "bg-zinc-700 text-foreground"
-                                : "text-muted-foreground hover:text-muted-foreground"
-                                }`}
-                            >
-                              <span
-                                className={`mr-1 inline-block h-2 w-2 rounded-full ${r.passed ? "bg-emerald-400" : "bg-red-400"
-                                  }`}
-                              />
-                              Case {i + 1}
-                            </button>
-                          ))}
-                        </div>
-
-                        {/* Selected result */}
-                        {judge.results[selectedTestCase] && (
-                          <TestCaseResult result={judge.results[selectedTestCase]} />
-                        )}
-                      </div>
-                    ) : (
-                      <div className="flex h-full items-center justify-center">
-                        <p className="font-mono text-xs text-zinc-600">
-                          Run or submit to see results.
-                        </p>
-                      </div>
-                    )}
-                  </div>
-                </div>
+                <ResultsPanel
+                  problem={problem}
+                  results={judge.results}
+                  mode={mode}
+                  loading={judge.loading}
+                  error={judge.error}
+                  onRun={handleRun}
+                  onSubmit={handleSubmit}
+                  submitBlocked={isAuthenticated ? undefined : "Sign in to submit"}
+                />
               </Panel>
             </Group>
           </Panel>
@@ -338,7 +261,7 @@ function ProblemDescription({
       <div>
         <div className="flex items-center justify-between">
           <div className="flex items-center gap-3">
-            <h1 className="font-mono text-xl font-bold text-foreground">
+            <h1 className="text-2xl font-semibold tracking-tight text-foreground">
               {problem.title}
             </h1>
             {solvedStatus?.solved && (
@@ -346,7 +269,7 @@ function ProblemDescription({
                 className="flex items-center gap-1 rounded-md border border-emerald-500/30 bg-primary/10 px-2 py-1"
                 title={`You solved this problem on ${new Date(solvedStatus.solved_at!).toLocaleDateString("en-US", { month: "long", day: "numeric", year: "numeric" })}`}
               >
-                <span className="font-mono text-xs font-medium text-emerald-400">
+                <span className="text-sm font-medium text-emerald-400">
                   Solved ✅
                 </span>
               </div>
@@ -355,7 +278,7 @@ function ProblemDescription({
           {isAuthenticated && (
             <button
               onClick={onRecommend}
-              className="flex items-center gap-2 rounded-md border border-border bg-muted/50 px-3 py-1.5 font-mono text-xs text-muted-foreground transition-colors hover:border-emerald-500/30 hover:bg-primary/10 hover:text-emerald-400"
+              className="flex items-center gap-2 rounded-md border border-border bg-muted/50 px-3 py-1.5 text-sm text-muted-foreground transition-colors hover:border-primary/30 hover:bg-primary/10 hover:text-primary"
               title="Recommend to a friend"
             >
               <Share2 size={14} />
@@ -363,7 +286,7 @@ function ProblemDescription({
             </button>
           )}
         </div>
-        <span className={`font-mono text-sm font-medium ${difficultyColor}`}>
+        <span className={`text-sm font-medium ${difficultyColor}`}>
           {problem.difficulty}
         </span>
         {!problem.id.startsWith('sp-') && (
@@ -371,7 +294,7 @@ function ProblemDescription({
             {problem.tags.map((tag) => (
               <span
                 key={tag}
-                className="rounded-full bg-muted px-2 py-0.5 font-mono text-xs text-muted-foreground"
+                className="rounded-full bg-muted px-2 py-0.5 text-sm text-muted-foreground"
               >
                 {tag}
               </span>
@@ -380,134 +303,7 @@ function ProblemDescription({
         )}
       </div>
 
-      <div className="font-mono text-sm leading-relaxed text-muted-foreground">
-        <ReactMarkdown
-          components={{
-            p: ({ children }) => <p className="mb-2 last:mb-0">{children}</p>,
-            strong: ({ children }) => <strong className="font-semibold">{children}</strong>,
-            code: ({ children }) => <code className="rounded bg-muted px-1 py-0.5 text-xs text-foreground">{children}</code>,
-            ul: ({ children }) => <ul className="my-1 space-y-0.5 list-disc pl-4">{children}</ul>,
-            li: ({ children }) => <li>{children}</li>,
-          }}
-        >
-          {problem.description}
-        </ReactMarkdown>
-      </div>
-
-      <div>
-        <h3 className="mb-2 font-mono text-sm font-medium text-foreground">
-          Constraints
-        </h3>
-        <ul className="space-y-1">
-          {problem.constraints.map((c, i) => (
-            <li key={i} className="font-mono text-xs text-muted-foreground">
-              &bull; {c}
-            </li>
-          ))}
-        </ul>
-      </div>
-
-      <div className="space-y-3">
-        <h3 className="font-mono text-sm font-medium text-foreground">
-          Examples
-        </h3>
-        {problem.examples.map((ex, i) => (
-          <div
-            key={i}
-            className="rounded-md border border-border bg-card/50 p-3"
-          >
-            <div className="mb-1 font-mono text-xs text-muted-foreground">
-              Example {i + 1}
-            </div>
-            <div className="space-y-1">
-              <p className="font-mono text-xs text-muted-foreground">
-                <span className="text-muted-foreground">Input: </span>
-                {ex.input}
-              </p>
-              <p className="font-mono text-xs text-muted-foreground">
-                <span className="text-muted-foreground">Output: </span>
-                {ex.output}
-              </p>
-              {ex.explanation && (
-                <p className="font-mono text-xs text-muted-foreground">
-                  {ex.explanation}
-                </p>
-              )}
-            </div>
-          </div>
-        ))}
-      </div>
-    </div>
-  );
-}
-
-function TestCaseResult({ result }: { result: SubmissionResult }) {
-  const statusInfo = STATUS_LABELS[result.status.id] ?? {
-    label: result.status.description,
-    color: "text-muted-foreground",
-  };
-
-  return (
-    <div className="p-3 space-y-2">
-      <div className="flex items-center gap-3">
-        <span className={`font-mono text-sm font-medium ${statusInfo.color}`}>
-          {statusInfo.label}
-        </span>
-        {result.time && (
-          <span className="font-mono text-xs text-muted-foreground">
-            {result.time}s
-          </span>
-        )}
-        {result.memory && (
-          <span className="font-mono text-xs text-muted-foreground">
-            {(result.memory / 1024).toFixed(1)} MB
-          </span>
-        )}
-      </div>
-
-      <div className="grid grid-cols-2 gap-2">
-        <div>
-          <p className="mb-1 font-mono text-xs text-muted-foreground">Input</p>
-          <pre className="rounded border border-border bg-card p-2 font-mono text-xs text-muted-foreground">
-            {result.input}
-          </pre>
-        </div>
-        <div>
-          <p className="mb-1 font-mono text-xs text-muted-foreground">Expected</p>
-          <pre className="rounded border border-border bg-card p-2 font-mono text-xs text-muted-foreground">
-            {result.expectedOutput}
-          </pre>
-        </div>
-      </div>
-
-      {result.stdout && (
-        <div>
-          <p className="mb-1 font-mono text-xs text-muted-foreground">Your Output</p>
-          <pre className="rounded border border-border bg-card p-2 font-mono text-xs text-muted-foreground">
-            {result.stdout.trim()}
-          </pre>
-        </div>
-      )}
-
-      {result.compile_output && (
-        <div>
-          <p className="mb-1 font-mono text-xs text-muted-foreground">
-            Compiler Output
-          </p>
-          <pre className="rounded border border-border bg-card p-2 font-mono text-xs text-red-400">
-            {result.compile_output}
-          </pre>
-        </div>
-      )}
-
-      {result.stderr && (
-        <div>
-          <p className="mb-1 font-mono text-xs text-muted-foreground">Stderr</p>
-          <pre className="rounded border border-border bg-card p-2 font-mono text-xs text-red-400">
-            {result.stderr}
-          </pre>
-        </div>
-      )}
+      <ProblemStatement problem={problem} />
     </div>
   );
 }

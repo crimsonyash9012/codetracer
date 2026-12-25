@@ -64,7 +64,7 @@ export function FriendsSearchView() {
                     value={query}
                     onChange={(e) => setQuery(e.target.value)}
                     placeholder="Search users..."
-                    className="flex-1 min-w-0 bg-muted/60 border border-border rounded-md px-3 py-1.5 text-sm text-foreground placeholder-zinc-500 outline-none focus:border-emerald-500/60 transition-colors"
+                    className="flex-1 min-w-0 bg-muted/60 border border-border rounded-md px-3 py-1.5 text-sm text-foreground placeholder-zinc-500 outline-none focus:border-primary/60 transition-colors"
                 />
                 <button
                     onClick={closeSidebar}
@@ -100,11 +100,11 @@ export function FriendsSearchView() {
                                 {/* Avatar */}
                                 {user.avatar_svg ? (
                                     <div
-                                        className="h-9 w-9 rounded-full bg-zinc-700 overflow-hidden shrink-0"
+                                        className="h-9 w-9 rounded-full bg-accent overflow-hidden shrink-0"
                                         dangerouslySetInnerHTML={{ __html: user.avatar_svg }}
                                     />
                                 ) : (
-                                    <div className="h-9 w-9 rounded-full bg-zinc-700 flex items-center justify-center text-sm font-bold text-muted-foreground shrink-0">
+                                    <div className="h-9 w-9 rounded-full bg-accent flex items-center justify-center text-sm font-bold text-muted-foreground shrink-0">
                                         {user.username[0]?.toUpperCase()}
                                     </div>
                                 )}

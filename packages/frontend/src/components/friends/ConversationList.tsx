@@ -96,17 +96,17 @@ export function ConversationList({ activeConvId, onSelect }: ConversationListPro
                     <button
                         key={conv.id}
                         onClick={() => onSelect(conv)}
-                        className={`w-full flex items-center gap-3 px-3 py-2.5 rounded-lg text-left transition-colors ${isActive ? "bg-zinc-700/60" : "hover:bg-muted/50"
+                        className={`w-full flex items-center gap-3 px-3 py-2.5 rounded-lg text-left transition-colors ${isActive ? "bg-accent" : "hover:bg-muted/50"
                             }`}
                     >
                         {/* Avatar */}
                         {other?.avatar_svg ? (
                             <div
-                                className="h-10 w-10 rounded-full bg-zinc-700 overflow-hidden shrink-0"
+                                className="h-10 w-10 rounded-full bg-accent overflow-hidden shrink-0"
                                 dangerouslySetInnerHTML={{ __html: other.avatar_svg }}
                             />
                         ) : (
-                            <div className="h-10 w-10 rounded-full bg-zinc-700 flex items-center justify-center text-sm font-bold text-muted-foreground shrink-0">
+                            <div className="h-10 w-10 rounded-full bg-accent flex items-center justify-center text-sm font-bold text-muted-foreground shrink-0">
                                 {(other?.username ?? "?")[0]?.toUpperCase()}
                             </div>
                         )}

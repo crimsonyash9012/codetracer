@@ -4,8 +4,8 @@
 
 import { Router } from 'express';
 import type { Request, Response } from 'express';
-import { submitCode } from '../lib/judge0.js';
-import type { JudgeRequest, JudgeResponse, SubmissionResult } from '@algoarena/shared';
+import { judgeCode } from '../lib/verdict.js';
+import type { JudgeRequest, JudgeResponse } from '@algoarena/shared';
 
 const router = Router();
 
@@ -23,41 +23,7 @@ router.post('/', async (req: Request, res: Response) => {
       return;
     }
 
-    const results: SubmissionResult[] = [];
-
-    for (let i = 0; i < testCases.length; i++) {
-      const tc = testCases[i];
-      const judge0Result = await submitCode({
-        sourceCode,
-        languageId,
-        stdin: tc.input,
-        expectedOutput: tc.expectedOutput,
-        limits: judge0Limits,
-      });
-
-      const passed =
-        judge0Result.status.id === 3 &&
-        (judge0Result.stdout?.trim() ?? "") === tc.expectedOutput.trim();
-
-      results.push({
-        testCaseIndex: i,
-        status: judge0Result.status,
-        stdout: judge0Result.stdout,
-        stderr: judge0Result.stderr,
-        compile_output: judge0Result.compile_output,
-        time: judge0Result.time,
-        memory: judge0Result.memory,
-        input: tc.input,
-        expectedOutput: tc.expectedOutput,
-        passed,
-      });
-
-      // Stop on compilation error — same error for all cases
-      if (judge0Result.status.id === 6) {
-        break;
-      }
-    }
-
+    const results = await judgeCode(sourceCode, languageId, testCases, judge0Limits);
     const allPassed = results.every((r) => r.passed);
 
     res.json({ results, allPassed } as JudgeResponse);

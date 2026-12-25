@@ -142,10 +142,10 @@ function DifficultyRing({
           )}
         </svg>
         <div className="absolute inset-0 flex items-center justify-center">
-          <span className="font-mono text-xl font-bold text-foreground">{currentCount}</span>
+          <span className="text-xl font-bold text-foreground">{currentCount}</span>
         </div>
       </div>
-      <span className="mt-1 font-mono text-[10px] text-emerald-400">{periodLabel} ↻</span>
+      <span className="mt-1 text-[10px] text-emerald-400">{periodLabel} ↻</span>
     </div>
   );
 }
@@ -153,7 +153,7 @@ function DifficultyRing({
 const STATUS_STYLES: Record<string, string> = {
   upcoming: "bg-blue-500/10 text-blue-400 border-blue-500/20",
   active: "bg-emerald-500/10 text-emerald-400 border-emerald-500/20",
-  completed: "bg-zinc-700/10 text-muted-foreground border-border/20",
+  completed: "bg-muted text-muted-foreground border-border/20",
 };
 
 const STATUS_LABELS: Record<string, string> = {
@@ -169,26 +169,26 @@ function ContestHistoryRow({ contest }: { contest: ContestHistoryItem }) {
         <div className="flex items-center gap-2">
           <Link
             to={`/contests/${contest.id}`}
-            className="font-mono text-sm font-medium text-foreground hover:text-emerald-400 transition-colors truncate"
+            className="text-sm font-medium text-foreground hover:text-primary transition-colors truncate"
           >
             {contest.title}
           </Link>
-          <span className={`shrink-0 rounded-full border px-2 py-0.5 font-mono text-[10px] font-semibold ${STATUS_STYLES[contest.status] ?? STATUS_STYLES.completed}`}>
+          <span className={`shrink-0 rounded-full border px-2 py-0.5 text-[10px] font-semibold ${STATUS_STYLES[contest.status] ?? STATUS_STYLES.completed}`}>
             {STATUS_LABELS[contest.status] ?? contest.status}
           </span>
         </div>
-        <p className="mt-0.5 font-mono text-[11px] text-muted-foreground">
+        <p className="mt-0.5 text-[11px] text-muted-foreground">
           {new Date(contest.starts_at).toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" })}
         </p>
       </div>
       <div className="ml-6 flex shrink-0 items-center gap-6">
         <div className="text-right">
-          <p className="font-mono text-[10px] text-muted-foreground">Score</p>
-          <p className="font-mono text-sm font-semibold text-emerald-400">{contest.score}</p>
+          <p className="text-[10px] text-muted-foreground">Score</p>
+          <p className="text-sm font-semibold text-emerald-400">{contest.score}</p>
         </div>
         <div className="text-right">
-          <p className="font-mono text-[10px] text-muted-foreground">Rank</p>
-          <p className="font-mono text-sm font-semibold text-foreground">
+          <p className="text-[10px] text-muted-foreground">Rank</p>
+          <p className="text-sm font-semibold text-foreground">
             #{contest.rank}{" "}
             <span className="font-normal text-muted-foreground">/ {contest.total_participants}</span>
           </p>
@@ -345,7 +345,7 @@ export function ProfileClient({ userId }: ProfileClientProps) {
   if (authLoading || loading) {
     return (
       <main className="flex min-h-[calc(100vh-3.5rem)] items-center justify-center">
-        <p className="font-mono text-sm text-muted-foreground">Loading...</p>
+        <p className="text-sm text-muted-foreground">Loading...</p>
       </main>
     );
   }
@@ -353,7 +353,7 @@ export function ProfileClient({ userId }: ProfileClientProps) {
   if (error || !profile) {
     return (
       <main className="flex min-h-[calc(100vh-3.5rem)] items-center justify-center">
-        <p className="font-mono text-sm text-red-400">{error || "Profile not found"}</p>
+        <p className="text-sm text-red-400">{error || "Profile not found"}</p>
       </main>
     );
   }
@@ -379,10 +379,10 @@ export function ProfileClient({ userId }: ProfileClientProps) {
             className="h-20 w-20 rounded-full"
           />
           <div>
-            <h1 className="font-mono text-2xl font-bold text-foreground">
+            <h1 className="heading text-2xl font-bold text-foreground">
               @{profileUser.username}
             </h1>
-            <p className="mt-1 font-mono text-sm text-muted-foreground">
+            <p className="mt-1 text-sm text-muted-foreground">
               Member since {new Date(profileUser.created_at).toLocaleDateString("en-US", { month: "long", year: "numeric" })}
             </p>
 
@@ -394,7 +394,7 @@ export function ProfileClient({ userId }: ProfileClientProps) {
                     value={bioValue}
                     onChange={e => setBioValue(e.target.value.slice(0, 75))}
                     rows={2}
-                    className="w-72 rounded-md border border-border bg-background px-3 py-1.5 font-mono text-sm text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-1 focus:ring-emerald-500 resize-none"
+                    className="w-72 rounded-md border border-border bg-background px-3 py-1.5 text-sm text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-1 focus:ring-primary resize-none"
                     placeholder="Write something about yourself..."
                     autoFocus
                   />
@@ -402,23 +402,23 @@ export function ProfileClient({ userId }: ProfileClientProps) {
                     <button
                       onClick={handleSaveBio}
                       disabled={bioSaving}
-                      className="rounded-md bg-emerald-600 px-3 py-1 font-mono text-xs font-medium text-white hover:bg-emerald-500 disabled:opacity-50"
+                      className="rounded-md bg-emerald-600 px-3 py-1 text-xs font-medium text-white hover:bg-emerald-500 disabled:opacity-50"
                     >
                       {bioSaving ? 'Saving...' : 'Save'}
                     </button>
                     <button
                       onClick={() => { setEditingBio(false); setBioValue(profileUser.bio ?? ''); }}
-                      className="font-mono text-xs text-muted-foreground hover:text-foreground transition-colors"
+                      className="text-xs text-muted-foreground hover:text-foreground transition-colors"
                     >
                       Cancel
                     </button>
-                    <span className="ml-auto font-mono text-[10px] text-muted-foreground">{bioValue.length}/75</span>
+                    <span className="ml-auto text-[10px] text-muted-foreground">{bioValue.length}/75</span>
                   </div>
                 </div>
               ) : (
                 <>
                   {(profileUser.bio || isOwnProfile) && (
-                    <p className="font-mono text-sm text-muted-foreground">
+                    <p className="text-sm text-muted-foreground">
                       {profileUser.bio || <span className="italic text-zinc-600">Add a bio...</span>}
                     </p>
                   )}
@@ -434,7 +434,7 @@ export function ProfileClient({ userId }: ProfileClientProps) {
             {/* Mutual friends */}
             {!isOwnProfile && profile.mutual_friends.length > 0 && (
               <div className="mt-3 flex items-center gap-1.5">
-                <span className="font-mono text-[10px] text-muted-foreground mr-1">Mutual</span>
+                <span className="text-[10px] text-muted-foreground mr-1">Mutual</span>
                 {profile.mutual_friends.slice(0, 8).map(friend => (
                   <div key={friend.id} className="group relative">
                     <img
@@ -442,13 +442,13 @@ export function ProfileClient({ userId }: ProfileClientProps) {
                       alt={friend.username}
                       className="h-6 w-6 rounded-full border border-border"
                     />
-                    <div className="pointer-events-none absolute bottom-full left-1/2 mb-1 -translate-x-1/2 whitespace-nowrap rounded bg-popover px-2 py-0.5 font-mono text-[10px] text-popover-foreground opacity-0 shadow group-hover:opacity-100 transition-opacity">
+                    <div className="pointer-events-none absolute bottom-full left-1/2 mb-1 -translate-x-1/2 whitespace-nowrap rounded bg-popover px-2 py-0.5 text-[10px] text-popover-foreground opacity-0 shadow group-hover:opacity-100 transition-opacity">
                       @{friend.username}
                     </div>
                   </div>
                 ))}
                 {profile.mutual_friends.length > 8 && (
-                  <span className="font-mono text-[10px] text-muted-foreground">+{profile.mutual_friends.length - 8}</span>
+                  <span className="text-[10px] text-muted-foreground">+{profile.mutual_friends.length - 8}</span>
                 )}
               </div>
             )}
@@ -462,12 +462,12 @@ export function ProfileClient({ userId }: ProfileClientProps) {
               <div className="flex items-center gap-2">
                 <div className="flex items-center gap-2 rounded-md border border-emerald-500/30 bg-primary/10 px-4 py-2 text-emerald-400">
                   <Check size={16} />
-                  <span className="font-mono text-sm font-medium">Friends</span>
+                  <span className="text-sm font-medium">Friends</span>
                 </div>
                 <button
                   onClick={handleMessage}
                   disabled={messageLoading}
-                  className="flex items-center gap-2 rounded-md bg-blue-600 px-4 py-2 font-mono text-sm font-medium text-white transition-colors hover:bg-blue-500 disabled:opacity-50"
+                  className="flex items-center gap-2 rounded-md bg-blue-600 px-4 py-2 text-sm font-medium text-white transition-colors hover:bg-blue-500 disabled:opacity-50"
                 >
                   {messageLoading ? (
                     <Loader2 size={16} className="animate-spin" />
@@ -481,14 +481,14 @@ export function ProfileClient({ userId }: ProfileClientProps) {
             {profileUser.friendship_status === "pending_sent" && (
               <div className="flex items-center gap-2 rounded-md border border-border bg-muted/50 px-4 py-2 text-muted-foreground">
                 <Clock size={16} />
-                <span className="font-mono text-sm">Request Sent</span>
+                <span className="text-sm">Request Sent</span>
               </div>
             )}
             {profileUser.friendship_status === "pending_received" && (
               <button
                 onClick={handleAcceptFriend}
                 disabled={friendActionLoading}
-                className="flex items-center gap-2 rounded-md bg-primary px-4 py-2 font-mono text-sm font-medium text-white transition-colors hover:bg-primary disabled:opacity-50"
+                className="flex items-center gap-2 rounded-md bg-primary px-4 py-2 text-sm font-medium text-white transition-colors hover:bg-primary disabled:opacity-50"
               >
                 {friendActionLoading ? (
                   <Loader2 size={16} className="animate-spin" />
@@ -502,7 +502,7 @@ export function ProfileClient({ userId }: ProfileClientProps) {
               <button
                 onClick={handleAddFriend}
                 disabled={friendActionLoading}
-                className="flex items-center gap-2 rounded-md bg-primary px-4 py-2 font-mono text-sm font-medium text-white transition-colors hover:bg-primary disabled:opacity-50"
+                className="flex items-center gap-2 rounded-md bg-primary px-4 py-2 text-sm font-medium text-white transition-colors hover:bg-primary disabled:opacity-50"
               >
                 {friendActionLoading ? (
                   <Loader2 size={16} className="animate-spin" />
@@ -522,9 +522,9 @@ export function ProfileClient({ userId }: ProfileClientProps) {
           <button
             key={tab}
             onClick={() => setActiveTab(tab)}
-            className={`px-4 py-2.5 font-mono text-xs font-medium capitalize transition-colors ${
+            className={`px-4 py-2.5 text-xs font-medium capitalize transition-colors ${
               activeTab === tab
-                ? "border-b-2 border-emerald-500 text-emerald-400"
+                ? "border-b-2 border-primary text-primary"
                 : "text-muted-foreground hover:text-foreground"
             }`}
           >
@@ -551,8 +551,8 @@ export function ProfileClient({ userId }: ProfileClientProps) {
             </div>
 
             <div className="rounded-lg border border-amber-500/30 bg-amber-500/5 p-4">
-              <p className="font-mono text-xs text-amber-400/70">Total XP</p>
-              <p className="font-mono text-3xl font-bold text-amber-400">
+              <p className="text-xs text-amber-400/70">Total XP</p>
+              <p className="text-3xl font-bold text-amber-400">
                 {stats.xp.toLocaleString()}
               </p>
             </div>
@@ -573,12 +573,12 @@ export function ProfileClient({ userId }: ProfileClientProps) {
             </div>
           )}
           {contestsError && !contestsLoading && (
-            <p className="py-8 text-center font-mono text-sm text-red-400">{contestsError}</p>
+            <p className="py-8 text-center text-sm text-red-400">{contestsError}</p>
           )}
           {!contestsLoading && !contestsError && contestHistory?.length === 0 && (
             <div className="rounded-lg border border-border bg-card/50 p-8 text-center">
               <Trophy className="mx-auto h-10 w-10 text-zinc-600" />
-              <p className="mt-4 font-mono text-sm text-muted-foreground">
+              <p className="mt-4 text-sm text-muted-foreground">
                 No public contests participated in yet.
               </p>
             </div>

@@ -77,16 +77,16 @@ export function LeaderboardTab({ contestId, currentUserId }: LeaderboardTabProps
         <table className="w-full">
           <thead className="border-b border-border bg-background">
             <tr>
-              <th className="px-4 py-3 text-left font-mono text-xs font-medium text-muted-foreground">
+              <th className="px-4 py-3 text-left text-xs font-medium text-muted-foreground">
                 Rank
               </th>
-              <th className="px-4 py-3 text-left font-mono text-xs font-medium text-muted-foreground">
+              <th className="px-4 py-3 text-left text-xs font-medium text-muted-foreground">
                 User
               </th>
-              <th className="px-4 py-3 text-right font-mono text-xs font-medium text-muted-foreground">
+              <th className="px-4 py-3 text-right text-xs font-medium text-muted-foreground">
                 Score
               </th>
-              <th className="px-4 py-3 text-right font-mono text-xs font-medium text-muted-foreground">
+              <th className="px-4 py-3 text-right text-xs font-medium text-muted-foreground">
                 Solved
               </th>
             </tr>
@@ -111,33 +111,33 @@ export function LeaderboardTab({ contestId, currentUserId }: LeaderboardTabProps
                   }`}
                 >
                   <td className="px-4 py-3">
-                    <span className={`font-mono text-sm font-semibold ${rankColor}`}>
+                    <span className={`text-sm font-semibold ${rankColor}`}>
                       #{index + 1}
                     </span>
                   </td>
                   <td className="px-4 py-3">
                     <div className="flex items-center gap-2">
                       <span
-                        className={`font-mono text-sm ${
+                        className={`text-sm ${
                           isCurrentUser ? "font-semibold text-emerald-400" : "text-muted-foreground"
                         }`}
                       >
                         {entry.username}
                       </span>
                       {isCurrentUser && (
-                        <span className="rounded-full bg-primary/20 px-2 py-0.5 font-mono text-xs text-emerald-400">
+                        <span className="rounded-full bg-primary/20 px-2 py-0.5 text-xs text-emerald-400">
                           You
                         </span>
                       )}
                     </div>
                   </td>
                   <td className="px-4 py-3 text-right">
-                    <span className="font-mono text-sm font-semibold text-emerald-400">
+                    <span className="text-sm font-semibold text-emerald-400">
                       {entry.total_score}
                     </span>
                   </td>
                   <td className="px-4 py-3 text-right">
-                    <span className="font-mono text-sm text-muted-foreground">
+                    <span className="text-sm text-muted-foreground">
                       {entry.problems_solved}
                     </span>
                   </td>

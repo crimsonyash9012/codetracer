@@ -45,9 +45,9 @@ const getDifficultyClasses = (
   isSelected: boolean
 ) => {
   const base =
-    "rounded-full px-3 py-1 font-mono text-xs border transition-all cursor-pointer";
+    "rounded-full px-3 py-1 text-xs border transition-all cursor-pointer";
   if (!isSelected)
-    return `${base} border-border bg-transparent text-muted-foreground hover:bg-zinc-800`;
+    return `${base} border-border bg-transparent text-muted-foreground hover:bg-accent`;
   const colors = {
     easy: "border-emerald-500/50 bg-emerald-500/15 text-emerald-400",
     medium: "border-amber-500/50 bg-amber-500/15 text-amber-400",
@@ -283,37 +283,37 @@ export function CreateContestModal({
           <X className="h-5 w-5" />
         </button>
 
-        <h2 className="mb-6 font-mono text-2xl font-bold text-foreground">
+        <h2 className="mb-6 heading text-2xl font-bold text-foreground">
           Create Contest
         </h2>
 
         <form onSubmit={handleSubmit} className="space-y-5">
           {/* Title */}
           <div>
-            <label className="mb-1.5 block font-mono text-sm font-medium text-muted-foreground">
+            <label className="mb-1.5 block text-sm font-medium text-muted-foreground">
               Contest Title
             </label>
             <input
               type="text"
               value={title}
               onChange={(e) => setTitle(e.target.value)}
-              className="w-full rounded-md border border-border bg-muted px-3 py-2 font-mono text-sm text-foreground focus:border-emerald-500 focus:outline-none"
+              className="w-full rounded-md border border-border bg-muted px-3 py-2 text-sm text-foreground focus:border-primary focus:outline-none"
               placeholder="Weekly Challenge"
             />
           </div>
 
           {/* Date & Time Picker */}
           <div>
-            <label className="mb-1.5 block font-mono text-sm font-medium text-muted-foreground">
+            <label className="mb-1.5 block text-sm font-medium text-muted-foreground">
               Start Date & Time
             </label>
             <button
               type="button"
               onClick={() => setShowDatePicker(!showDatePicker)}
-              className={`flex w-full items-center gap-2 rounded-md border px-3 py-2 text-left font-mono text-sm transition-colors ${
+              className={`flex w-full items-center gap-2 rounded-md border px-3 py-2 text-left text-sm transition-colors ${
                 showDatePicker
                   ? "border-emerald-500 bg-muted"
-                  : "border-border bg-muted hover:border-zinc-600"
+                  : "border-border bg-muted hover:border-muted-foreground/50"
               }`}
             >
               <Calendar className="h-4 w-4 text-muted-foreground" />
@@ -335,17 +335,17 @@ export function CreateContestModal({
                   <button
                     type="button"
                     onClick={() => navigateMonth(-1)}
-                    className="rounded-md p-1 text-muted-foreground transition-colors hover:bg-zinc-700 hover:text-foreground"
+                    className="rounded-md p-1 text-muted-foreground transition-colors hover:bg-accent hover:text-foreground"
                   >
                     <ChevronLeft className="h-4 w-4" />
                   </button>
-                  <span className="font-mono text-sm font-semibold text-foreground">
+                  <span className="text-sm font-semibold text-foreground">
                     {MONTH_NAMES[calendarMonth]} {calendarYear}
                   </span>
                   <button
                     type="button"
                     onClick={() => navigateMonth(1)}
-                    className="rounded-md p-1 text-muted-foreground transition-colors hover:bg-zinc-700 hover:text-foreground"
+                    className="rounded-md p-1 text-muted-foreground transition-colors hover:bg-accent hover:text-foreground"
                   >
                     <ChevronRight className="h-4 w-4" />
                   </button>
@@ -356,7 +356,7 @@ export function CreateContestModal({
                   {DAY_LABELS.map((d) => (
                     <div
                       key={d}
-                      className="flex h-8 items-center justify-center font-mono text-xs text-muted-foreground"
+                      className="flex h-8 items-center justify-center text-xs text-muted-foreground"
                     >
                       {d}
                     </div>
@@ -381,7 +381,7 @@ export function CreateContestModal({
                         onClick={() => {
                           setSelectedDate(cell.date);
                         }}
-                        className={`flex h-8 w-full items-center justify-center rounded-md font-mono text-sm transition-all ${
+                        className={`flex h-8 w-full items-center justify-center rounded-md text-sm transition-all ${
                           !cell.inCurrentMonth
                             ? "cursor-default text-zinc-700"
                             : past
@@ -389,8 +389,8 @@ export function CreateContestModal({
                               : selected
                                 ? "bg-emerald-500 font-semibold text-white"
                                 : todayCell
-                                  ? "text-emerald-400 ring-1 ring-emerald-500/50 hover:bg-zinc-700"
-                                  : "text-foreground hover:bg-zinc-700"
+                                  ? "text-emerald-400 ring-1 ring-emerald-500/50 hover:bg-accent"
+                                  : "text-foreground hover:bg-accent"
                         }`}
                       >
                         {cell.day}
@@ -409,11 +409,11 @@ export function CreateContestModal({
                         onClick={() =>
                           setSelectedHour((h) => (h + 1) % 24)
                         }
-                        className="rounded-md p-0.5 text-muted-foreground transition-colors hover:bg-zinc-700 hover:text-foreground"
+                        className="rounded-md p-0.5 text-muted-foreground transition-colors hover:bg-accent hover:text-foreground"
                       >
                         <ChevronUp className="h-4 w-4" />
                       </button>
-                      <div className="flex h-10 w-12 items-center justify-center rounded-md border border-border bg-card font-mono text-lg text-foreground">
+                      <div className="flex h-10 w-12 items-center justify-center rounded-md border border-border bg-card text-lg text-foreground">
                         {String(selectedHour).padStart(2, "0")}
                       </div>
                       <button
@@ -421,13 +421,13 @@ export function CreateContestModal({
                         onClick={() =>
                           setSelectedHour((h) => (h - 1 + 24) % 24)
                         }
-                        className="rounded-md p-0.5 text-muted-foreground transition-colors hover:bg-zinc-700 hover:text-foreground"
+                        className="rounded-md p-0.5 text-muted-foreground transition-colors hover:bg-accent hover:text-foreground"
                       >
                         <ChevronDown className="h-4 w-4" />
                       </button>
                     </div>
 
-                    <span className="font-mono text-lg text-muted-foreground">
+                    <span className="text-lg text-muted-foreground">
                       :
                     </span>
 
@@ -438,11 +438,11 @@ export function CreateContestModal({
                         onClick={() =>
                           setSelectedMinute((m) => (m + 5) % 60)
                         }
-                        className="rounded-md p-0.5 text-muted-foreground transition-colors hover:bg-zinc-700 hover:text-foreground"
+                        className="rounded-md p-0.5 text-muted-foreground transition-colors hover:bg-accent hover:text-foreground"
                       >
                         <ChevronUp className="h-4 w-4" />
                       </button>
-                      <div className="flex h-10 w-12 items-center justify-center rounded-md border border-border bg-card font-mono text-lg text-foreground">
+                      <div className="flex h-10 w-12 items-center justify-center rounded-md border border-border bg-card text-lg text-foreground">
                         {String(selectedMinute).padStart(2, "0")}
                       </div>
                       <button
@@ -450,13 +450,13 @@ export function CreateContestModal({
                         onClick={() =>
                           setSelectedMinute((m) => (m - 5 + 60) % 60)
                         }
-                        className="rounded-md p-0.5 text-muted-foreground transition-colors hover:bg-zinc-700 hover:text-foreground"
+                        className="rounded-md p-0.5 text-muted-foreground transition-colors hover:bg-accent hover:text-foreground"
                       >
                         <ChevronDown className="h-4 w-4" />
                       </button>
                     </div>
 
-                    <span className="ml-2 font-mono text-xs text-muted-foreground">
+                    <span className="ml-2 text-xs text-muted-foreground">
                       24h
                     </span>
                   </div>
@@ -468,7 +468,7 @@ export function CreateContestModal({
           {/* Questions + Duration side by side */}
           <div className="flex gap-6">
             <div className="flex-1">
-              <label className="mb-1.5 block font-mono text-sm font-medium text-muted-foreground">
+              <label className="mb-1.5 block text-sm font-medium text-muted-foreground">
                 Questions (2-5)
               </label>
               <div className="flex items-center gap-3">
@@ -477,12 +477,12 @@ export function CreateContestModal({
                   onClick={() =>
                     setQuestionCount(Math.max(2, questionCount - 1))
                   }
-                  className="rounded-md border border-border bg-muted p-2 text-muted-foreground transition-colors hover:border-zinc-600 hover:text-foreground disabled:opacity-50"
+                  className="rounded-md border border-border bg-muted p-2 text-muted-foreground transition-colors hover:border-muted-foreground/50 hover:text-foreground disabled:opacity-50"
                   disabled={questionCount <= 2}
                 >
                   <Minus className="h-4 w-4" />
                 </button>
-                <span className="font-mono text-lg font-semibold text-foreground">
+                <span className="text-lg font-semibold text-foreground">
                   {questionCount}
                 </span>
                 <button
@@ -490,7 +490,7 @@ export function CreateContestModal({
                   onClick={() =>
                     setQuestionCount(Math.min(5, questionCount + 1))
                   }
-                  className="rounded-md border border-border bg-muted p-2 text-muted-foreground transition-colors hover:border-zinc-600 hover:text-foreground disabled:opacity-50"
+                  className="rounded-md border border-border bg-muted p-2 text-muted-foreground transition-colors hover:border-muted-foreground/50 hover:text-foreground disabled:opacity-50"
                   disabled={questionCount >= 5}
                 >
                   <Plus className="h-4 w-4" />
@@ -498,7 +498,7 @@ export function CreateContestModal({
               </div>
             </div>
             <div className="flex-1">
-              <label className="mb-1.5 block font-mono text-sm font-medium text-muted-foreground">
+              <label className="mb-1.5 block text-sm font-medium text-muted-foreground">
                 Duration (min)
               </label>
               <input
@@ -508,7 +508,7 @@ export function CreateContestModal({
                   setDuration(Math.max(1, parseInt(e.target.value) || 1))
                 }
                 min="1"
-                className="w-full rounded-md border border-border bg-muted px-3 py-2 font-mono text-sm text-foreground focus:border-emerald-500 focus:outline-none"
+                className="w-full rounded-md border border-border bg-muted px-3 py-2 text-sm text-foreground focus:border-primary focus:outline-none"
               />
             </div>
           </div>
@@ -516,7 +516,7 @@ export function CreateContestModal({
           {/* Topics */}
           <div>
             <div className="mb-1.5 flex items-center justify-between">
-              <label className="font-mono text-sm font-medium text-muted-foreground">
+              <label className="text-sm font-medium text-muted-foreground">
                 Topics
               </label>
               <button
@@ -524,7 +524,7 @@ export function CreateContestModal({
                 onClick={() =>
                   setGlobalTopics(allTopicsSelected ? [] : [...allTags])
                 }
-                className="font-mono text-xs text-emerald-400 transition-colors hover:text-emerald-300"
+                className="text-xs text-emerald-400 transition-colors hover:text-primary"
               >
                 {allTopicsSelected ? "Clear All" : "Select All"}
               </button>
@@ -535,10 +535,10 @@ export function CreateContestModal({
                   key={tag}
                   type="button"
                   onClick={() => toggleTopic(tag)}
-                  className={`rounded-full border px-2.5 py-0.5 font-mono text-xs transition-colors ${
+                  className={`rounded-full border px-2.5 py-0.5 text-xs transition-colors ${
                     globalTopics.includes(tag)
                       ? "border-emerald-500/50 bg-emerald-500/15 text-emerald-400"
-                      : "border-border bg-transparent text-muted-foreground/60 hover:bg-zinc-800"
+                      : "border-border bg-transparent text-muted-foreground/60 hover:bg-accent"
                   }`}
                 >
                   {tag}
@@ -549,7 +549,7 @@ export function CreateContestModal({
 
           {/* Problem Configuration */}
           <div>
-            <label className="mb-2 block font-mono text-sm font-medium text-muted-foreground">
+            <label className="mb-2 block text-sm font-medium text-muted-foreground">
               Problem Configuration
               <span className="ml-2 text-xs text-muted-foreground/60">
                 (randomly selected)
@@ -561,7 +561,7 @@ export function CreateContestModal({
                   key={i}
                   className="flex items-center justify-between rounded-md border border-border bg-muted px-3 py-2.5"
                 >
-                  <span className="font-mono text-sm text-muted-foreground">
+                  <span className="text-sm text-muted-foreground">
                     Problem {i + 1}
                   </span>
                   <div className="flex gap-1.5">
@@ -587,7 +587,7 @@ export function CreateContestModal({
           {/* Invite Friends */}
           {friends.length > 0 && (
             <div>
-              <label className="mb-1.5 block font-mono text-sm font-medium text-muted-foreground">
+              <label className="mb-1.5 block text-sm font-medium text-muted-foreground">
                 Invite Friends
               </label>
               <div className="max-h-40 overflow-y-auto rounded-md border border-border bg-muted p-2">
@@ -599,10 +599,10 @@ export function CreateContestModal({
                     className={`mb-1 flex w-full items-center gap-2 rounded-md px-3 py-2 text-left transition-colors ${
                       selectedFriends.includes(friend.id)
                         ? "bg-primary/20 text-emerald-400"
-                        : "text-muted-foreground hover:bg-zinc-700"
+                        : "text-muted-foreground hover:bg-accent"
                     }`}
                   >
-                    <span className="font-mono text-sm">
+                    <span className="text-sm">
                       {friend.username}
                     </span>
                   </button>
@@ -623,14 +623,14 @@ export function CreateContestModal({
             <button
               type="button"
               onClick={onClose}
-              className="flex-1 rounded-md border border-border bg-muted py-2 font-mono text-sm text-muted-foreground transition-colors hover:border-zinc-600"
+              className="flex-1 rounded-md border border-border bg-muted py-2 text-sm text-muted-foreground transition-colors hover:border-muted-foreground/50"
               disabled={loading}
             >
               Cancel
             </button>
             <button
               type="submit"
-              className="flex flex-1 items-center justify-center gap-2 rounded-md bg-primary py-2 font-mono text-sm font-medium text-white transition-colors hover:bg-primary disabled:opacity-50"
+              className="flex flex-1 items-center justify-center gap-2 rounded-md bg-primary py-2 text-sm font-medium text-white transition-colors hover:bg-primary disabled:opacity-50"
               disabled={loading}
             >
               {loading ? (

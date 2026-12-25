@@ -1,18 +1,30 @@
 
 
 import { useState, useRef, useEffect } from "react";
-import { ChatMessage, ProblemContext, VisualizationData } from "../../types";
+import { ChatEvent, ChatMessage, ChatRequest, SubmissionResult } from "../../types";
+import { ChatMarkdown } from "../../components/chat/ChatMarkdown";
 import { VisualizationRenderer } from "../../components/chat/VisualizationRenderer";
 import { saveChatHistory, loadChatHistory } from "../../lib/chat-storage";
-import { API_BASE_URL } from "../../lib/api-client";
+import { API_BASE_URL, api, authHeader } from "../../lib/api-client";
+
+const MAX_MESSAGE_CHARS = 1000; // Same limit as the server
+const GENERIC_ERROR = "Sorry, something went wrong. Please try again.";
 
 interface ChatPanelProps {
   problemId: string;
-  problemContext: ProblemContext;
+  code: string;
+  lastSubmissionResult: SubmissionResult | null;
+  codeChangedSinceRun: boolean;
   isAuthenticated: boolean;
 }
 
-export function ChatPanel({ problemId, problemContext, isAuthenticated }: ChatPanelProps) {
+export function ChatPanel({
+  problemId,
+  code,
+  lastSubmissionResult,
+  codeChangedSinceRun,
+  isAuthenticated,
+}: ChatPanelProps) {
   const [messages, setMessages] = useState<ChatMessage[]>([]);
   const [input, setInput] = useState("");
   const messagesEndRef = useRef<HTMLDivElement>(null);
@@ -44,7 +56,23 @@ export function ChatPanel({ problemId, problemContext, isAuthenticated }: ChatPa
     const userMessage = input.trim();
     setInput("");
 
-    const history = messages.slice(-10).map(({ role, content }) => ({ role, content }));
+    const request: ChatRequest = {
+      problemId,
+      message: userMessage,
+      code,
+      lastSubmissionResult,
+      codeChangedSinceRun,
+    };
+
+    const updateLast = (updater: (msg: ChatMessage) => ChatMessage) => {
+      setMessages((prev) => {
+        const msgs = [...prev];
+        msgs[msgs.length - 1] = updater(msgs[msgs.length - 1]);
+        return msgs;
+      });
+    };
+    const finish = (fallback: string) =>
+      updateLast((msg) => ({ ...msg, content: msg.content || fallback, streaming: false, loadingViz: false }));
 
     setMessages((prev) => [
       ...prev,
@@ -55,26 +83,20 @@ export function ChatPanel({ problemId, problemContext, isAuthenticated }: ChatPa
     try {
       const response = await fetch(`${API_BASE_URL}/api/chat`, {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ message: userMessage, problemContext, history }),
+        headers: { "Content-Type": "application/json", ...authHeader() },
+        body: JSON.stringify(request),
         credentials: "include",
       });
 
       if (!response.ok || !response.body) {
-        throw new Error("Chat request failed");
+        const data = (await response.json().catch(() => null)) as { error?: string } | null;
+        finish(response.status === 401 ? "Please sign in again to use the AI coach." : data?.error ?? GENERIC_ERROR);
+        return;
       }
 
       const reader = response.body.getReader();
       const decoder = new TextDecoder();
       let buffer = "";
-
-      const updateLast = (updater: (msg: ChatMessage) => ChatMessage) => {
-        setMessages((prev) => {
-          const msgs = [...prev];
-          msgs[msgs.length - 1] = updater(msgs[msgs.length - 1]);
-          return msgs;
-        });
-      };
 
       while (true) {
         const { done, value } = await reader.read();
@@ -86,55 +108,36 @@ export function ChatPanel({ problemId, problemContext, isAuthenticated }: ChatPa
 
         for (const line of lines) {
           if (!line.startsWith("data: ")) continue;
-          let event: { type: string; chunk?: string; text?: string; data?: VisualizationData; message?: string };
+          let event: ChatEvent;
           try {
-            event = JSON.parse(line.slice(6));
+            event = JSON.parse(line.slice(6)) as ChatEvent;
           } catch {
             continue;
           }
 
-          if (event.type === "text" && event.chunk) {
-            updateLast((msg) => {
-              const newContent = msg.content + event.chunk!;
-              const hasVizRequest = newContent.includes("```vizrequest");
-              // Strip the vizrequest block and everything after it from display
-              const displayContent = hasVizRequest
-                ? newContent.slice(0, newContent.indexOf("```vizrequest")).trimEnd()
-                : newContent;
-              return { ...msg, content: displayContent, loadingViz: hasVizRequest };
-            });
-          } else if (event.type === "replace" && event.text !== undefined) {
-            updateLast((msg) => ({ ...msg, content: event.text!, loadingViz: false }));
-          } else if (event.type === "visualization" && event.data) {
-            updateLast((msg) => ({ ...msg, visualization: event.data }));
-          } else if (event.type === "done") {
-            updateLast((msg) => ({ ...msg, streaming: false }));
+          if (event.type === "text") {
+            const { text } = event;
+            updateLast((msg) => ({ ...msg, content: text }));
+          } else if (event.type === "visualizing") {
+            updateLast((msg) => ({ ...msg, loadingViz: true }));
+          } else if (event.type === "visualization") {
+            const { data } = event;
+            updateLast((msg) => ({ ...msg, visualization: data, loadingViz: false }));
           } else if (event.type === "error") {
-            updateLast((msg) => ({
-              ...msg,
-              content: msg.content || "Sorry, something went wrong. Please try again.",
-              streaming: false,
-            }));
+            finish(event.message);
           }
         }
       }
+      finish(GENERIC_ERROR);
     } catch {
-      setMessages((prev) => {
-        const msgs = [...prev];
-        msgs[msgs.length - 1] = {
-          role: "assistant",
-          content: "Sorry, something went wrong. Please try again.",
-          streaming: false,
-        };
-        return msgs;
-      });
+      finish(GENERIC_ERROR);
     }
   }
 
   if (!isAuthenticated) {
     return (
       <div className="flex h-full items-center justify-center p-4">
-        <p className="font-mono text-sm text-muted-foreground">
+        <p className="text-sm text-muted-foreground">
           Sign in to use the AI coach.
         </p>
       </div>
@@ -144,17 +147,20 @@ export function ChatPanel({ problemId, problemContext, isAuthenticated }: ChatPa
   const handleClearChat = () => {
     setMessages([]);
     localStorage.removeItem(`algoarena-chat-${problemId}`);
+    // The server keeps its own short memory of the conversation.
+    api.delete(`/api/chat/${encodeURIComponent(problemId)}`).catch(() => undefined);
   };
 
   return (
     <div className="flex h-full flex-col">
       {/* Header */}
       <div className="flex items-center justify-between border-b border-border px-3 py-2">
-        <h3 className="font-mono text-sm font-semibold text-foreground">AI Coach</h3>
+        <h3 className="text-sm font-semibold text-foreground">AI Coach</h3>
         {messages.length > 0 && (
           <button
             onClick={handleClearChat}
-            className="font-mono text-xs text-muted-foreground hover:text-muted-foreground transition-colors"
+            disabled={isStreaming}
+            className="text-sm text-muted-foreground transition-colors hover:text-foreground disabled:opacity-50"
             title="Clear chat history"
           >
             Clear Chat
@@ -166,7 +172,7 @@ export function ChatPanel({ problemId, problemContext, isAuthenticated }: ChatPa
       <div className="flex-1 overflow-y-auto p-3 space-y-3">
         {messages.length === 0 && (
           <div className="flex h-full items-center justify-center">
-            <p className="font-mono text-xs text-muted-foreground">
+            <p className="text-sm text-muted-foreground">
               Ask a question about this problem...
             </p>
           </div>
@@ -177,15 +183,19 @@ export function ChatPanel({ problemId, problemContext, isAuthenticated }: ChatPa
             className={`flex ${msg.role === "user" ? "justify-end" : "justify-start"}`}
           >
             <div
-              className={`max-w-[85%] rounded-lg px-3 py-2 font-mono text-sm ${
+              className={`max-w-[85%] rounded-lg px-3 py-2 text-[0.95rem] leading-relaxed ${
                 msg.role === "user"
-                  ? "bg-primary/20 text-primary"
-                  : "bg-muted text-muted-foreground"
+                  ? "bg-primary/15 text-foreground"
+                  : "bg-muted text-foreground"
               }`}
             >
               {msg.content || msg.streaming ? (
-                <div className="whitespace-pre-wrap">
-                  {msg.content}
+                <div className="break-words">
+                  {msg.role === "user" ? (
+                    <span className="whitespace-pre-wrap">{msg.content}</span>
+                  ) : (
+                    <ChatMarkdown text={msg.content} />
+                  )}
                   {msg.streaming && !msg.content && !msg.loadingViz && (
                     <div className="flex gap-1 py-1">
                       <span className="h-2 w-2 animate-bounce rounded-full bg-zinc-500" style={{ animationDelay: "0ms" }} />
@@ -200,7 +210,7 @@ export function ChatPanel({ problemId, problemContext, isAuthenticated }: ChatPa
                         <span className="h-1.5 w-1.5 animate-bounce rounded-full bg-emerald-500" style={{ animationDelay: "150ms" }} />
                         <span className="h-1.5 w-1.5 animate-bounce rounded-full bg-emerald-500" style={{ animationDelay: "300ms" }} />
                       </div>
-                      <span className="font-mono text-xs text-emerald-400">loading visualization...</span>
+                      <span className="text-sm text-emerald-400">loading visualization...</span>
                     </div>
                   )}
                 </div>
@@ -223,15 +233,16 @@ export function ChatPanel({ problemId, problemContext, isAuthenticated }: ChatPa
             type="text"
             value={input}
             onChange={(e) => setInput(e.target.value)}
+            maxLength={MAX_MESSAGE_CHARS}
             onKeyDown={(e) => e.key === "Enter" && !e.shiftKey && handleSend()}
             placeholder="Ask the AI coach..."
-            className="flex-1 rounded-md border border-border bg-card px-3 py-2 font-mono text-sm text-foreground placeholder:text-muted-foreground outline-none focus:border-primary"
+            className="flex-1 rounded-md border border-border bg-card px-3 py-2 text-sm text-foreground placeholder:text-muted-foreground outline-none focus:border-primary"
             disabled={isStreaming}
           />
           <button
             onClick={handleSend}
             disabled={isStreaming || !input.trim()}
-            className="rounded-md bg-primary px-4 py-2 font-mono text-sm font-medium text-white transition-colors hover:bg-primary disabled:opacity-50 disabled:cursor-not-allowed"
+            className="rounded-md bg-primary px-4 py-2 text-sm font-medium text-white transition-colors hover:bg-primary disabled:opacity-50 disabled:cursor-not-allowed"
           >
             Send
           </button>

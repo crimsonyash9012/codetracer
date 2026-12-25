@@ -1,6 +1,8 @@
 import { useEffect } from 'react';
 import { useNavigate, useSearchParams } from 'react-router-dom';
 import { useAuth } from '../contexts/AuthContext';
+import { CodeField } from '../components/effects/CodeField';
+import { Logo } from '../components/layout/Logo';
 
 /**
  * Sign in page - Google OAuth.
@@ -26,7 +28,7 @@ export function SignInPage() {
     return (
       <div className="flex h-screen items-center justify-center">
         <div className="text-center">
-          <div className="h-8 w-8 animate-spin rounded-full border-4 border-border border-t-blue-500 mx-auto"></div>
+          <div className="h-8 w-8 animate-spin rounded-full border-4 border-border border-t-primary mx-auto"></div>
           <p className="mt-4 text-sm text-muted-foreground">Loading...</p>
         </div>
       </div>
@@ -34,14 +36,15 @@ export function SignInPage() {
   }
 
   return (
-    <div className="flex h-screen items-center justify-center bg-gradient-to-br from-zinc-950 via-zinc-900 to-zinc-950">
-      <div className="w-full max-w-md space-y-8 rounded-lg border border-border bg-card/50 p-8 backdrop-blur-sm">
+    <div className="flex h-[calc(100vh-3.5rem)] items-center justify-center relative overflow-hidden bg-brand px-4">
+      <CodeField color="#fff6ee" />
+      <div data-code-avoid className="relative w-full max-w-md space-y-8 rounded-md bg-background p-8">
         {/* Logo */}
         <div className="text-center">
-          <h1 className="text-4xl font-bold bg-gradient-to-r from-blue-400 to-cyan-400 bg-clip-text text-transparent">
-            codetracer
+          <h1 className="text-brand">
+            <Logo className="text-[2.6rem]" />
           </h1>
-          <p className="mt-2 text-muted-foreground">
+          <p className="mt-3 font-type text-muted-foreground">
             LeetCode alternative with AI coaching
           </p>
         </div>
@@ -63,7 +66,7 @@ export function SignInPage() {
         <div className="space-y-4">
           <button
             onClick={signIn}
-            className="w-full flex items-center justify-center gap-3 rounded-lg bg-white px-4 py-3 text-sm font-medium text-zinc-900 transition-colors hover:bg-zinc-100"
+            className="w-full flex items-center justify-center gap-3 label-dot rounded-full bg-primary px-4 py-3 text-primary-foreground transition-colors hover:bg-foreground"
           >
             <svg className="h-5 w-5" viewBox="0 0 24 24">
               <path
@@ -94,9 +97,9 @@ export function SignInPage() {
         {/* Features */}
         <div className="mt-8 space-y-3 border-t border-border pt-6">
           <div className="flex items-center gap-3">
-            <div className="flex h-8 w-8 items-center justify-center rounded-full bg-blue-500/10">
+            <div className="flex h-8 w-8 items-center justify-center rounded-full bg-primary/10">
               <svg
-                className="h-4 w-4 text-blue-400"
+                className="h-4 w-4 text-primary"
                 fill="none"
                 viewBox="0 0 24 24"
                 stroke="currentColor"
@@ -113,9 +116,9 @@ export function SignInPage() {
           </div>
 
           <div className="flex items-center gap-3">
-            <div className="flex h-8 w-8 items-center justify-center rounded-full bg-cyan-500/10">
+            <div className="flex h-8 w-8 items-center justify-center rounded-full bg-primary/10">
               <svg
-                className="h-4 w-4 text-cyan-400"
+                className="h-4 w-4 text-primary"
                 fill="none"
                 viewBox="0 0 24 24"
                 stroke="currentColor"
@@ -132,9 +135,9 @@ export function SignInPage() {
           </div>
 
           <div className="flex items-center gap-3">
-            <div className="flex h-8 w-8 items-center justify-center rounded-full bg-purple-500/10">
+            <div className="flex h-8 w-8 items-center justify-center rounded-full bg-primary/10">
               <svg
-                className="h-4 w-4 text-purple-400"
+                className="h-4 w-4 text-primary"
                 fill="none"
                 viewBox="0 0 24 24"
                 stroke="currentColor"

@@ -112,11 +112,11 @@ export const importedProblems: Problem[] = [
         ],
         "testCases": [
             {
-                "input": "[1",
+                "input": "4\n1 2 3 3",
                 "expectedOutput": "true"
             },
             {
-                "input": "[1",
+                "input": "4\n1 2 3 4",
                 "expectedOutput": "false"
             }
         ],
@@ -127,7 +127,7 @@ export const importedProblems: Problem[] = [
             "stack_limit": 64000
         },
         "languageId": 54,
-        "starterCode": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    // Updated return type and parameters based on problem\n    bool containsDuplicate(vector<int>& nums) {\n        \n    }\n};\n\nint main() {\n    ios_base::sync_with_stdio(false);\n    cin.tie(NULL);\n    \n    Solution sol;\n    string input;\n    getline(cin, input);\n    \n    // Parse input\n    input = input.substr(1, input.size() - 2); // Remove the brackets\n    stringstream ss(input);\n    vector<int> nums;\n    string temp;\n    while (getline(ss, temp, ',')) {\n        nums.push_back(stoi(temp));\n    }\n    \n    // Call the solution method and print the output\n    bool result = sol.containsDuplicate(nums);\n    cout << (result ? \"true\" : \"false\") << endl;\n    \n    return 0;\n}",
+        "starterCode": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    // Updated return type and parameters based on problem\n    bool containsDuplicate(vector<int>& nums) {\n        \n    }\n};\n\nint main() {\n    ios_base::sync_with_stdio(false);\n    cin.tie(NULL);\n\n    int n;\n    cin >> n;\n    vector<int> nums(n);\n    for (int i = 0; i < n; ++i) cin >> nums[i];\n\n    Solution sol;\n    cout << (sol.containsDuplicate(nums) ? \"true\" : \"false\") << endl;\n    return 0;\n}",
         "editorial": "Approach\n\n1. Brute Force\n\nWe can check every pair of different elements in the array and return true if any pair has equal values.This is the most intuitive approach because it directly compares all possible pairs, but it is also the least efficient since it examines every combination.\n\nComplexity:\nTime: O(n2)\nSpace: O(1)\n\n\n2. Sorting\n\nIf we sort the array, then any duplicate values will appear next to each other.Sorting groups identical elements together, so we can simply check adjacent positions to detect duplicates.This reduces the problem to a single linear scan after sorting, making it easy to identify if any value repeats.\n\nComplexity:\nTime: O(nlog n)\nSpace: O(1)\n\n\n3. Hash Set\n\nWe can use a hash set to efficiently keep track of the values we have already encountered.As we iterate through the array, we check whether the current value is already present in the set.If it is, that means we've seen this value before, so a duplicate exists.Using a hash set allows constant-time lookups, making this approach much more efficient than comparing every pair.\n\nComplexity:\nTime: O(n)\nSpace: O(n)\n\n\n4. Hash Set Length\n\nThis approach uses the same idea as the previous hash set method: a set only stores unique values, so duplicates are automatically removed.Instead of checking each element manually, we simply compare the length of the set to the length of the original array.If duplicates exist, the set will contain fewer elements.The logic is identical to the earlier approach — this version is just a shorter and more concise implementation of it.\n\nComplexity:\nTime: O(n)\nSpace: O(n)\n\n\nCommon Pitfalls\n\n• Using Wrong Comparison in Brute Force\nWhen using nested loops, a common mistake is comparing an element with itself by starting the inner loop at i instead of i + 1. \n\n• Modifying Input Array Unexpectedly\nThe sorting approach modifies the original array, which may not be acceptable in some contexts. If the original order matters, make a copy first. ",
         "acceptanceRate": 0.5
     },
@@ -450,15 +450,18 @@ export const importedProblems: Problem[] = [
         "testCases": [
             {
                 "input": "6\nact pots tops cat stop hat",
-                "expectedOutput": "\"hat\" \"act\"  \"cat\" \"stop\"  \"pots\"  \"tops\""
+                "expectedOutput": "\"act\" \"cat\"\n\"pots\" \"tops\" \"stop\"\n\"hat\"",
+                "match": "items-any-order"
             },
             {
                 "input": "1\nx",
-                "expectedOutput": "\"x\""
+                "expectedOutput": "\"x\"",
+                "match": "items-any-order"
             },
             {
                 "input": "1",
-                "expectedOutput": "\"\""
+                "expectedOutput": "\"\"",
+                "match": "items-any-order"
             }
         ],
         "judge0Limits": {
@@ -468,7 +471,7 @@ export const importedProblems: Problem[] = [
             "stack_limit": 64000
         },
         "languageId": 54,
-        "starterCode": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    vector<vector<string>> groupAnagrams(vector<string>& strs) {\n        \n        return {};\n    }\n};\n\nint main() {\n    ios_base::sync_with_stdio(false);\n    cin.tie(NULL);\n    \n    Solution sol;\n    \n    int n;\n    cin >> n;\n    vector<string> strs(n);\n    for (int i = 0; i < n; ++i) {\n        cin >> strs[i];\n    }\n    \n    vector<vector<string>> result = sol.groupAnagrams(strs);\n    \n    for (const auto& group : result) {\n        for (const auto& word : group) {\n            cout << \"\\\"\" << word << \"\\\" \";\n        }\n        cout << \" \";\n    }\n    cout << endl;\n    \n    return 0;\n}",
+        "starterCode": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    vector<vector<string>> groupAnagrams(vector<string>& strs) {\n        \n        return {};\n    }\n};\n\nint main() {\n    ios_base::sync_with_stdio(false);\n    cin.tie(NULL);\n\n    int n;\n    cin >> n;\n    vector<string> strs(n);\n    for (int i = 0; i < n; ++i) cin >> strs[i];\n\n    Solution sol;\n    // One result per line\n    for (const auto& row : sol.groupAnagrams(strs)) {\n        if (row.empty()) cout << \"[]\";\n        for (size_t i = 0; i < row.size(); ++i) cout << (i ? \" \" : \"\") << \"\\\"\" << row[i] << \"\\\"\";\n        cout << \"\\n\";\n    }\n    return 0;\n}",
         "editorial": "Approach\n\n1. Sorting\n\nAnagrams become identical when their characters are sorted.For example, \"eat\", \"tea\", and \"ate\" all become \"aet\" after sorting.By using the sorted version of each string as a key, we can group all anagrams together.Strings that share the same sorted form must be anagrams, so placing them in the same group is both natural and efficient.\n\nComplexity:\nTime: O(m * nlog n)\nSpace: O(m * n)\n\n\n2. Hash Table\n\nInstead of sorting each string, we can represent every string by the frequency of its characters.Since the problem uses lowercase English letters, a fixed-size array of length 26 can capture how many times each character appears.Two strings are anagrams if and only if their frequency arrays are identical.By using this frequency array (converted to a tuple so it can be a dictionary key), we can group all strings that share the same character counts.\n\nComplexity:\nTime: O(m * n)\nSpace: O(m)\n\n\nCommon Pitfalls\n\n• Using a Mutable Key Type for the Hash Map\nWhen using character frequency arrays as keys, you must convert them to an immutable type (like a tuple in Python or a string in other languages). Lists and arrays are mutable and cannot be used as dictionary keys directly. \n\n• Assuming Input Contains Only Lowercase Letters\nThe frequency array approach with size 26 only works for lowercase English letters. If the input could contain uppercase letters or other characters, the solution would fail or produce incorrect groupings. \n\n• Creating a New Key Format That Has Collisions\nWhen converting frequency counts to strings, using a naive format like concatenation without separators can cause collisions. For example, counts [1,11] and [11,1] could produce the same string \"111\". ",
         "acceptanceRate": 0.5
     },
@@ -499,11 +502,13 @@ export const importedProblems: Problem[] = [
         "testCases": [
             {
                 "input": "6\n1 2 2 3 3 3\n2",
-                "expectedOutput": "2 3"
+                "expectedOutput": "2 3",
+                "match": "items-any-order"
             },
             {
                 "input": "2\n7 7\n1",
-                "expectedOutput": "7"
+                "expectedOutput": "7",
+                "match": "items-any-order"
             }
         ],
         "judge0Limits": {
@@ -526,7 +531,7 @@ export const importedProblems: Problem[] = [
             "array",
             "prefix-sum"
         ],
-        "description": "Given an integer array nums, return an array output where output[i] is the product of all the elements of nums except nums[i]. Each product is guaranteed to fit in a 32-bit integer.    Follow-up: Could you solve it in O(n)O(n)O(n) time without using the division operation?",
+        "description": "Given an integer array nums, return an array output where output[i] is the product of all the elements of nums except nums[i]. Each product is guaranteed to fit in a 32-bit integer.    Follow-up: Could you solve it in O(n) time without using the division operation?",
         "constraints": [],
         "examples": [
             {
@@ -570,27 +575,27 @@ export const importedProblems: Problem[] = [
             "array",
             "hash-table"
         ],
-        "description": "You are given a 9 x 9 Sudoku board board. A Sudoku board is valid if the following rules are followed: Return true if the Sudoku board is valid, otherwise return false Note: A board does not need to be full or be solvable to be valid.",
+        "description": "You are given a 9 x 9 Sudoku board board. A Sudoku board is valid if the following rules are followed:\n\n- Each row contains the digits 1-9 without duplicates.\n- Each column contains the digits 1-9 without duplicates.\n- Each of the nine 3 x 3 sub-boxes contains the digits 1-9 without duplicates.\n\nReturn true if the Sudoku board is valid, otherwise return false.\n\nNote: A board does not need to be full or be solvable to be valid.",
         "constraints": [],
         "examples": [
             {
-                "input": "board =",
+                "input": "board = [\n  [\"1\",\"2\",\".\",\".\",\"3\",\".\",\".\",\".\",\".\"],\n  [\"4\",\".\",\".\",\"5\",\".\",\".\",\".\",\".\",\".\"],\n  [\".\",\"9\",\"8\",\".\",\".\",\".\",\".\",\".\",\"3\"],\n  [\"5\",\".\",\".\",\".\",\"6\",\".\",\".\",\".\",\"4\"],\n  [\".\",\".\",\".\",\"8\",\".\",\"3\",\".\",\".\",\"5\"],\n  [\"7\",\".\",\".\",\".\",\"2\",\".\",\".\",\".\",\"6\"],\n  [\".\",\".\",\".\",\".\",\".\",\".\",\"2\",\".\",\".\"],\n  [\".\",\".\",\".\",\"4\",\"1\",\"9\",\".\",\".\",\"8\"],\n  [\".\",\".\",\".\",\".\",\"8\",\".\",\".\",\"7\",\"9\"]\n]",
                 "output": "true",
                 "explanation": ""
             },
             {
-                "input": "board =",
+                "input": "board = [\n  [\"1\",\"2\",\".\",\".\",\"3\",\".\",\".\",\".\",\".\"],\n  [\"4\",\".\",\".\",\"5\",\".\",\".\",\".\",\".\",\".\"],\n  [\".\",\"9\",\"1\",\".\",\".\",\".\",\".\",\".\",\"3\"],\n  [\"5\",\".\",\".\",\".\",\"6\",\".\",\".\",\".\",\"4\"],\n  [\".\",\".\",\".\",\"8\",\".\",\"3\",\".\",\".\",\"5\"],\n  [\"7\",\".\",\".\",\".\",\"2\",\".\",\".\",\".\",\"6\"],\n  [\".\",\".\",\".\",\".\",\".\",\".\",\"2\",\".\",\".\"],\n  [\".\",\".\",\".\",\"4\",\"1\",\"9\",\".\",\".\",\"8\"],\n  [\".\",\".\",\".\",\".\",\"8\",\".\",\".\",\"7\",\"9\"]\n]",
                 "output": "false",
                 "explanation": ""
             }
         ],
         "testCases": [
             {
-                "input": "",
+                "input": "1 2 . . 3 . . . .\n4 . . 5 . . . . .\n. 9 8 . . . . . 3\n5 . . . 6 . . . 4\n. . . 8 . 3 . . 5\n7 . . . 2 . . . 6\n. . . . . . 2 . .\n. . . 4 1 9 . . 8\n. . . . 8 . . 7 9",
                 "expectedOutput": "true"
             },
             {
-                "input": "",
+                "input": "1 2 . . 3 . . . .\n4 . . 5 . . . . .\n. 9 1 . . . . . 3\n5 . . . 6 . . . 4\n. . . 8 . 3 . . 5\n7 . . . 2 . . . 6\n. . . . . . 2 . .\n. . . 4 1 9 . . 8\n. . . . 8 . . 7 9",
                 "expectedOutput": "false"
             }
         ],
@@ -790,14 +795,14 @@ export const importedProblems: Problem[] = [
     },
     {
         "id": "two-sum-ii-input-array-is-sorted",
-        "title": "Two Sum Ii Input Array Is Sorted",
+        "title": "Two Sum II Input Array Is Sorted",
         "difficulty": "Medium",
         "category": "Array",
         "tags": [
             "array",
             "two-pointers"
         ],
-        "description": "Given an array of integers numbers that is sorted in non-decreasing order. Return the indices (1-indexed) of two numbers, [index1, index2], such that they add up to a given target number target and index1 < index2. Note that index1 and index2 cannot be equal, therefore you may not use the same element twice. There will always be exactly one valid solution. Your solution must use O(1)O(1)O(1) additional space.",
+        "description": "Given an array of integers numbers that is sorted in non-decreasing order. Return the indices (1-indexed) of two numbers, [index1, index2], such that they add up to a given target number target and index1 < index2. Note that index1 and index2 cannot be equal, therefore you may not use the same element twice. There will always be exactly one valid solution. Your solution must use O(1) additional space.",
         "constraints": [],
         "examples": [
             {
@@ -854,15 +859,18 @@ export const importedProblems: Problem[] = [
         "testCases": [
             {
                 "input": "6\n-1 0 1 2 -1 -4",
-                "expectedOutput": "-1 -1 2 -1 0 1"
+                "expectedOutput": "-1 -1 2\n-1 0 1",
+                "match": "items-any-order"
             },
             {
                 "input": "3\n0 1 1",
-                "expectedOutput": ""
+                "expectedOutput": "",
+                "match": "items-any-order"
             },
             {
                 "input": "3\n0 0 0",
-                "expectedOutput": "0 0 0"
+                "expectedOutput": "0 0 0",
+                "match": "items-any-order"
             }
         ],
         "judge0Limits": {
@@ -872,7 +880,7 @@ export const importedProblems: Problem[] = [
             "stack_limit": 64000
         },
         "languageId": 54,
-        "starterCode": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    vector<vector<int>> threeSum(vector<int>& nums) {\n        \n    }\n};\n\nint main() {\n    ios_base::sync_with_stdio(false);\n    cin.tie(NULL);\n    \n    int n;\n    cin >> n;\n    vector<int> nums(n);\n    for (int i = 0; i < n; ++i) {\n        cin >> nums[i];\n    }\n    \n    Solution sol;\n    vector<vector<int>> result = sol.threeSum(nums);\n    \n    for (const auto& triplet : result) {\n        for (int num : triplet) {\n            cout << num << \" \";\n        }\n        cout << \"\\n\";\n    }\n    \n    return 0;\n}",
+        "starterCode": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    vector<vector<int>> threeSum(vector<int>& nums) {\n        \n    }\n};\n\nint main() {\n    ios_base::sync_with_stdio(false);\n    cin.tie(NULL);\n\n    int n;\n    cin >> n;\n    vector<int> nums(n);\n    for (int i = 0; i < n; ++i) cin >> nums[i];\n\n    Solution sol;\n    // One result per line\n    for (const auto& row : sol.threeSum(nums)) {\n        if (row.empty()) cout << \"[]\";\n        for (size_t i = 0; i < row.size(); ++i) cout << (i ? \" \" : \"\") << row[i];\n        cout << \"\\n\";\n    }\n    return 0;\n}",
         "editorial": "Approach\n\n1. Brute Force\n\nThe brute-force approach simply tries every possible triplet.Since we check all combinations (i, j, k) with i < j < k, we are guaranteed to find all sets of three numbers that sum to zero.Sorting helps keep the triplets in order and makes it easier to avoid duplicates by storing them in a set.\n\nComplexity:\nTime: O(n3)\nSpace: O(m)\n\n\n2. Hash Map\n\nAfter sorting the array, we can fix two numbers and look for the third number that completes the triplet.To do this efficiently, we use a hash map that stores how many times each number appears.As we pick the first and second numbers, we temporarily reduce their counts in the map so we don't reuse them.Then we check whether the needed third value still exists in the map.Sorting also helps us skip duplicates easily so we only add unique triplets.\n\nComplexity:\nTime: O(n2)\nSpace: O(n)\n\n\n3. Two Pointers\n\nAfter sorting the array, we can fix one number and then search for the other two using the two-pointer technique.Sorting helps in two ways:\n\nComplexity:\nTime: O(n2)\nSpace: O(1)\n\n\nCommon Pitfalls\n\n• Forgetting to Skip Duplicates\nA common mistake is not properly skipping duplicate values, which leads to duplicate triplets in the result. After sorting, when you find a valid triplet, you must skip over all identical values for the first element (outer loop) and the left pointer. Failing to do this causes wrong answers on inputs like [-1, -1, 0, 1, 1]. \n\n• Not Sorting the Array First\nThe two-pointer approach only works correctly on a sorted array. Without sorting, moving pointers based on sum comparisons does not guarantee you will find all valid triplets. Always sort the input array before applying the two-pointer technique. \n\n• Incorrect Early Termination\nWhen the first element nums[i] is positive, all remaining elements are also positive (since the array is sorted), so no triplet can sum to zero. However, incorrectly breaking when nums[i] >= 0 instead of nums[i] > 0 misses cases like [0, 0, 0]. The break condition should be nums[i] > 0, not nums[i] >= 0. ",
         "acceptanceRate": 0.5
     },
@@ -1092,7 +1100,7 @@ export const importedProblems: Problem[] = [
     },
     {
         "id": "valid-palindrome-ii",
-        "title": "Valid Palindrome Ii",
+        "title": "Valid Palindrome II",
         "difficulty": "Easy",
         "category": "String",
         "tags": [
@@ -1329,7 +1337,7 @@ export const importedProblems: Problem[] = [
             "string",
             "stack"
         ],
-        "description": "You are given a string s consisting of the following characters: '(', ')', '{', '}', '[' and ']'. The input string s is valid if and only if: Return true if s is a valid string, and false otherwise.",
+        "description": "You are given a string s consisting of the following characters: '(', ')', '{', '}', '[' and ']'. The input string s is valid if and only if:\n\n- Every open bracket is closed by the same type of close bracket.\n- Open brackets are closed in the correct order.\n- Every close bracket has a corresponding open bracket of the same type.\n\nReturn true if s is a valid string, and false otherwise.",
         "constraints": [],
         "examples": [
             {
@@ -1476,11 +1484,11 @@ export const importedProblems: Problem[] = [
         ],
         "testCases": [
             {
-                "input": "10\n2\n1 4\n2\n3 2",
+                "input": "10\n2\n1 4\n3 2",
                 "expectedOutput": "1"
             },
             {
-                "input": "10\n4\n4 1 0 7\n4\n2 2 1 1",
+                "input": "10\n4\n4 1 0 7\n2 2 1 1",
                 "expectedOutput": "3"
             }
         ],
@@ -1608,11 +1616,11 @@ export const importedProblems: Problem[] = [
         ],
         "testCases": [
             {
-                "input": "3\n1,2,4,8 10,11,12,13 14,20,30,40\n10",
+                "input": "3\n1,2,4,8\n10,11,12,13\n14,20,30,40\n10",
                 "expectedOutput": "true"
             },
             {
-                "input": "3\n1,2,4,8 10,11,12,13 14,20,30,40\n15",
+                "input": "3\n1,2,4,8\n10,11,12,13\n14,20,30,40\n15",
                 "expectedOutput": "false"
             }
         ],
@@ -1637,7 +1645,7 @@ export const importedProblems: Problem[] = [
             "binary-search",
             "design"
         ],
-        "description": "Implement a time-based key-value data structure that supports: Implement the TimeMap class: Note: For all calls to set, the timestamps are in strictly increasing order.",
+        "description": "Implement a time-based key-value data structure that supports storing several values for the same key at different timestamps, and retrieving the value of a key at a given timestamp.\n\nImplement the TimeMap class:\n\n- `TimeMap()` initializes the object.\n- `set(key, value, timestamp)` stores the value for the key at that timestamp.\n- `get(key, timestamp)` returns the most recent value that was set for the key at or before that timestamp, or an empty string if there is none.\n\nNote: For all calls to set, the timestamps are in strictly increasing order.",
         "constraints": [],
         "examples": [
             {
@@ -1648,8 +1656,8 @@ export const importedProblems: Problem[] = [
         ],
         "testCases": [
             {
-                "input": "",
-                "expectedOutput": "null  null  \"happy\"  \"happy\"  null  \"sad\""
+                "input": "set alice happy 1\nget alice 1\nget alice 2\nset alice sad 3\nget alice 3",
+                "expectedOutput": "null null \"happy\" \"happy\" null \"sad\""
             }
         ],
         "judge0Limits": {
@@ -1659,7 +1667,7 @@ export const importedProblems: Problem[] = [
             "stack_limit": 64000
         },
         "languageId": 54,
-        "starterCode": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass TimeMap {\npublic:\n    TimeMap() {\n        // Constructor\n    }\n    \n    void set(string key, string value, int timestamp) {\n        \n    }\n    \n    string get(string key, int timestamp) {\n        \n        return \"\";\n    }\n};\n\nint main() {\n    ios_base::sync_with_stdio(false);\n    cin.tie(NULL);\n    \n    TimeMap timeMap;\n    \n    // Example input parsing and method calls based on the test case\n    timeMap.set(\"love\", \"happy\", 10);\n    cout << \"null \";\n    timeMap.set(\"love\", \"sad\", 20);\n    cout << \"null \";\n    cout << \"\\\"\" << timeMap.get(\"love\", 5) << \"\\\" \";\n    cout << \"\\\"\" << timeMap.get(\"love\", 10) << \"\\\" \";\n    cout << \"null \";\n    cout << \"\\\"\" << timeMap.get(\"love\", 20) << \"\\\"\";\n    \n    return 0;\n}",
+        "starterCode": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass TimeMap {\npublic:\n    TimeMap() {\n        // Constructor\n    }\n    \n    void set(string key, string value, int timestamp) {\n        \n    }\n    \n    string get(string key, int timestamp) {\n        \n        return \"\";\n    }\n};\n\nint main() {\n    ios_base::sync_with_stdio(false);\n    cin.tie(NULL);\n\n    TimeMap timeMap;\n    cout << \"null \";\n    string command, key;\n    while (cin >> command >> key) {\n        if (command == \"set\") {\n            string value;\n            int timestamp;\n            cin >> value >> timestamp;\n            timeMap.set(key, value, timestamp);\n            cout << \"null \";\n        } else {\n            int timestamp;\n            cin >> timestamp;\n            cout << \"\\\"\" << timeMap.get(key, timestamp) << \"\\\" \";\n        }\n    }\n    cout << endl;\n    return 0;\n}",
         "editorial": "Approach\n\n1. Brute Force\n\nWe want to store values for a key along with timestamps, and when someone asks for a value at a given time, we must return the latest value set at or before that timestamp.\n\nComplexity:\nTime: O(1)\nSpace: O(m * n)\n\n\n2. Binary Search (Sorted Map)\n\nFor each key, we store all its (timestamp, value) pairs in sorted order by timestamp.\n\nComplexity:\nTime: O(n)\nSpace: O(m * n)\n\n\n3. Binary Search (Array)\n\nEach key stores its values in the order they were inserted, and timestamps are guaranteed to be increasing for each key.This means we can keep a simple list of (value, timestamp) pairs for every key.\n\nComplexity:\nTime: O(1)\nSpace: O(m * n)\n\n\nCommon Pitfalls\n\n• Using Exact Match Instead of Floor Search\nA common mistake is searching for an exact timestamp match instead of finding the largest timestamp less than or equal to the query. Binary search should find the rightmost value satisfying timestamp <= query, not an exact match. If no exact match exists but earlier timestamps do, returning an empty string is incorrect. \n\n• Off-By-One Errors in Binary Search\nBinary search boundaries are tricky. Using bisect_left instead of bisect_right, or not adjusting the index after the search, leads to returning values from timestamps greater than the query. Always verify your binary search returns the correct floor value by testing edge cases like querying before any set operation. \n\n• Returning Empty String When Key Exists But Timestamp Is Too Early\nWhen a key exists but all stored timestamps are greater than the query timestamp, the correct behavior is to return an empty string. Some implementations incorrectly return the earliest stored value instead. Always check that your found index is valid (non-negative) before accessing the value. ",
         "acceptanceRate": 0.5
     },
@@ -1809,7 +1817,7 @@ export const importedProblems: Problem[] = [
         "tags": [
             "linked-list"
         ],
-        "description": "You are given the head of a linked list of length n. Unlike a singly linked list, each node contains an additional pointer random, which may point to any node in the list, or null. Create a deep copy of the list.  The deep copy should consist of exactly n new nodes, each including: Note: None of the pointers in the new list should point to nodes in the original list. Return the head of the copied linked list. In the examples, the linked list is represented as a list of n nodes. Each node is represented as a pair of [val, random_index] where random_index is the index of the node (0-indexed) that the random pointer points to, or null if it does not point to any node.",
+        "description": "You are given the head of a linked list of length n. Unlike a singly linked list, each node contains an additional pointer random, which may point to any node in the list, or null. Create a deep copy of the list.  The deep copy should consist of exactly n new nodes, each including:\n\n- The original value `val` of the copied node.\n- A `next` pointer to the new node that corresponds to the `next` pointer of the original node.\n- A `random` pointer to the new node that corresponds to the `random` pointer of the original node.\n\nNote: None of the pointers in the new list should point to nodes in the original list. Return the head of the copied linked list. In the examples, the linked list is represented as a list of n nodes. Each node is represented as a pair of [val, random_index] where random_index is the index of the node (0-indexed) that the random pointer points to, or null if it does not point to any node.",
         "constraints": [],
         "examples": [
             {
@@ -1825,12 +1833,12 @@ export const importedProblems: Problem[] = [
         ],
         "testCases": [
             {
-                "input": "4\n3, 7,3 4,0 5,1",
-                "expectedOutput": "3 null 7 3 4 0 5 1"
+                "input": "4\n3,null 7,3 4,0 5,1",
+                "expectedOutput": "[3,null] [7,3] [4,0] [5,1]"
             },
             {
-                "input": "3\n1, 2,2 3,2",
-                "expectedOutput": "1 null 2 2 3 2"
+                "input": "3\n1,null 2,2 3,2",
+                "expectedOutput": "[1,null] [2,2] [3,2]"
             }
         ],
         "judge0Limits": {
@@ -1840,7 +1848,7 @@ export const importedProblems: Problem[] = [
             "stack_limit": 64000
         },
         "languageId": 54,
-        "starterCode": "#include <bits/stdc++.h>\nusing namespace std;\n\n// Definition for a Node.\nclass Node {\npublic:\n    int val;\n    Node* next;\n    Node* random;\n    \n    Node(int _val) {\n        val = _val;\n        next = NULL;\n        random = NULL;\n    }\n};\n\nclass Solution {\npublic:\n    Node* copyListWithRandomPointer(Node* head) {\n        \n        return nullptr;\n    }\n};\n\nint main() {\n    ios_base::sync_with_stdio(false);\n    cin.tie(NULL);\n    \n    int n;\n    cin >> n;\n    vector<pair<int, int>> nodes(n);\n    for (int i = 0; i < n; ++i) {\n        string s;\n        cin >> s;\n        replace(s.begin(), s.end(), ',', ' ');\n        stringstream ss(s);\n        ss >> nodes[i].first >> nodes[i].second;\n    }\n    \n    // Create the original list\n    vector<Node*> originalNodes(n, nullptr);\n    for (int i = 0; i < n; ++i) {\n        originalNodes[i] = new Node(nodes[i].first);\n    }\n    for (int i = 0; i < n - 1; ++i) {\n        originalNodes[i]->next = originalNodes[i + 1];\n    }\n    for (int i = 0; i < n; ++i) {\n        if (nodes[i].second != -1) {\n            originalNodes[i]->random = originalNodes[nodes[i].second];\n        }\n    }\n    \n    Solution sol;\n    Node* copiedHead = sol.copyListWithRandomPointer(originalNodes[0]);\n    \n    // Output the copied list\n    Node* curr = copiedHead;\n    while (curr != nullptr) {\n        cout << curr->val << \" \";\n        if (curr->random) {\n            cout << curr->random->val << \" \";\n        } else {\n            cout << \"null \";\n        }\n        curr = curr->next;\n    }\n    \n    return 0;\n}",
+        "starterCode": "#include <bits/stdc++.h>\nusing namespace std;\n\n// Definition for a Node.\nclass Node {\npublic:\n    int val;\n    Node* next;\n    Node* random;\n    \n    Node(int _val) {\n        val = _val;\n        next = NULL;\n        random = NULL;\n    }\n};\n\nclass Solution {\npublic:\n    Node* copyListWithRandomPointer(Node* head) {\n        \n        return nullptr;\n    }\n};\n\nint main() {\n    ios_base::sync_with_stdio(false);\n    cin.tie(NULL);\n\n    // Each node is \"val,random_index\", for example: 3,null 7,3\n    int n;\n    cin >> n;\n    vector<Node*> nodes;\n    vector<string> randoms(n);\n    for (int i = 0; i < n; ++i) {\n        string text;\n        cin >> text;\n        size_t comma = text.find(',');\n        nodes.push_back(new Node(stoi(text.substr(0, comma))));\n        randoms[i] = text.substr(comma + 1);\n        if (i > 0) nodes[i - 1]->next = nodes[i];\n    }\n    for (int i = 0; i < n; ++i) {\n        if (randoms[i] != \"null\") nodes[i]->random = nodes[stoi(randoms[i])];\n    }\n\n    Solution sol;\n    Node* copy = sol.copyListWithRandomPointer(n > 0 ? nodes[0] : nullptr);\n    map<Node*, int> position;\n    int length = 0;\n    for (Node* node = copy; node && !position.count(node); node = node->next) position[node] = length++;\n    for (Node* node : nodes) {\n        if (position.count(node)) {\n            cout << \"Not a deep copy: the new list contains a node of the original\" << endl;\n            return 0;\n        }\n    }\n    for (Node* node = copy; length-- > 0; node = node->next) {\n        cout << \"[\" << node->val << \",\";\n        if (!node->random) cout << \"null\";\n        else if (position.count(node->random)) cout << position[node->random];\n        else cout << \"a node outside the new list\";\n        cout << \"] \";\n    }\n    cout << endl;\n    return 0;\n}",
         "editorial": "Approach\n\n1. Recursion + Hash Map\n\nWe must create a deep copy of a linked list where each node has both next and random pointers.The main difficulty: multiple nodes may point to the same random node, so we must ensure each original node is copied exactly once.\n\nComplexity:\nTime: O(n)\nSpace: O(n)\n\n\n2. Hash Map (Two Pass)\n\nWe want to copy a linked list where each node has both next and random pointers.The challenge is that the random pointer can point anywhere — forward, backward, or even None.So we must ensure every original node is copied exactly once, and all pointers are reconnected correctly.\n\nComplexity:\nTime: O(n)\nSpace: O(n)\n\n\n3. Hash Map (One Pass)\n\nWe want to copy a linked list where every node has a next pointer and a random pointer.Normally we need two passes: one to create nodes, and another to connect pointers.But we can actually do both at the same time by using a hash map that automatically creates a copy node whenever we access it.\n\nComplexity:\nTime: O(n)\nSpace: O(n)\n\n\n4. Space Optimized - I\n\nWe want to copy the list without using extra space like a hash map.The trick is to interleave copied nodes inside the original list:\n\nComplexity:\nTime: O(n)\nSpace: O(1)\n\n\n5. Space Optimized - II\n\nThis method also avoids extra space like a hash map, but instead of inserting copied nodes into the next pointer chain, we temporarily use the random pointer to store the copied nodes.\n\nComplexity:\nTime: O(n)\nSpace: O(1)\n\n\nCommon Pitfalls\n\n• Creating Multiple Copies of the Same Node\nWithout a hash map to track already-copied nodes, you might create duplicate copies when multiple random pointers point to the same node. Always check if a node has been copied before creating a new copy. \n\n• Forgetting to Handle Null Random Pointers\nThe random pointer can be null. Attempting to access properties of null causes crashes. Always check for null before dereferencing. \n\n• Not Restoring Original List in Space-Optimized Solutions\nIn the interleaving approach, failing to properly unweave the two lists corrupts the original list and may break the copied list's pointers. The separation step must correctly restore both next pointers. ",
         "acceptanceRate": 0.5
     },
@@ -1926,20 +1934,20 @@ export const importedProblems: Problem[] = [
             "stack_limit": 64000
         },
         "languageId": 54,
-        "starterCode": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    int findTheDuplicateNumber(vector<int>& nums) {\n        \n        return 0;\n    }\n};\n\nint main() {\n    ios_base::sync_with_stdio(false);\n    cin.tie(NULL);\n    \n    int n;\n    cin >> n;\n    vector<int> nums(n + 1);\n    for (int i = 0; i < n + 1; ++i) {\n        cin >> nums[i];\n    }\n    \n    Solution sol;\n    int result = sol.findTheDuplicateNumber(nums);\n    cout << result << endl;\n    \n    return 0;\n}",
+        "starterCode": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    int findTheDuplicateNumber(vector<int>& nums) {\n        \n        return 0;\n    }\n};\n\nint main() {\n    ios_base::sync_with_stdio(false);\n    cin.tie(NULL);\n\n    int n;\n    cin >> n;\n    vector<int> nums(n);\n    for (int i = 0; i < n; ++i) cin >> nums[i];\n\n    Solution sol;\n    cout << sol.findTheDuplicateNumber(nums) << endl;\n    return 0;\n}",
         "editorial": "Approach\n\n1. Sorting\n\nIf we sort the array, any duplicate numbers will appear next to each other.So after sorting, we just scan once and check if any two consecutive elements are equal.The first equal pair we find is the duplicate.\n\nComplexity:\nTime: O(nlog n)\nSpace: O(1)\n\n\n2. Hash Set\n\nWe can detect duplicates by remembering which numbers we have already seen.As we scan the array, each new number is checked:\n\nComplexity:\nTime: O(n)\nSpace: O(n)\n\n\n3. Array\n\nSince the values in the array are from 1 to n, we can use an array to track whether we've seen a number before.Each number directly maps to an index (num - 1).\n\nComplexity:\nTime: O(n)\nSpace: O(n)\n\n\n4. Negative Marking\n\nSince every value is between 1 and n, each number corresponds to an index in the array (num - 1).We can use the array itself as a marking tool:\n\nComplexity:\nTime: O(n)\nSpace: O(1)\n\n\n5. Binary Search\n\nThis method uses binary search on the value range, not on the array itself.\n\nComplexity:\nTime: O(nlog n)\nSpace: O(1)\n\n\n6. Bit Manipulation\n\nEvery number from 1 to n−1 should appear exactly once, but in the array, one number appears twice.So for each bit position, we compare:\n\nComplexity:\nTime: O(32 * n)\nSpace: O(1)\n\n\n7. Fast And Slow Pointers\n\nTreat the array like a linked list, where each index points to the next index given by its value.Because one number is duplicated, two indices will point into the same chain, creating a cycle — exactly like a linked list with a loop.\n\nComplexity:\nTime: O(n)\nSpace: O(1)\n\n\nCommon Pitfalls\n\n• Modifying the Array When Not Allowed\nSome problem variants require not modifying the input array. Solutions like negative marking or in-place sorting alter the original data. Always check the constraints before choosing an approach that mutates the input. \n\n• Off-by-One Errors in Index Mapping\nSince values range from 1 to n but array indices start at 0, forgetting to subtract 1 when mapping values to indices causes out-of-bounds errors or incorrect results. For example, value n maps to index n-1, not index n. \n\n• Misunderstanding Floyd's Cycle Detection Entry Point\nIn the fast and slow pointer approach, the meeting point of the two pointers is not the duplicate number. After they meet, you must start a new pointer from index 0 and move both pointers one step at a time until they meet again. This second meeting point is the cycle entry, which corresponds to the duplicate value. ",
         "acceptanceRate": 0.5
     },
     {
         "id": "lru-cache",
-        "title": "Lru Cache",
+        "title": "LRU Cache",
         "difficulty": "Medium",
         "category": "Linked List",
         "tags": [
             "linked-list",
             "design"
         ],
-        "description": "Implement the Least Recently Used (LRU) cache class LRUCache. The class should support the following operations A key is considered used if a get or a put operation is called on it. Ensure that get and put each run in O(1)O(1)O(1) average time complexity.",
+        "description": "Implement the Least Recently Used (LRU) cache class LRUCache. The class should support the following operations:\n\n- `LRUCache(capacity)` initializes the cache with a positive capacity.\n- `get(key)` returns the value of the key if it is in the cache, otherwise -1.\n- `put(key, value)` updates the value of the key, or adds it. If that takes the cache over its capacity, the least recently used key is removed.\n\nA key is considered used if a get or a put operation is called on it. Ensure that get and put each run in O(1) average time complexity.",
         "constraints": [],
         "examples": [
             {
@@ -1950,8 +1958,8 @@ export const importedProblems: Problem[] = [
         ],
         "testCases": [
             {
-                "input": "",
-                "expectedOutput": "null  null  10  null  null  20  -1"
+                "input": "2\nput 1 10\nget 1\nput 2 20\nput 3 30\nget 2\nget 1",
+                "expectedOutput": "null null 10 null null 20 -1"
             }
         ],
         "judge0Limits": {
@@ -1961,7 +1969,7 @@ export const importedProblems: Problem[] = [
             "stack_limit": 64000
         },
         "languageId": 54,
-        "starterCode": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass LRUCache {\npublic:\n    LRUCache(int capacity) {\n        \n    }\n    \n    int get(int key) {\n        \n        return -1;\n    }\n    \n    void put(int key, int value) {\n        \n    }\n};\n\nint main() {\n    ios_base::sync_with_stdio(false);\n    cin.tie(NULL);\n    \n    int capacity;\n    cin >> capacity;\n    LRUCache lruCache(capacity);\n    \n    string command;\n    while (cin >> command) {\n        if (command == \"put\") {\n            int key, value;\n            cin >> key >> value;\n            lruCache.put(key, value);\n            cout << \"null \";\n        } else if (command == \"get\") {\n            int key;\n            cin >> key;\n            int result = lruCache.get(key);\n            cout << result << \" \";\n        }\n    }\n    \n    return 0;\n}",
+        "starterCode": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass LRUCache {\npublic:\n    LRUCache(int capacity) {\n        \n    }\n    \n    int get(int key) {\n        \n        return -1;\n    }\n    \n    void put(int key, int value) {\n        \n    }\n};\n\nint main() {\n    ios_base::sync_with_stdio(false);\n    cin.tie(NULL);\n\n    int capacity;\n    cin >> capacity;\n    LRUCache lruCache(capacity);\n    cout << \"null \";\n    string command;\n    int key;\n    while (cin >> command >> key) {\n        if (command == \"put\") {\n            int value;\n            cin >> value;\n            lruCache.put(key, value);\n            cout << \"null \";\n        } else {\n            cout << lruCache.get(key) << \" \";\n        }\n    }\n    cout << endl;\n    return 0;\n}",
         "editorial": "Approach\n\n1. Brute Force\n\nWe store all (key, value) pairs in a list.To follow LRU (Least Recently Used) behavior:\n\nComplexity:\nTime: O(n)\nSpace: O(n)\n\n\n2. Doubly Linked List\n\nWe want all operations to be O(1) while still following LRU (Least Recently Used) rules.\n\nComplexity:\nTime: O(1)\nSpace: O(n)\n\n\n3. Built-In Data Structure\n\nMany languages provide a built-in ordered map / dictionary that:\n\nComplexity:\nTime: O(1)\nSpace: O(n)\n\n\nCommon Pitfalls\n\n• Forgetting to Update on Get Operations\nA critical LRU requirement is that get() operations also update recency. Many implementations correctly update order on put() but forget that accessing a key via get() should also move it to the most recently used position. This breaks the LRU invariant and causes wrong evictions. \n\n• Incorrect Doubly Linked List Pointer Updates\nWhen implementing the doubly linked list approach, pointer manipulation errors are common. When removing a node, you must update both prev.next and next.prev. When inserting, you must update four pointers: the new node's prev and next, plus the adjacent nodes' pointers. Missing any of these updates corrupts the list structure. \n\n• Not Storing Keys in List Nodes\nWhen evicting the least recently used item, you need to remove it from both the linked list and the hash map. If your list nodes only store values (not keys), you cannot efficiently find and remove the corresponding hash map entry. Always store the key in each list node to enable O(1) eviction. ",
         "acceptanceRate": 0.5
     },
@@ -1995,7 +2003,7 @@ export const importedProblems: Problem[] = [
         ],
         "testCases": [
             {
-                "input": "3\n1,2,4 1,3,5 3,6",
+                "input": "3\n1,2,4\n1,3,5\n3,6",
                 "expectedOutput": "1 1 2 3 3 4 5 6"
             },
             {
@@ -2003,7 +2011,7 @@ export const importedProblems: Problem[] = [
                 "expectedOutput": ""
             },
             {
-                "input": "1",
+                "input": "1\n",
                 "expectedOutput": ""
             }
         ],
@@ -2066,7 +2074,7 @@ export const importedProblems: Problem[] = [
             "stack_limit": 64000
         },
         "languageId": 54,
-        "starterCode": "#include <bits/stdc++.h>\nusing namespace std;\n\nstruct TreeNode {\n    int val;\n    TreeNode *left;\n    TreeNode *right;\n    TreeNode(int x) : val(x), left(NULL), right(NULL) {}\n};\n\nclass Solution {\npublic:\n    TreeNode* invertBinaryTree(TreeNode* root) {\n        \n        return root;\n    }\n};\n\nTreeNode* buildTree(const vector<int>& nodes, int index) {\n    if (index >= nodes.size() || nodes[index] == -1) return nullptr;\n    TreeNode* root = new TreeNode(nodes[index]);\n    root->left = buildTree(nodes, 2 * index + 1);\n    root->right = buildTree(nodes, 2 * index + 2);\n    return root;\n}\n\nvoid printPreOrder(TreeNode* root) {\n    if (!root) return;\n    cout << root->val << \" \";\n    printPreOrder(root->left);\n    printPreOrder(root->right);\n}\n\nint main() {\n    ios_base::sync_with_stdio(false);\n    cin.tie(NULL);\n    \n    Solution sol;\n    \n    int n;\n    cin >> n;\n    vector<int> nodes(n);\n    for (int i = 0; i < n; ++i) {\n        cin >> nodes[i];\n    }\n    \n    TreeNode* root = buildTree(nodes, 0);\n    TreeNode* invertedRoot = sol.invertBinaryTree(root);\n    \n    printPreOrder(invertedRoot);\n    cout << endl;\n    \n    return 0;\n}",
+        "starterCode": "#include <bits/stdc++.h>\nusing namespace std;\n\nstruct TreeNode {\n    int val;\n    TreeNode *left;\n    TreeNode *right;\n    TreeNode(int x) : val(x), left(NULL), right(NULL) {}\n};\n\nclass Solution {\npublic:\n    TreeNode* invertBinaryTree(TreeNode* root) {\n        \n        return root;\n    }\n};\n\nint main() {\n    ios_base::sync_with_stdio(false);\n    cin.tie(NULL);\n\n    // Reads a tree in level order, for example: 1 2 3 null 4\n    auto readTree = []() -> TreeNode* {\n        int n;\n        cin >> n;\n        vector<TreeNode*> nodes;\n        for (int i = 0; i < n; ++i) {\n            string value;\n            cin >> value;\n            nodes.push_back(value == \"null\" ? nullptr : new TreeNode(stoi(value)));\n        }\n        size_t child = 1;\n        for (size_t i = 0; i < child && child < nodes.size(); ++i) {\n            if (!nodes[i]) continue;\n            nodes[i]->left = nodes[child++];\n            if (child < nodes.size()) nodes[i]->right = nodes[child++];\n        }\n        return nodes.empty() ? nullptr : nodes[0];\n    };\n    // Prints a tree in level order, without the nulls at the end\n    auto printTree = [](TreeNode* root) {\n        vector<string> values;\n        queue<TreeNode*> pending;\n        pending.push(root);\n        while (!pending.empty()) {\n            TreeNode* node = pending.front();\n            pending.pop();\n            values.push_back(node ? to_string(node->val) : \"null\");\n            if (node) {\n                pending.push(node->left);\n                pending.push(node->right);\n            }\n        }\n        while (!values.empty() && values.back() == \"null\") values.pop_back();\n        for (size_t i = 0; i < values.size(); ++i) cout << (i ? \" \" : \"\") << values[i];\n        cout << endl;\n    };\n\n    Solution sol;\n    printTree(sol.invertBinaryTree(readTree()));\n    return 0;\n}",
         "editorial": "Approach\n\n1. Breadth First Search\n\nTo invert (mirror) a binary tree, every node must swap its left and right children. Using Breadth-First Search (BFS), we process the tree level-by-level:\n\nComplexity:\nTime: O(n)\nSpace: O(n)\n\n\n2. Depth First Search\n\nInverting a binary tree means swapping every node’s left and right subtree.With Depth-First Search (DFS), we use recursion to invert the tree in a top-down manner:\n\nComplexity:\nTime: O(n)\nSpace: O(n)\n\n\n3. Iterative DFS\n\nIterative DFS inverts a binary tree using an explicit stack instead of recursion.The idea is the same as recursive DFS:\n\nComplexity:\nTime: O(n)\nSpace: O(n)\n\n\nCommon Pitfalls\n\n• Not Handling Null Root\nForgetting to check for a null root causes null pointer exceptions. Always return null immediately if the root is null. \n\n• Swapping After Recursive Calls\nIf you swap children after making recursive calls, you end up swapping already-inverted subtrees back. The swap must happen before or the recursion will undo the inversion. \n\n• Using Wrong References After Swap\nAfter swapping, root.left now points to what was previously root.right. When recursing, make sure you're using the correct references for the swapped children. \n\n• Modifying While Traversing Incorrectly\nIn iterative approaches, ensure you push children to the stack after swapping, not before. Pushing before the swap means you're adding references to positions that will change. ",
         "acceptanceRate": 0.5
     },
@@ -2099,11 +2107,11 @@ export const importedProblems: Problem[] = [
         ],
         "testCases": [
             {
-                "input": "6\n1 2 3   4",
+                "input": "6\n1 2 3 null null 4",
                 "expectedOutput": "true"
             },
             {
-                "input": "8\n1 2 3   4  5",
+                "input": "8\n1 2 3 null null 4 null 5",
                 "expectedOutput": "false"
             },
             {
@@ -2118,7 +2126,7 @@ export const importedProblems: Problem[] = [
             "stack_limit": 64000
         },
         "languageId": 54,
-        "starterCode": "#include <bits/stdc++.h>\nusing namespace std;\n\nstruct TreeNode {\n    int val;\n    TreeNode *left;\n    TreeNode *right;\n    TreeNode(int x) : val(x), left(NULL), right(NULL) {}\n};\n\nclass Solution {\npublic:\n    bool isBalanced(TreeNode* root) {\n        \n    }\n};\n\nTreeNode* buildTree(const vector<int>& nodes, int& index) {\n    if (index >= nodes.size() || nodes[index] == -1) {\n        index++;\n        return nullptr;\n    }\n    TreeNode* root = new TreeNode(nodes[index++]);\n    root->left = buildTree(nodes, index);\n    root->right = buildTree(nodes, index);\n    return root;\n}\n\nint main() {\n    ios_base::sync_with_stdio(false);\n    cin.tie(NULL);\n    \n    Solution sol;\n    \n    int n;\n    cin >> n;\n    vector<int> nodes(n);\n    for (int i = 0; i < n; ++i) {\n        string val;\n        cin >> val;\n        if (val == \"null\") {\n            nodes[i] = -1;\n        } else {\n            nodes[i] = stoi(val);\n        }\n    }\n    \n    int index = 0;\n    TreeNode* root = buildTree(nodes, index);\n    \n    bool result = sol.isBalanced(root);\n    cout << (result ? \"true\" : \"false\") << endl;\n    \n    return 0;\n}",
+        "starterCode": "#include <bits/stdc++.h>\nusing namespace std;\n\nstruct TreeNode {\n    int val;\n    TreeNode *left;\n    TreeNode *right;\n    TreeNode(int x) : val(x), left(NULL), right(NULL) {}\n};\n\nclass Solution {\npublic:\n    bool isBalanced(TreeNode* root) {\n        \n    }\n};\n\nint main() {\n    ios_base::sync_with_stdio(false);\n    cin.tie(NULL);\n\n    // Reads a tree in level order, for example: 1 2 3 null 4\n    auto readTree = []() -> TreeNode* {\n        int n;\n        cin >> n;\n        vector<TreeNode*> nodes;\n        for (int i = 0; i < n; ++i) {\n            string value;\n            cin >> value;\n            nodes.push_back(value == \"null\" ? nullptr : new TreeNode(stoi(value)));\n        }\n        size_t child = 1;\n        for (size_t i = 0; i < child && child < nodes.size(); ++i) {\n            if (!nodes[i]) continue;\n            nodes[i]->left = nodes[child++];\n            if (child < nodes.size()) nodes[i]->right = nodes[child++];\n        }\n        return nodes.empty() ? nullptr : nodes[0];\n    };\n\n    Solution sol;\n    cout << (sol.isBalanced(readTree()) ? \"true\" : \"false\") << endl;\n    return 0;\n}",
         "editorial": "Approach\n\n1. Brute Force\n\nA tree is balanced if every node’s left and right subtree heights differ by at most 1.\n\nComplexity:\nTime: O(n2)\nSpace: O(n)\n\n\n2. Depth First Search\n\nThe brute-force solution wastes time by repeatedly recomputing subtree heights.We fix this by doing one DFS that returns two things at once for every node:\n\nComplexity:\nTime: O(n)\nSpace: O(h)\n\n\n3. Iterative DFS\n\nThe recursive DFS solution computes height and balance in one postorder traversal.This iterative version does the same thing, but simulates recursion using a stack.\n\nComplexity:\nTime: O(n)\nSpace: O(n)\n\n\nCommon Pitfalls\n\n• Only Checking the Root Node\nA tree is balanced only if every node (not just the root) has subtrees with heights differing by at most 1. Checking only the root misses imbalanced subtrees deeper in the tree. \n\n• Returning Height of 0 for Leaf Nodes\nA leaf node has height 1, not 0. Returning 0 for leaves causes off-by-one errors in height calculations. The base case should return 0 only for null nodes. ",
         "acceptanceRate": 0.5
     },
@@ -2155,7 +2163,7 @@ export const importedProblems: Problem[] = [
                 "expectedOutput": "true"
             },
             {
-                "input": "2\n4 7\n3\n4  7",
+                "input": "2\n4 7\n3\n4 null 7",
                 "expectedOutput": "false"
             },
             {
@@ -2170,7 +2178,7 @@ export const importedProblems: Problem[] = [
             "stack_limit": 64000
         },
         "languageId": 54,
-        "starterCode": "#include <bits/stdc++.h>\nusing namespace std;\n\n// Definition for a binary tree node.\nstruct TreeNode {\n    int val;\n    TreeNode *left;\n    TreeNode *right;\n    TreeNode() : val(0), left(nullptr), right(nullptr) {}\n    TreeNode(int x) : val(x), left(nullptr), right(nullptr) {}\n    TreeNode(int x, TreeNode *left, TreeNode *right) : val(x), left(left), right(right) {}\n};\n\nclass Solution {\npublic:\n    bool isSameTree(TreeNode* p, TreeNode* q) {\n        \n    }\n};\n\n// Helper function to build a tree from a list of values\nTreeNode* buildTree(const vector<int>& values, int& index) {\n    if (index >= values.size() || values[index] == -1) {\n        index++;\n        return nullptr;\n    }\n    TreeNode* root = new TreeNode(values[index++]);\n    root->left = buildTree(values, index);\n    root->right = buildTree(values, index);\n    return root;\n}\n\nint main() {\n    ios_base::sync_with_stdio(false);\n    cin.tie(NULL);\n    \n    Solution sol;\n    \n    int n1, n2;\n    cin >> n1;\n    vector<int> tree1(n1);\n    for (int i = 0; i < n1; ++i) {\n        cin >> tree1[i];\n    }\n    \n    cin >> n2;\n    vector<int> tree2(n2);\n    for (int i = 0; i < n2; ++i) {\n        cin >> tree2[i];\n    }\n    \n    int index1 = 0, index2 = 0;\n    TreeNode* root1 = buildTree(tree1, index1);\n    TreeNode* root2 = buildTree(tree2, index2);\n    \n    bool result = sol.isSameTree(root1, root2);\n    cout << (result ? \"true\" : \"false\") << endl;\n    \n    return 0;\n}",
+        "starterCode": "#include <bits/stdc++.h>\nusing namespace std;\n\n// Definition for a binary tree node.\nstruct TreeNode {\n    int val;\n    TreeNode *left;\n    TreeNode *right;\n    TreeNode() : val(0), left(nullptr), right(nullptr) {}\n    TreeNode(int x) : val(x), left(nullptr), right(nullptr) {}\n    TreeNode(int x, TreeNode *left, TreeNode *right) : val(x), left(left), right(right) {}\n};\n\nclass Solution {\npublic:\n    bool isSameTree(TreeNode* p, TreeNode* q) {\n        \n    }\n};\n\nint main() {\n    ios_base::sync_with_stdio(false);\n    cin.tie(NULL);\n\n    // Reads a tree in level order, for example: 1 2 3 null 4\n    auto readTree = []() -> TreeNode* {\n        int n;\n        cin >> n;\n        vector<TreeNode*> nodes;\n        for (int i = 0; i < n; ++i) {\n            string value;\n            cin >> value;\n            nodes.push_back(value == \"null\" ? nullptr : new TreeNode(stoi(value)));\n        }\n        size_t child = 1;\n        for (size_t i = 0; i < child && child < nodes.size(); ++i) {\n            if (!nodes[i]) continue;\n            nodes[i]->left = nodes[child++];\n            if (child < nodes.size()) nodes[i]->right = nodes[child++];\n        }\n        return nodes.empty() ? nullptr : nodes[0];\n    };\n\n    TreeNode* p = readTree();\n    TreeNode* q = readTree();\n\n    Solution sol;\n    cout << (sol.isSameTree(p, q) ? \"true\" : \"false\") << endl;\n    return 0;\n}",
         "editorial": "Approach\n\n1. Depth First Search\n\nTwo binary trees are the same if:\n\nComplexity:\nTime: O(n)\nSpace: O(n)\n\n\n2. Iterative DFS\n\nInstead of using recursion, we can use an explicit stack to compare the two trees.Each stack entry contains a pair of nodes—one from each tree—that should match.\n\nComplexity:\nTime: O(n)\nSpace: O(n)\n\n\n3. Breadth First Search\n\nBFS (level-order traversal) lets us compare the two trees level by level.We maintain two queues—one for each tree. At every step, we remove a pair of nodesthat should match:\n\nComplexity:\nTime: O(n)\nSpace: O(n)\n\n\nCommon Pitfalls\n\n• Incorrect Null Check Order\nA common mistake is checking node values before verifying both nodes exist. If one node is null and you access its value, you get a null pointer exception. Always check if both nodes are null first, then if exactly one is null, before comparing values. \n\n• Comparing Only Values Without Structure\nSome solutions compare just the values using traversals like inorder or preorder, ignoring tree structure. Two trees can have identical traversal sequences but different structures. You must verify both the values and the structural positions match at every node. ",
         "acceptanceRate": 0.5
     },
@@ -2202,7 +2210,7 @@ export const importedProblems: Problem[] = [
                 "expectedOutput": "true"
             },
             {
-                "input": "8\n1 2 3 4 5   6\n3\n2 4 5",
+                "input": "8\n1 2 3 4 5 null null 6\n3\n2 4 5",
                 "expectedOutput": "false"
             }
         ],
@@ -2213,7 +2221,7 @@ export const importedProblems: Problem[] = [
             "stack_limit": 64000
         },
         "languageId": 54,
-        "starterCode": "#include <bits/stdc++.h>\nusing namespace std;\n\nstruct TreeNode {\n    int val;\n    TreeNode *left;\n    TreeNode *right;\n    TreeNode() : val(0), left(nullptr), right(nullptr) {}\n    TreeNode(int x) : val(x), left(nullptr), right(nullptr) {}\n    TreeNode(int x, TreeNode *left, TreeNode *right) : val(x), left(left), right(right) {}\n};\n\nclass Solution {\npublic:\n    bool isSubtree(TreeNode* root, TreeNode* subRoot) {\n        \n        return false;\n    }\n};\n\nTreeNode* buildTree(vector<int>& nodes, int& index) {\n    if (index >= nodes.size() || nodes[index] == -1) {\n        index++;\n        return nullptr;\n    }\n    TreeNode* root = new TreeNode(nodes[index++]);\n    root->left = buildTree(nodes, index);\n    root->right = buildTree(nodes, index);\n    return root;\n}\n\nint main() {\n    ios_base::sync_with_stdio(false);\n    cin.tie(NULL);\n    \n    Solution sol;\n    \n    int n;\n    cin >> n;\n    vector<int> rootNodes(n);\n    for (int i = 0; i < n; ++i) {\n        cin >> rootNodes[i];\n    }\n    \n    int m;\n    cin >> m;\n    vector<int> subRootNodes(m);\n    for (int i = 0; i < m; ++i) {\n        cin >> subRootNodes[i];\n    }\n    \n    int index = 0;\n    TreeNode* root = buildTree(rootNodes, index);\n    index = 0;\n    TreeNode* subRoot = buildTree(subRootNodes, index);\n    \n    bool result = sol.isSubtree(root, subRoot);\n    cout << (result ? \"true\" : \"false\") << endl;\n    \n    return 0;\n}",
+        "starterCode": "#include <bits/stdc++.h>\nusing namespace std;\n\nstruct TreeNode {\n    int val;\n    TreeNode *left;\n    TreeNode *right;\n    TreeNode() : val(0), left(nullptr), right(nullptr) {}\n    TreeNode(int x) : val(x), left(nullptr), right(nullptr) {}\n    TreeNode(int x, TreeNode *left, TreeNode *right) : val(x), left(left), right(right) {}\n};\n\nclass Solution {\npublic:\n    bool isSubtree(TreeNode* root, TreeNode* subRoot) {\n        \n        return false;\n    }\n};\n\nint main() {\n    ios_base::sync_with_stdio(false);\n    cin.tie(NULL);\n\n    // Reads a tree in level order, for example: 1 2 3 null 4\n    auto readTree = []() -> TreeNode* {\n        int n;\n        cin >> n;\n        vector<TreeNode*> nodes;\n        for (int i = 0; i < n; ++i) {\n            string value;\n            cin >> value;\n            nodes.push_back(value == \"null\" ? nullptr : new TreeNode(stoi(value)));\n        }\n        size_t child = 1;\n        for (size_t i = 0; i < child && child < nodes.size(); ++i) {\n            if (!nodes[i]) continue;\n            nodes[i]->left = nodes[child++];\n            if (child < nodes.size()) nodes[i]->right = nodes[child++];\n        }\n        return nodes.empty() ? nullptr : nodes[0];\n    };\n\n    TreeNode* root = readTree();\n    TreeNode* subRoot = readTree();\n\n    Solution sol;\n    cout << (sol.isSubtree(root, subRoot) ? \"true\" : \"false\") << endl;\n    return 0;\n}",
         "editorial": "Approach\n\n1. Depth First Search (DFS)\n\nTo check whether one tree is a subtree of another, we do two things:\n\nComplexity:\nTime: O(m * n)\nSpace: O(m+n)\n\n\n2. Serialization And Pattern Matching\n\nInstead of comparing trees directly, we can first turn each tree into a string and then just check whether one string is contained in the other.\n\nComplexity:\nTime: O(m+n)\nSpace: O(m+n)\n\n\nCommon Pitfalls\n\n• Confusing Subtree with Substructure\nA subtree must match exactly from a node down to all its leaves. A common mistake is checking only if the values match without verifying that the entire structure below also matches. If subRoot has children, those children must also exist and match in the main tree. Simply finding a node with the same value is not sufficient. \n\n• Incorrect Null Handling in Tree Comparison\nWhen comparing two trees for equality, both trees must have null children in the same positions. A frequent error is returning true when one node is null and the other is not, or failing to check both left and right subtrees. The base case must ensure that both nodes being compared are either both null (return true) or both non-null with matching values before recursing. ",
         "acceptanceRate": 0.5
     },
@@ -2241,11 +2249,11 @@ export const importedProblems: Problem[] = [
         ],
         "testCases": [
             {
-                "input": "9\n5 3 8 1 4 7 9  2\n3\n8",
+                "input": "8\n5 3 8 1 4 7 9 2\n3 8",
                 "expectedOutput": "5"
             },
             {
-                "input": "9\n5 3 8 1 4 7 9  2\n3\n4",
+                "input": "8\n5 3 8 1 4 7 9 2\n3 4",
                 "expectedOutput": "3"
             }
         ],
@@ -2294,15 +2302,15 @@ export const importedProblems: Problem[] = [
         ],
         "testCases": [
             {
-                "input": "7\n1 2 3  4  5",
+                "input": "7\n1 2 3 null 4 null 5",
                 "expectedOutput": "1 3 5"
             },
             {
-                "input": "8\n1 2 3 4    5",
+                "input": "8\n1 2 3 4 null null null 5",
                 "expectedOutput": "1 3 4 5"
             },
             {
-                "input": "3\n1  2",
+                "input": "3\n1 null 2",
                 "expectedOutput": "1 2"
             },
             {
@@ -2317,7 +2325,7 @@ export const importedProblems: Problem[] = [
             "stack_limit": 64000
         },
         "languageId": 54,
-        "starterCode": "#include <bits/stdc++.h>\nusing namespace std;\n\nstruct TreeNode {\n    int val;\n    TreeNode *left;\n    TreeNode *right;\n    TreeNode(int x) : val(x), left(NULL), right(NULL) {}\n};\n\nclass Solution {\npublic:\n    vector<int> binaryTreeRightSideView(TreeNode* root) {\n        \n        return {};\n    }\n};\n\nTreeNode* buildTree(const vector<int>& nodes) {\n    if (nodes.empty() || nodes[0] == 0) return nullptr;\n    TreeNode* root = new TreeNode(nodes[0]);\n    queue<TreeNode*> q;\n    q.push(root);\n    int i = 1;\n    while (!q.empty() && i < nodes.size()) {\n        TreeNode* current = q.front();\n        q.pop();\n        if (nodes[i] != 0) {\n            current->left = new TreeNode(nodes[i]);\n            q.push(current->left);\n        }\n        i++;\n        if (i < nodes.size() && nodes[i] != 0) {\n            current->right = new TreeNode(nodes[i]);\n            q.push(current->right);\n        }\n        i++;\n    }\n    return root;\n}\n\nint main() {\n    ios_base::sync_with_stdio(false);\n    cin.tie(NULL);\n    \n    Solution sol;\n    \n    int n;\n    cin >> n;\n    vector<int> nodes(n);\n    for (int i = 0; i < n; ++i) {\n        cin >> nodes[i];\n    }\n    \n    TreeNode* root = buildTree(nodes);\n    vector<int> result = sol.binaryTreeRightSideView(root);\n    \n    for (int i = 0; i < result.size(); ++i) {\n        if (i > 0) cout << \" \";\n        cout << result[i];\n    }\n    cout << endl;\n    \n    return 0;\n}",
+        "starterCode": "#include <bits/stdc++.h>\nusing namespace std;\n\nstruct TreeNode {\n    int val;\n    TreeNode *left;\n    TreeNode *right;\n    TreeNode(int x) : val(x), left(NULL), right(NULL) {}\n};\n\nclass Solution {\npublic:\n    vector<int> binaryTreeRightSideView(TreeNode* root) {\n        \n        return {};\n    }\n};\n\nint main() {\n    ios_base::sync_with_stdio(false);\n    cin.tie(NULL);\n\n    // Reads a tree in level order, for example: 1 2 3 null 4\n    auto readTree = []() -> TreeNode* {\n        int n;\n        cin >> n;\n        vector<TreeNode*> nodes;\n        for (int i = 0; i < n; ++i) {\n            string value;\n            cin >> value;\n            nodes.push_back(value == \"null\" ? nullptr : new TreeNode(stoi(value)));\n        }\n        size_t child = 1;\n        for (size_t i = 0; i < child && child < nodes.size(); ++i) {\n            if (!nodes[i]) continue;\n            nodes[i]->left = nodes[child++];\n            if (child < nodes.size()) nodes[i]->right = nodes[child++];\n        }\n        return nodes.empty() ? nullptr : nodes[0];\n    };\n\n    Solution sol;\n    vector<int> result = sol.binaryTreeRightSideView(readTree());\n    for (size_t i = 0; i < result.size(); ++i) cout << (i ? \" \" : \"\") << result[i];\n    cout << endl;\n    return 0;\n}",
         "editorial": "Approach\n\n1. Depth First Search\n\nTo see the right side of a tree, at each depth we only care about the first node we encounter when looking from the right.\n\nComplexity:\nTime: O(n)\nSpace: O(n)\n\n\n2. Breadth First Search\n\nIn BFS we explore the tree level by level.If we look at each level from left to right, the last node we encounter at that level is the one visible from the right side.\n\nComplexity:\nTime: O(n)\nSpace: O(n)\n\n\nCommon Pitfalls\n\n• Only Traversing Right Children\nThe rightmost visible node at each level is not always in the right subtree. When the right subtree is shorter than the left, deeper left nodes become visible from the right. \n\n• Using DFS With Left-First Traversal Without Adjustment\nIn DFS, if you visit left children before right children, you must update (not just set) the result for each depth. Otherwise, only left-side nodes are captured. \n\n• Forgetting to Track Level Size in BFS\nIn BFS, you must process all nodes at the current level before moving to the next. Without tracking the level size, you cannot determine which node is rightmost at each level. ",
         "acceptanceRate": 0.5
     },
@@ -2345,7 +2353,7 @@ export const importedProblems: Problem[] = [
         ],
         "testCases": [
             {
-                "input": "7\n2 1 1 3  1 5",
+                "input": "7\n2 1 1 3 null 1 5",
                 "expectedOutput": "3"
             },
             {
@@ -2360,7 +2368,7 @@ export const importedProblems: Problem[] = [
             "stack_limit": 64000
         },
         "languageId": 54,
-        "starterCode": "#include <bits/stdc++.h>\nusing namespace std;\n\nstruct TreeNode {\n    int val;\n    TreeNode *left;\n    TreeNode *right;\n    TreeNode(int x) : val(x), left(NULL), right(NULL) {}\n};\n\nclass Solution {\npublic:\n    int countGoodNodesInBinaryTree(TreeNode* root) {\n        \n        return 0;\n    }\n};\n\nTreeNode* buildTree(const vector<int>& nodes, int& index) {\n    if (index >= nodes.size() || nodes[index] == -1) {\n        index++;\n        return nullptr;\n    }\n    TreeNode* root = new TreeNode(nodes[index++]);\n    root->left = buildTree(nodes, index);\n    root->right = buildTree(nodes, index);\n    return root;\n}\n\nint main() {\n    ios_base::sync_with_stdio(false);\n    cin.tie(NULL);\n    \n    Solution sol;\n    \n    int n;\n    cin >> n;\n    vector<int> nodes(n);\n    for (int i = 0; i < n; ++i) {\n        cin >> nodes[i];\n    }\n    \n    int index = 0;\n    TreeNode* root = buildTree(nodes, index);\n    \n    int result = sol.countGoodNodesInBinaryTree(root);\n    cout << result << endl;\n    \n    return 0;\n}",
+        "starterCode": "#include <bits/stdc++.h>\nusing namespace std;\n\nstruct TreeNode {\n    int val;\n    TreeNode *left;\n    TreeNode *right;\n    TreeNode(int x) : val(x), left(NULL), right(NULL) {}\n};\n\nclass Solution {\npublic:\n    int countGoodNodesInBinaryTree(TreeNode* root) {\n        \n        return 0;\n    }\n};\n\nint main() {\n    ios_base::sync_with_stdio(false);\n    cin.tie(NULL);\n\n    // Reads a tree in level order, for example: 1 2 3 null 4\n    auto readTree = []() -> TreeNode* {\n        int n;\n        cin >> n;\n        vector<TreeNode*> nodes;\n        for (int i = 0; i < n; ++i) {\n            string value;\n            cin >> value;\n            nodes.push_back(value == \"null\" ? nullptr : new TreeNode(stoi(value)));\n        }\n        size_t child = 1;\n        for (size_t i = 0; i < child && child < nodes.size(); ++i) {\n            if (!nodes[i]) continue;\n            nodes[i]->left = nodes[child++];\n            if (child < nodes.size()) nodes[i]->right = nodes[child++];\n        }\n        return nodes.empty() ? nullptr : nodes[0];\n    };\n\n    Solution sol;\n    cout << sol.countGoodNodesInBinaryTree(readTree()) << endl;\n    return 0;\n}",
         "editorial": "Approach\n\n1. Depth First Search\n\nA node is “good” if on the path from the root to that node, no earlier node has a value greater than it.So while traversing the tree, we just need to carry the maximum value seen so far on the current path.\n\nComplexity:\nTime: O(n)\nSpace: O(n)\n\n\n2. Breadth First Search\n\nA node is “good” if along the path from the root to that node, no earlier node has a value greater than it.Using BFS, we can traverse level by level while carrying the maximum value seen so far for each path.Whenever we visit a node, we compare its value with that max — if it's greater or equal, this node is good.\n\nComplexity:\nTime: O(n)\nSpace: O(n)\n\n\nCommon Pitfalls\n\n• Using Strictly Greater Than Instead of Greater Than or Equal\nA node is \"good\" if its value is greater than OR EQUAL to all ancestors. Using node.val > maxVal instead of node.val >= maxVal causes the root and equal-valued paths to be missed. \n\n• Initializing maxVal Too High\nStarting with maxVal = 0 or maxVal = root.val can cause issues with negative values. Initialize with negative infinity or the root's value to correctly count the root as a good node. \n\n• Sharing maxVal Across Sibling Subtrees\nThe maximum value must be tracked per-path, not globally. Updating a shared variable instead of passing the new max to each recursive call causes incorrect comparisons across different branches. ",
         "acceptanceRate": 0.5
     },
@@ -2403,7 +2411,7 @@ export const importedProblems: Problem[] = [
             "stack_limit": 64000
         },
         "languageId": 54,
-        "starterCode": "#include <bits/stdc++.h>\nusing namespace std;\n\n// Definition for a binary tree node.\nstruct TreeNode {\n    int val;\n    TreeNode *left;\n    TreeNode *right;\n    TreeNode() : val(0), left(nullptr), right(nullptr) {}\n    TreeNode(int x) : val(x), left(nullptr), right(nullptr) {}\n    TreeNode(int x, TreeNode *left, TreeNode *right) : val(x), left(left), right(right) {}\n};\n\nclass Solution {\npublic:\n    TreeNode* constructBinaryTreeFromPreorderAndInorderTraversal(vector<int>& preorder, vector<int>& inorder) {\n        \n        return nullptr;\n    }\n};\n\n// Helper function to print the tree in level order\nvoid printLevelOrder(TreeNode* root) {\n    if (!root) return;\n    queue<TreeNode*> q;\n    q.push(root);\n    while (!q.empty()) {\n        TreeNode* node = q.front();\n        q.pop();\n        if (node) {\n            cout << node->val << \" \";\n            q.push(node->left);\n            q.push(node->right);\n        } else {\n            cout << \"null \";\n        }\n    }\n}\n\nint main() {\n    ios_base::sync_with_stdio(false);\n    cin.tie(NULL);\n    \n    int n;\n    cin >> n;\n    vector<int> preorder(n);\n    for (int i = 0; i < n; ++i) {\n        cin >> preorder[i];\n    }\n    \n    int m;\n    cin >> m;\n    vector<int> inorder(m);\n    for (int i = 0; i < m; ++i) {\n        cin >> inorder[i];\n    }\n    \n    Solution sol;\n    TreeNode* root = sol.constructBinaryTreeFromPreorderAndInorderTraversal(preorder, inorder);\n    \n    printLevelOrder(root);\n    \n    return 0;\n}",
+        "starterCode": "#include <bits/stdc++.h>\nusing namespace std;\n\n// Definition for a binary tree node.\nstruct TreeNode {\n    int val;\n    TreeNode *left;\n    TreeNode *right;\n    TreeNode() : val(0), left(nullptr), right(nullptr) {}\n    TreeNode(int x) : val(x), left(nullptr), right(nullptr) {}\n    TreeNode(int x, TreeNode *left, TreeNode *right) : val(x), left(left), right(right) {}\n};\n\nclass Solution {\npublic:\n    TreeNode* constructBinaryTreeFromPreorderAndInorderTraversal(vector<int>& preorder, vector<int>& inorder) {\n        \n        return nullptr;\n    }\n};\n\nint main() {\n    ios_base::sync_with_stdio(false);\n    cin.tie(NULL);\n\n    int n;\n    cin >> n;\n    vector<int> preorder(n);\n    for (int i = 0; i < n; ++i) cin >> preorder[i];\n    int m;\n    cin >> m;\n    vector<int> inorder(m);\n    for (int i = 0; i < m; ++i) cin >> inorder[i];\n    // Prints a tree in level order, without the nulls at the end\n    auto printTree = [](TreeNode* root) {\n        vector<string> values;\n        queue<TreeNode*> pending;\n        pending.push(root);\n        while (!pending.empty()) {\n            TreeNode* node = pending.front();\n            pending.pop();\n            values.push_back(node ? to_string(node->val) : \"null\");\n            if (node) {\n                pending.push(node->left);\n                pending.push(node->right);\n            }\n        }\n        while (!values.empty() && values.back() == \"null\") values.pop_back();\n        for (size_t i = 0; i < values.size(); ++i) cout << (i ? \" \" : \"\") << values[i];\n        cout << endl;\n    };\n\n    Solution sol;\n    printTree(sol.constructBinaryTreeFromPreorderAndInorderTraversal(preorder, inorder));\n    return 0;\n}",
         "editorial": "Approach\n\n1. Depth First Search\n\nThe first element of the preorder array is always the root. We can find this root's position in the inorder array, which divides inorder into left and right subtrees. Elements before the root in inorder belong to the left subtree, and elements after belong to the right subtree. The same split applies to preorder. We recursively build left and right subtrees using the corresponding portions of both arrays.\n\nComplexity:\nTime: O(n2)\nSpace: O(n)\n\n\n2. Hash Map + Depth First Search\n\nIn the basic DFS approach, we search for the root's position in inorder using linear search, which takes O(n) time per node. By precomputing a hash map from values to their indices in inorder, we can find the root's position in O(1) time. We also avoid creating new arrays by passing indices that define the current subarray boundaries.\n\nComplexity:\nTime: O(n)\nSpace: O(n)\n\n\n3. Depth First Search (Optimal)\n\nWe can avoid the hash map entirely by using a limit-based approach. Instead of explicitly finding the root's position, we pass a \"limit\" value that tells us when to stop building the left subtree. When we encounter the limit value in inorder, we know the left subtree is complete. The preorder index tells us which node to create next, and the inorder index tells us when we have finished a subtree.\n\nComplexity:\nTime: O(n)\nSpace: O(n)\n\n\n4. Morris Traversal\n\nMorris traversal allows us to build the tree iteratively without using a recursion stack. The idea is to use the right pointers of nodes to temporarily store parent references, simulating the call stack. We build nodes as we iterate through preorder, connecting them via left/right pointers. When we finish a left subtree (detected by matching the inorder sequence), we restore the original structure by clearing temporary links and moving up the tree.\n\nComplexity:\nTime: O(n)\nSpace: O(1)\n\n\nCommon Pitfalls\n\n• Off-by-One Error When Splitting Arrays\nThe split point mid represents the root's index in inorder. When slicing preorder, the left subtree uses preorder[1:mid+1] (not preorder[1:mid]), since there are exactly mid elements in the left subtree. \n\n• Building Right Subtree Before Left Subtree\nWhen using a global preorder index, the left subtree must be built first. Preorder visits root, then left, then right. Building right first consumes wrong nodes from the preorder array. \n\n• Confusing Preorder and Inorder Roles\nThe root always comes from preorder (first element), while the split point is found in inorder. Swapping these roles produces an incorrect tree structure. ",
         "acceptanceRate": 0.5
     },
@@ -2435,7 +2443,7 @@ export const importedProblems: Problem[] = [
                 "expectedOutput": "6"
             },
             {
-                "input": "8\n-15 10 20   15 5 -5",
+                "input": "8\n-15 10 20 null null 15 5 -5",
                 "expectedOutput": "40"
             }
         ],
@@ -2446,7 +2454,7 @@ export const importedProblems: Problem[] = [
             "stack_limit": 64000
         },
         "languageId": 54,
-        "starterCode": "#include <bits/stdc++.h>\nusing namespace std;\n\nstruct TreeNode {\n    int val;\n    TreeNode *left;\n    TreeNode *right;\n    TreeNode(int x) : val(x), left(NULL), right(NULL) {}\n};\n\nclass Solution {\npublic:\n    int binaryTreeMaximumPathSum(TreeNode* root) {\n        \n        return 0;\n    }\n};\n\nTreeNode* buildTree(const vector<int>& values, int& index) {\n    if (index >= values.size() || values[index] == -1) {\n        index++;\n        return nullptr;\n    }\n    TreeNode* node = new TreeNode(values[index++]);\n    node->left = buildTree(values, index);\n    node->right = buildTree(values, index);\n    return node;\n}\n\nint main() {\n    ios_base::sync_with_stdio(false);\n    cin.tie(NULL);\n    \n    Solution sol;\n    \n    int n;\n    cin >> n;\n    vector<int> values(n);\n    for (int i = 0; i < n; ++i) {\n        cin >> values[i];\n    }\n    \n    int index = 0;\n    TreeNode* root = buildTree(values, index);\n    \n    int result = sol.binaryTreeMaximumPathSum(root);\n    cout << result << endl;\n    \n    return 0;\n}",
+        "starterCode": "#include <bits/stdc++.h>\nusing namespace std;\n\nstruct TreeNode {\n    int val;\n    TreeNode *left;\n    TreeNode *right;\n    TreeNode(int x) : val(x), left(NULL), right(NULL) {}\n};\n\nclass Solution {\npublic:\n    int binaryTreeMaximumPathSum(TreeNode* root) {\n        \n        return 0;\n    }\n};\n\nint main() {\n    ios_base::sync_with_stdio(false);\n    cin.tie(NULL);\n\n    // Reads a tree in level order, for example: 1 2 3 null 4\n    auto readTree = []() -> TreeNode* {\n        int n;\n        cin >> n;\n        vector<TreeNode*> nodes;\n        for (int i = 0; i < n; ++i) {\n            string value;\n            cin >> value;\n            nodes.push_back(value == \"null\" ? nullptr : new TreeNode(stoi(value)));\n        }\n        size_t child = 1;\n        for (size_t i = 0; i < child && child < nodes.size(); ++i) {\n            if (!nodes[i]) continue;\n            nodes[i]->left = nodes[child++];\n            if (child < nodes.size()) nodes[i]->right = nodes[child++];\n        }\n        return nodes.empty() ? nullptr : nodes[0];\n    };\n\n    Solution sol;\n    cout << sol.binaryTreeMaximumPathSum(readTree()) << endl;\n    return 0;\n}",
         "editorial": "Approach\n\n1. Depth First Search\n\nFor each node, consider it as the highest point of a potential path.A path can pass through a node as:\n\nComplexity:\nTime: O(n2)\nSpace: O(n)\n\n\n2. Depth First Search (Optimal)\n\nIn the maximum path sum problem, a path can start and end anywhere in the tree, but it must go downward at each step (parent → child).\n\nComplexity:\nTime: O(n)\nSpace: O(n)\n\n\nCommon Pitfalls\n\n• Initializing Result to Zero Instead of Negative Infinity\nWhen all node values are negative, the maximum path sum is still negative. Initializing the result to 0 causes incorrect answers for trees with all negative values. \n\n• Forgetting to Clamp Negative Subtree Contributions to Zero\nA subtree with negative sum should not be included in the path. Failing to take max(0, subtree_sum) adds negative values that reduce the total. \n\n• Returning the Full Path Sum Instead of Single-Branch Sum\nThe recursive function must return only one branch (left OR right) to the parent, not both. Returning node.val + leftMax + rightMax allows invalid paths that fork at multiple nodes. \n\n• Not Considering Single-Node Paths\nA valid path can be just one node. The algorithm must consider node.val alone as a potential maximum, especially when both subtrees contribute negative values. \n\n• Confusing Path Sum With Downward Path\nThe maximum path can go through any node as the \"turning point\" (left subtree -> node -> right subtree). This is different from paths that only go downward from root to leaf. ",
         "acceptanceRate": 0.5
     },
@@ -2474,7 +2482,7 @@ export const importedProblems: Problem[] = [
         ],
         "testCases": [
             {
-                "input": "7\n1 2 3   4 5",
+                "input": "7\n1 2 3 null null 4 5",
                 "expectedOutput": "1 2 3 null null 4 5"
             },
             {
@@ -2489,7 +2497,7 @@ export const importedProblems: Problem[] = [
             "stack_limit": 64000
         },
         "languageId": 54,
-        "starterCode": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass TreeNode {\npublic:\n    int val;\n    TreeNode* left;\n    TreeNode* right;\n    TreeNode(int x) : val(x), left(NULL), right(NULL) {}\n};\n\nclass Solution {\npublic:\n    // Serialize a binary tree to a string\n    string serialize(TreeNode* root) {\n        \n        return \"\";\n    }\n\n    // Deserialize a string to a binary tree\n    TreeNode* deserialize(string data) {\n        \n        return nullptr;\n    }\n};\n\nint main() {\n    ios_base::sync_with_stdio(false);\n    cin.tie(NULL);\n    \n    Solution sol;\n    string input;\n    getline(cin, input);\n    \n    // Assuming input is a single line of space-separated integers\n    stringstream ss(input);\n    vector<string> nodes;\n    string node;\n    while (ss >> node) {\n        nodes.push_back(node);\n    }\n    \n    // Convert input to a binary tree\n    TreeNode* root = sol.deserialize(input);\n    \n    // Serialize the binary tree back to a string\n    string output = sol.serialize(root);\n    \n    // Print the output\n    cout << output << endl;\n    \n    return 0;\n}",
+        "starterCode": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass TreeNode {\npublic:\n    int val;\n    TreeNode* left;\n    TreeNode* right;\n    TreeNode(int x) : val(x), left(NULL), right(NULL) {}\n};\n\nclass Solution {\npublic:\n    // Serialize a binary tree to a string\n    string serialize(TreeNode* root) {\n        \n        return \"\";\n    }\n\n    // Deserialize a string to a binary tree\n    TreeNode* deserialize(string data) {\n        \n        return nullptr;\n    }\n};\n\nint main() {\n    ios_base::sync_with_stdio(false);\n    cin.tie(NULL);\n\n    // Reads a tree in level order, for example: 1 2 3 null 4\n    auto readTree = []() -> TreeNode* {\n        int n;\n        cin >> n;\n        vector<TreeNode*> nodes;\n        for (int i = 0; i < n; ++i) {\n            string value;\n            cin >> value;\n            nodes.push_back(value == \"null\" ? nullptr : new TreeNode(stoi(value)));\n        }\n        size_t child = 1;\n        for (size_t i = 0; i < child && child < nodes.size(); ++i) {\n            if (!nodes[i]) continue;\n            nodes[i]->left = nodes[child++];\n            if (child < nodes.size()) nodes[i]->right = nodes[child++];\n        }\n        return nodes.empty() ? nullptr : nodes[0];\n    };\n    // Prints a tree in level order, without the nulls at the end\n    auto printTree = [](TreeNode* root) {\n        vector<string> values;\n        queue<TreeNode*> pending;\n        pending.push(root);\n        while (!pending.empty()) {\n            TreeNode* node = pending.front();\n            pending.pop();\n            values.push_back(node ? to_string(node->val) : \"null\");\n            if (node) {\n                pending.push(node->left);\n                pending.push(node->right);\n            }\n        }\n        while (!values.empty() && values.back() == \"null\") values.pop_back();\n        for (size_t i = 0; i < values.size(); ++i) cout << (i ? \" \" : \"\") << values[i];\n        cout << endl;\n    };\n\n    // The tree has to survive the round trip; the string format is up to you\n    Solution writer, reader;\n    string data = writer.serialize(readTree());\n    printTree(reader.deserialize(data));\n    return 0;\n}",
         "editorial": "Approach\n\n1. Depth First Search\n\nWe want to turn a tree into a string (serialize) and then rebuild the same tree from that string (deserialize).We use preorder DFS (root → left → right) because it naturally records a node before its children.\n\nComplexity:\nTime: O(n)\nSpace: O(n)\n\n\n2. Breadth First Search\n\nInstead of using DFS, we treat the tree like a queue (level order traversal).BFS visits nodes level by level, so we simply record values in that order:\n\nComplexity:\nTime: O(n)\nSpace: O(n)\n\n\nCommon Pitfalls\n\n• Forgetting to Handle Null Nodes\nA common mistake is not encoding null children in the serialized string. Without explicit null markers (like \"N\"), the tree structure becomes ambiguous during deserialization. Two different trees could produce the same serialized string if nulls are omitted. \n\n• Using a Global Index Without Proper State Management\nWhen deserializing with DFS, using a simple integer variable as an index fails because the index must persist across recursive calls. In many languages, primitive integers are passed by value, so the incremented index is lost when returning from recursion. The solution is to use a mutable wrapper (like an array or object) to maintain the index state. \n\n• Incorrect Order of Building Left and Right Subtrees\nThe deserialization must rebuild children in the exact same order they were serialized. If you serialize using preorder (root, left, right), you must deserialize in preorder too. Building the right subtree before the left will produce an incorrect tree structure. \n\n• Not Handling Empty Trees\nAn empty tree (null root) is a valid input that requires special handling. Forgetting to check for this case in both serialization and deserialization leads to null pointer exceptions or incorrect output. \n\n• Delimiter Conflicts with Node Values\nUsing a delimiter that could appear in node values causes parsing errors. For example, if nodes can have negative values and you use - as a delimiter, parsing becomes ambiguous. Using a character that cannot appear in integer values (like ,) avoids this issue. ",
         "acceptanceRate": 0.5
     },
@@ -2502,7 +2510,7 @@ export const importedProblems: Problem[] = [
             "trie",
             "design"
         ],
-        "description": "A prefix tree (also known as a trie) is a tree data structure used to efficiently store and retrieve keys in a set of strings. Some applications of this data structure include auto-complete and spell checker systems. Implement the PrefixTree class:",
+        "description": "A prefix tree (also known as a trie) is a tree data structure used to efficiently store and retrieve keys in a set of strings. Some applications of this data structure include auto-complete and spell checker systems. Implement the Trie class:\n\n- `Trie()` initializes the object.\n- `insert(word)` adds the word to the trie.\n- `search(word)` returns true if the word was inserted before, otherwise false.\n- `startsWith(prefix)` returns true if any inserted word starts with the prefix, otherwise false.",
         "constraints": [],
         "examples": [
             {
@@ -2513,8 +2521,8 @@ export const importedProblems: Problem[] = [
         ],
         "testCases": [
             {
-                "input": "",
-                "expectedOutput": "null  null  true  false  true  null  true"
+                "input": "insert dog\nsearch dog\nsearch do\nstartsWith do\ninsert do\nsearch do",
+                "expectedOutput": "null null true false true null true"
             }
         ],
         "judge0Limits": {
@@ -2524,7 +2532,7 @@ export const importedProblems: Problem[] = [
             "stack_limit": 64000
         },
         "languageId": 54,
-        "starterCode": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Trie {\npublic:\n    /** Initialize your data structure here. */\n    Trie() {\n        \n    }\n    \n    /** Inserts a word into the trie. */\n    void insert(string word) {\n        \n    }\n    \n    /** Returns if the word is in the trie. */\n    bool search(string word) {\n        \n        return false;\n    }\n    \n    /** Returns if there is any word in the trie that starts with the given prefix. */\n    bool startsWith(string prefix) {\n        \n        return false;\n    }\n};\n\nint main() {\n    ios_base::sync_with_stdio(false);\n    cin.tie(NULL);\n    \n    Trie trie;\n    cout << \"null \"; // For the Trie constructor\n    \n    trie.insert(\"apple\");\n    cout << \"null \"; // For the insert operation\n    \n    cout << (trie.search(\"apple\") ? \"true \" : \"false \"); // For the search operation\n    cout << (trie.search(\"app\") ? \"true \" : \"false \"); // For the search operation\n    cout << (trie.startsWith(\"app\") ? \"true \" : \"false \"); // For the startsWith operation\n    \n    trie.insert(\"app\");\n    cout << \"null \"; // For the insert operation\n    \n    cout << (trie.search(\"app\") ? \"true\" : \"false\"); // For the search operation\n    \n    return 0;\n}",
+        "starterCode": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Trie {\npublic:\n    /** Initialize your data structure here. */\n    Trie() {\n        \n    }\n    \n    /** Inserts a word into the trie. */\n    void insert(string word) {\n        \n    }\n    \n    /** Returns if the word is in the trie. */\n    bool search(string word) {\n        \n        return false;\n    }\n    \n    /** Returns if there is any word in the trie that starts with the given prefix. */\n    bool startsWith(string prefix) {\n        \n        return false;\n    }\n};\n\nint main() {\n    ios_base::sync_with_stdio(false);\n    cin.tie(NULL);\n\n    Trie trie;\n    cout << \"null \";\n    string command, word;\n    while (cin >> command >> word) {\n        if (command == \"insert\") {\n            trie.insert(word);\n            cout << \"null \";\n        } else if (command == \"search\") {\n            cout << (trie.search(word) ? \"true \" : \"false \");\n        } else {\n            cout << (trie.startsWith(word) ? \"true \" : \"false \");\n        }\n    }\n    cout << endl;\n    return 0;\n}",
         "editorial": "Approach\n\n1. Prefix Tree (Array)\n\nA Prefix Tree (Trie) is a tree-like data structure designed for fast string operations.\n\nComplexity:\nTime: O(n)\nSpace: O(t)\n\n\n2. Prefix Tree (Hash Map)\n\nInitialize PrefixTree with an empty root TrieNode.\n\nComplexity:\nTime: O(n)\nSpace: O(t)\n\n\nCommon Pitfalls\n\n• Confusing search and startsWith\nA frequent mistake is returning true in search() whenever the traversal completes successfully, without checking the endOfWord flag. The search() method must verify that the final node marks the end of a complete word, while startsWith() only checks if the prefix path exists. For example, if \"apple\" is inserted, search(\"app\") should return false (no word ends there), but startsWith(\"app\") should return true. \n\n• Incorrect Character Index Calculation\nWhen using an array-based Trie with 26 children, the character must be converted to an index using c - 'a'. A common error is using the ASCII value directly without subtraction, which causes index out of bounds errors. Another mistake is assuming uppercase letters, which would require c - 'A' instead. Always ensure the input constraints match the indexing scheme. \n\n• Forgetting to Initialize Child Nodes\nWhen traversing during insert(), forgetting to create a new TrieNode when the child does not exist leads to null pointer exceptions on subsequent character accesses. The check if cur.children[i] == None: cur.children[i] = TrieNode() must happen before moving to the next node. Similarly, in the hash map approach, forgetting to add the character key before accessing it causes key errors. ",
         "acceptanceRate": 0.5
     },
@@ -2537,19 +2545,19 @@ export const importedProblems: Problem[] = [
             "trie",
             "design"
         ],
-        "description": "Design a data structure that supports adding new words and searching for existing words. Implement the WordDictionary class:",
+        "description": "Design a data structure that supports adding new words and searching for existing words. Implement the WordDictionary class:\n\n- `WordDictionary()` initializes the object.\n- `addWord(word)` adds the word to the data structure.\n- `search(word)` returns true if any added word matches, otherwise false. The word may contain dots `.`, which match any letter.",
         "constraints": [],
         "examples": [
             {
-                "input": "[\"WordDictionary\",\"addWord\",\"addWord\",\"addWord\",\"search\",\"search\",\"search\",\"search\"]",
+                "input": "[\"WordDictionary\", \"addWord\", \"day\", \"addWord\", \"bay\", \"addWord\", \"may\", \"search\", \"say\", \"search\", \"day\", \"search\", \".ay\", \"search\", \"b..\"]",
                 "output": "[null, null, null, null, false, true, true, true]",
                 "explanation": ""
             }
         ],
         "testCases": [
             {
-                "input": "",
-                "expectedOutput": "null  null  null  null  false  true  true  true"
+                "input": "addWord day\naddWord bay\naddWord may\nsearch say\nsearch day\nsearch .ay\nsearch b..",
+                "expectedOutput": "null null null null false true true true"
             }
         ],
         "judge0Limits": {
@@ -2559,13 +2567,13 @@ export const importedProblems: Problem[] = [
             "stack_limit": 64000
         },
         "languageId": 54,
-        "starterCode": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass WordDictionary {\npublic:\n    WordDictionary() {\n        // Constructor\n    }\n    \n    void addWord(string word) {\n        \n    }\n    \n    bool search(string word) {\n        \n        return false;\n    }\n};\n\nint main() {\n    ios_base::sync_with_stdio(false);\n    cin.tie(NULL);\n    \n    WordDictionary wordDictionary;\n    string command;\n    while (cin >> command) {\n        if (command == \"addWord\") {\n            string word;\n            cin >> word;\n            wordDictionary.addWord(word);\n            cout << \"null \";\n        } else if (command == \"search\") {\n            string word;\n            cin >> word;\n            bool result = wordDictionary.search(word);\n            cout << (result ? \"true \" : \"false \");\n        }\n    }\n    \n    return 0;\n}",
+        "starterCode": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass WordDictionary {\npublic:\n    WordDictionary() {\n        // Constructor\n    }\n    \n    void addWord(string word) {\n        \n    }\n    \n    bool search(string word) {\n        \n        return false;\n    }\n};\n\nint main() {\n    ios_base::sync_with_stdio(false);\n    cin.tie(NULL);\n\n    WordDictionary wordDictionary;\n    cout << \"null \";\n    string command, word;\n    while (cin >> command >> word) {\n        if (command == \"addWord\") {\n            wordDictionary.addWord(word);\n            cout << \"null \";\n        } else {\n            cout << (wordDictionary.search(word) ? \"true \" : \"false \");\n        }\n    }\n    cout << endl;\n    return 0;\n}",
         "editorial": "Approach\n\n1. Brute Force\n\nThe simplest way to solve this problem is to store all words as-is and check every stored word during search.\n\nComplexity:\nTime: O(1)\nSpace: O(m * n)\n\n\n2. Depth First Search (Trie)\n\nInitialize WordDictionary with empty root TrieNode\n\nComplexity:\nTime: O(n)\nSpace: O(t+n)\n\n\nCommon Pitfalls\n\n• Returning True at Any Node Instead of Word-End Nodes\nWhen the search reaches the end of the pattern, you must check if the current node marks the end of a valid word, not just that the node exists. A prefix match is not the same as a word match. \n\n• Not Exploring All Children for Wildcard\nWhen encountering a . wildcard, you must try all possible children nodes. A common mistake is returning after the first child or not iterating through all 26 possible characters. \n\n• Confusing Node Existence with Word Existence\nWhen a character is not found in the Trie, return False immediately. However, when using wildcards, absence of any children should also return False, but only after checking all possibilities. ",
         "acceptanceRate": 0.5
     },
     {
         "id": "word-search-ii",
-        "title": "Word Search Ii",
+        "title": "Word Search II",
         "difficulty": "Hard",
         "category": "Trie",
         "tags": [
@@ -2576,24 +2584,26 @@ export const importedProblems: Problem[] = [
         "constraints": [],
         "examples": [
             {
-                "input": "board = [",
+                "input": "board = [\n  [\"a\",\"b\",\"c\",\"d\"],\n  [\"s\",\"a\",\"a\",\"t\"],\n  [\"a\",\"c\",\"k\",\"e\"],\n  [\"a\",\"c\",\"d\",\"n\"]\n]\nwords = [\"bat\",\"cat\",\"back\",\"backend\",\"stack\"]",
                 "output": "[\"cat\",\"back\",\"backend\"]",
                 "explanation": ""
             },
             {
-                "input": "board = [",
+                "input": "board = [\n  [\"x\",\"o\"],\n  [\"x\",\"o\"]\n]\nwords = [\"xoxo\"]",
                 "output": "[]",
                 "explanation": ""
             }
         ],
         "testCases": [
             {
-                "input": "[",
-                "expectedOutput": "\"cat\" \"back\" \"backend\""
+                "input": "4 4\na b c d\ns a a t\na c k e\na c d n\n5\nbat cat back backend stack",
+                "expectedOutput": "cat back backend",
+                "match": "items-any-order"
             },
             {
-                "input": "[",
-                "expectedOutput": ""
+                "input": "2 2\nx o\nx o\n1\nxoxo",
+                "expectedOutput": "",
+                "match": "items-any-order"
             }
         ],
         "judge0Limits": {
@@ -2616,7 +2626,7 @@ export const importedProblems: Problem[] = [
             "heap",
             "design"
         ],
-        "description": "Design a class to find the kth largest integer in a stream of values, including duplicates. E.g. the 2nd largest from [1, 2, 3, 3] is 3. The stream is not necessarily sorted. Implement the following methods:",
+        "description": "Design a class to find the kth largest integer in a stream of values, including duplicates. E.g. the 2nd largest from [1, 2, 3, 3] is 3. The stream is not necessarily sorted. Implement the following methods:\n\n- `KthLargest(k, nums)` initializes the object with the integer `k` and the initial stream `nums`.\n- `add(val)` adds `val` to the stream and returns the kth largest integer in it.",
         "constraints": [],
         "examples": [
             {
@@ -2627,8 +2637,8 @@ export const importedProblems: Problem[] = [
         ],
         "testCases": [
             {
-                "input": "",
-                "expectedOutput": "null  3  3  3  5  6"
+                "input": "3\n4\n1 2 3 3\n3 5 6 7 8",
+                "expectedOutput": "null 3 3 3 5 6"
             }
         ],
         "judge0Limits": {
@@ -2638,7 +2648,7 @@ export const importedProblems: Problem[] = [
             "stack_limit": 64000
         },
         "languageId": 54,
-        "starterCode": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass KthLargest {\npublic:\n    KthLargest(int k, vector<int>& nums) {\n        \n    }\n    \n    int add(int val) {\n        \n        return 0;\n    }\n};\n\nint main() {\n    ios_base::sync_with_stdio(false);\n    cin.tie(NULL);\n    \n    int k, n;\n    cin >> k >> n;\n    vector<int> nums(n);\n    for (int i = 0; i < n; ++i) {\n        cin >> nums[i];\n    }\n    \n    KthLargest kthLargest(k, nums);\n    \n    int m;\n    cin >> m;\n    for (int i = 0; i < m; ++i) {\n        int val;\n        cin >> val;\n        cout << kthLargest.add(val) << \" \";\n    }\n    \n    return 0;\n}",
+        "starterCode": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass KthLargest {\npublic:\n    KthLargest(int k, vector<int>& nums) {\n        \n    }\n    \n    int add(int val) {\n        \n        return 0;\n    }\n};\n\nint main() {\n    ios_base::sync_with_stdio(false);\n    cin.tie(NULL);\n\n    int k;\n    cin >> k;\n    int n;\n    cin >> n;\n    vector<int> nums(n);\n    for (int i = 0; i < n; ++i) cin >> nums[i];\n    KthLargest kthLargest(k, nums);\n    cout << \"null \";\n    int val;\n    while (cin >> val) cout << kthLargest.add(val) << \" \";\n    cout << endl;\n    return 0;\n}",
         "editorial": "Approach\n\n1. Sorting\n\nWe want the k-th largest number in a stream of values.The simplest approach:Every time a new value comes in, insert it, sort the list, and then pick the element at position len(arr) - k.\n\nComplexity:\nTime: O(m * nlog n)\nSpace: O(m)\n\n\n2. Min-Heap\n\nTo maintain the k-th largest element in a stream of numbers, we do not need to store all values.Instead, we only need to keep track of the k largest elements seen so far.\n\nComplexity:\nTime: O(m * log k)\nSpace: O(k)\n\n\nCommon Pitfalls\n\n• Using a Max-Heap Instead of Min-Heap\nA common mistake is using a max-heap to find the k-th largest element. While it seems intuitive to keep the largest elements at the top, a max-heap would require storing all elements and repeatedly extracting the maximum k times for each query. A min-heap of size k is the correct choice because the root always holds the k-th largest element directly, allowing O(1) retrieval after each insertion. \n\n• Forgetting to Maintain Heap Size\nWhen using a min-heap, it is essential to remove the smallest element whenever the heap size exceeds k. Failing to do so means the heap grows unbounded, and the root no longer represents the k-th largest element. Always check and pop after each insertion to keep exactly k elements in the heap. ",
         "acceptanceRate": 0.5
     },
@@ -2667,11 +2677,13 @@ export const importedProblems: Problem[] = [
         "testCases": [
             {
                 "input": "2\n0,2 2,2\n1",
-                "expectedOutput": "0 2"
+                "expectedOutput": "0 2",
+                "match": "rows-any-order"
             },
             {
                 "input": "3\n0,2 2,0 2,2\n2",
-                "expectedOutput": "0 2 2 0"
+                "expectedOutput": "0 2\n2 0",
+                "match": "rows-any-order"
             }
         ],
         "judge0Limits": {
@@ -2681,7 +2693,7 @@ export const importedProblems: Problem[] = [
             "stack_limit": 64000
         },
         "languageId": 54,
-        "starterCode": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    vector<vector<int>> kClosestPointsToOrigin(vector<vector<int>>& points, int k) {\n        \n    }\n};\n\nint main() {\n    ios_base::sync_with_stdio(false);\n    cin.tie(NULL);\n    \n    int n;\n    cin >> n;\n    vector<vector<int>> points(n, vector<int>(2));\n    for (int i = 0; i < n; ++i) {\n        char comma;\n        cin >> points[i][0] >> comma >> points[i][1];\n    }\n    int k;\n    cin >> k;\n    \n    Solution sol;\n    vector<vector<int>> result = sol.kClosestPointsToOrigin(points, k);\n    \n    for (const auto& point : result) {\n        cout << point[0] << \" \" << point[1] << \" \";\n    }\n    cout << endl;\n    \n    return 0;\n}",
+        "starterCode": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    vector<vector<int>> kClosestPointsToOrigin(vector<vector<int>>& points, int k) {\n        \n    }\n};\n\nint main() {\n    ios_base::sync_with_stdio(false);\n    cin.tie(NULL);\n\n    int n;\n    cin >> n;\n    vector<vector<int>> points(n, vector<int>(2));\n    for (int i = 0; i < n; ++i) {\n        char comma;\n        cin >> points[i][0] >> comma >> points[i][1];\n    }\n    int k;\n    cin >> k;\n\n    Solution sol;\n    // One result per line\n    for (const auto& row : sol.kClosestPointsToOrigin(points, k)) {\n        if (row.empty()) cout << \"[]\";\n        for (size_t i = 0; i < row.size(); ++i) cout << (i ? \" \" : \"\") << row[i];\n        cout << \"\\n\";\n    }\n    return 0;\n}",
         "editorial": "Approach\n\n1. Sorting\n\nTo find the k closest points to the origin (0, 0), we compare points by their distance from the origin.Since the actual distance uses a square root, and square root preserves ordering, we can instead compare using squared distance:\n\nComplexity:\nTime: O(nlog n)\nSpace: O(1)\n\n\n2. Min-Heap\n\nA min-heap always gives you the smallest element first.If we insert every point into a min-heap, using its squared distance from the origin as the priority, then:\n\nComplexity:\nTime: O(n+k * log n)\nSpace: O(n)\n\n\n3. Max Heap\n\nWe want the k closest points, not all points sorted.\n\nComplexity:\nTime: O(n * log k)\nSpace: O(k)\n\n\n4. Quick Select\n\nWe want the k closest points, but we do NOT need them sorted.\n\nComplexity:\nTime: O(n)\nSpace: O(1)\n\n\nCommon Pitfalls\n\n• Computing Actual Distance with Square Root\nUsing sqrt(x^2 + y^2) is unnecessary and introduces floating-point precision issues. Since we only compare relative distances, squared distance x^2 + y^2 preserves ordering and avoids costly square root operations. \n\n• Using the Wrong Heap Type\nFor the heap approach, using a min-heap requires extracting k elements at the end, while a max-heap of size k naturally keeps the k closest. Mixing these up leads to incorrect results or inefficient solutions that maintain more elements than needed. \n\n• Integer Overflow in Distance Calculation\nWhen coordinates can be large (up to 10^4), squaring them produces values up to 10^8. While this fits in a 32-bit integer, summing two such values approaches the limit. In languages with overflow concerns, ensure your distance calculation uses appropriate integer types. ",
         "acceptanceRate": 0.5
     },
@@ -2738,19 +2750,19 @@ export const importedProblems: Problem[] = [
             "heap",
             "design"
         ],
-        "description": "The median is the middle value in a sorted list of integers. For lists of even length, there is no middle value, so the median is the mean of the two middle values. For example: Implement the MedianFinder class:",
+        "description": "The median is the middle value in a sorted list of integers. For lists of even length, there is no middle value, so the median is the mean of the two middle values. For example, the median of [1, 2, 3] is 2.0, and the median of [1, 2] is 1.5.\n\nImplement the MedianFinder class:\n\n- `MedianFinder()` initializes the object.\n- `addNum(num)` adds the integer to the stream.\n- `findMedian()` returns the median of all numbers added so far.",
         "constraints": [],
         "examples": [
             {
-                "input": "[\"MedianFinder\", \"addNum\", \"1\", \"findMedian\", \"addNum\", \"3\" \"findMedian\", \"addNum\", \"2\", \"findMedian\"]",
+                "input": "[\"MedianFinder\", \"addNum\", 1, \"findMedian\", \"addNum\", 3, \"findMedian\", \"addNum\", 2, \"findMedian\"]",
                 "output": "[null, null, 1.0, null, 2.0, null, 2.0]",
                 "explanation": ""
             }
         ],
         "testCases": [
             {
-                "input": "",
-                "expectedOutput": "null  null  1.0  null  2.0  null  2.0"
+                "input": "addNum 1\nfindMedian\naddNum 3\nfindMedian\naddNum 2\nfindMedian",
+                "expectedOutput": "null null 1.0 null 2.0 null 2.0"
             }
         ],
         "judge0Limits": {
@@ -2760,7 +2772,7 @@ export const importedProblems: Problem[] = [
             "stack_limit": 64000
         },
         "languageId": 54,
-        "starterCode": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass MedianFinder {\npublic:\n    MedianFinder() {\n        // Constructor\n    }\n    \n    void addNum(int num) {\n        \n    }\n    \n    double findMedian() {\n        \n        return 0.0;\n    }\n};\n\nint main() {\n    ios_base::sync_with_stdio(false);\n    cin.tie(NULL);\n    \n    MedianFinder medianFinder;\n    string command;\n    while (cin >> command) {\n        if (command == \"addNum\") {\n            int num;\n            cin >> num;\n            medianFinder.addNum(num);\n            cout << \"null \";\n        } else if (command == \"findMedian\") {\n            double median = medianFinder.findMedian();\n            cout << median << \" \";\n        }\n    }\n    \n    return 0;\n}",
+        "starterCode": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass MedianFinder {\npublic:\n    MedianFinder() {\n        // Constructor\n    }\n    \n    void addNum(int num) {\n        \n    }\n    \n    double findMedian() {\n        \n        return 0.0;\n    }\n};\n\nint main() {\n    ios_base::sync_with_stdio(false);\n    cin.tie(NULL);\n\n    MedianFinder medianFinder;\n    cout << \"null \" << fixed << setprecision(1);\n    string command;\n    while (cin >> command) {\n        if (command == \"addNum\") {\n            int num;\n            cin >> num;\n            medianFinder.addNum(num);\n            cout << \"null \";\n        } else {\n            cout << medianFinder.findMedian() << \" \";\n        }\n    }\n    cout << endl;\n    return 0;\n}",
         "editorial": "Approach\n\n1. Sorting\n\nThe simplest way to find the median is to keep all numbers in a list andsort them whenever we need the median. After sorting, the numbers are inincreasing order, making it easy to pick the \"middle\" value(s).\n\nComplexity:\nTime: O(m)\nSpace: O(n)\n\n\n2. Heap\n\nTo efficiently find the median while numbers keep coming, we split thestream into two halves:\n\nComplexity:\nTime: O(m * log n)\nSpace: O(n)\n\n\nCommon Pitfalls\n\n• Using Wrong Heap Types\nThe two-heap solution requires a max-heap for the smaller half and a min-heap for the larger half. Swapping these or using two min-heaps produces incorrect medians. In languages like Python where heapq only provides min-heaps, you must negate values to simulate a max-heap for the smaller half. \n\n• Failing to Maintain Heap Balance\nThe heaps must differ in size by at most one element. Forgetting to rebalance after insertions leads to incorrect median calculations. After every addNum call, check if one heap has more than one extra element and transfer the top element to the other heap. \n\n• Incorrect Median Calculation for Even Count\nWhen both heaps have equal size, the median is the average of both tops, not just one of them. Returning only the top of one heap or using integer division instead of floating-point division produces wrong results. Always check heap sizes and compute (smallTop + largeTop) / 2.0 for the even case. \n\n• Integer Overflow in Sum Calculation\nWhen computing the average of two heap tops, adding two large integers can cause overflow in languages like Java or C++. Cast to a larger type before adding, or compute as a + (b - a) / 2.0 to avoid overflow while still getting the correct floating-point result. \n\n• Inserting Into Wrong Heap Initially\nThe first element must go into one of the heaps, but subsequent elements must be compared against the appropriate heap top to determine placement. Inserting all elements into one heap first and then rebalancing works, but directly inserting into the wrong heap without proper comparison breaks the invariant that all elements in the small heap are less than or equal to all elements in the large heap. ",
         "acceptanceRate": 0.5
     },
@@ -2789,11 +2801,13 @@ export const importedProblems: Problem[] = [
         "testCases": [
             {
                 "input": "3\n1 2 3",
-                "expectedOutput": "1 2 1 2 3 1 3 2 3 1 2 3"
+                "expectedOutput": "[]\n1\n2\n1 2\n3\n1 3\n2 3\n1 2 3",
+                "match": "items-any-order"
             },
             {
                 "input": "1\n7",
-                "expectedOutput": "7"
+                "expectedOutput": "[]\n7",
+                "match": "items-any-order"
             }
         ],
         "judge0Limits": {
@@ -2803,7 +2817,7 @@ export const importedProblems: Problem[] = [
             "stack_limit": 64000
         },
         "languageId": 54,
-        "starterCode": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    vector<vector<int>> subsets(vector<int>& nums) {\n        \n        return {};\n    }\n};\n\nint main() {\n    ios_base::sync_with_stdio(false);\n    cin.tie(NULL);\n    \n    int n;\n    cin >> n;\n    vector<int> nums(n);\n    for (int i = 0; i < n; ++i) {\n        cin >> nums[i];\n    }\n    \n    Solution sol;\n    vector<vector<int>> result = sol.subsets(nums);\n    \n    for (const auto& subset : result) {\n        for (int num : subset) {\n            cout << num << \" \";\n        }\n        cout << endl;\n    }\n    \n    return 0;\n}",
+        "starterCode": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    vector<vector<int>> subsets(vector<int>& nums) {\n        \n        return {};\n    }\n};\n\nint main() {\n    ios_base::sync_with_stdio(false);\n    cin.tie(NULL);\n\n    int n;\n    cin >> n;\n    vector<int> nums(n);\n    for (int i = 0; i < n; ++i) cin >> nums[i];\n\n    Solution sol;\n    // One result per line\n    for (const auto& row : sol.subsets(nums)) {\n        if (row.empty()) cout << \"[]\";\n        for (size_t i = 0; i < row.size(); ++i) cout << (i ? \" \" : \"\") << row[i];\n        cout << \"\\n\";\n    }\n    return 0;\n}",
         "editorial": "Approach\n\n1. Backtracking\n\nThe idea is to build all possible subsets by making a choice at each step:for every number, we have two options — include it or exclude it.This naturally forms a decision tree.\n\nComplexity:\nTime: O(n * 2n)\nSpace: O(n)\n\n\n2. Iteration\n\nStart with just one subset: the empty set [].\n\nComplexity:\nTime: O(n * 2n)\nSpace: O(n)\n\n\n3. Bit Manipulation\n\nEvery subset can be represented using bits.\n\nComplexity:\nTime: O(n * 2n)\nSpace: O(n)\n\n\nCommon Pitfalls\n\n• Modifying the Subset After Adding to Result\nWhen adding a subset to the result list, you must add a copy of the current subset. Otherwise, backtracking modifications will alter subsets already in the result. \n\n• Forgetting the Empty Subset\nThe power set always includes the empty subset []. Forgetting to initialize with an empty subset or starting the iteration incorrectly will miss this case. \n\n• Incorrect Index Handling in Backtracking\nWhen recursing, start from i + 1 to avoid reusing the same element and to prevent duplicate subsets. Starting from 0 or i generates incorrect results. \n\n• Integer Overflow in Bitmask Approach\nFor the bitmask solution, 1 << n can overflow for large n. In most languages, this limits the approach to around 30 elements, though problem constraints usually keep n small. ",
         "acceptanceRate": 0.5
     },
@@ -2832,11 +2846,13 @@ export const importedProblems: Problem[] = [
         "testCases": [
             {
                 "input": "3\n1 2 3",
-                "expectedOutput": "1 2 3 1 3 2 2 1 3 2 3 1 3 1 2 3 2 1"
+                "expectedOutput": "1 2 3\n1 3 2\n2 1 3\n2 3 1\n3 1 2\n3 2 1",
+                "match": "rows-any-order"
             },
             {
                 "input": "1\n7",
-                "expectedOutput": "7"
+                "expectedOutput": "7",
+                "match": "rows-any-order"
             }
         ],
         "judge0Limits": {
@@ -2846,13 +2862,13 @@ export const importedProblems: Problem[] = [
             "stack_limit": 64000
         },
         "languageId": 54,
-        "starterCode": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    vector<vector<int>> permute(vector<int>& nums) {\n        \n        return {};\n    }\n};\n\nint main() {\n    ios_base::sync_with_stdio(false);\n    cin.tie(NULL);\n    \n    int n;\n    cin >> n;\n    vector<int> nums(n);\n    for (int i = 0; i < n; ++i) {\n        cin >> nums[i];\n    }\n    \n    Solution sol;\n    vector<vector<int>> result = sol.permute(nums);\n    \n    for (const auto& permutation : result) {\n        for (int num : permutation) {\n            cout << num << \" \";\n        }\n    }\n    \n    return 0;\n}",
+        "starterCode": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    vector<vector<int>> permute(vector<int>& nums) {\n        \n        return {};\n    }\n};\n\nint main() {\n    ios_base::sync_with_stdio(false);\n    cin.tie(NULL);\n\n    int n;\n    cin >> n;\n    vector<int> nums(n);\n    for (int i = 0; i < n; ++i) cin >> nums[i];\n\n    Solution sol;\n    // One result per line\n    for (const auto& row : sol.permute(nums)) {\n        if (row.empty()) cout << \"[]\";\n        for (size_t i = 0; i < row.size(); ++i) cout << (i ? \" \" : \"\") << row[i];\n        cout << \"\\n\";\n    }\n    return 0;\n}",
         "editorial": "Approach\n\n1. Recursion\n\nThe idea is to generate permutations by building them from smaller permutations.\n\nComplexity:\nTime: O(n! * n2)\nSpace: O(n! * n)\n\n\n2. Iteration\n\nWe build permutations step-by-step using iteration instead of recursion.\n\nComplexity:\nTime: O(n! * n2)\nSpace: O(n! * n)\n\n\n3. Backtracking\n\nBacktracking builds permutations by choosing numbers one-by-one and exploring all possible orders.\n\nComplexity:\nTime: O(n! * n)\nSpace: O(n! * n)\n\n\n4. Backtracking (Bit Mask)\n\nWe want to generate all permutations, but instead of using a boolean pick array,we use a bitmask (mask) to track which elements in nums have been used.\n\nComplexity:\nTime: O(n! * n)\nSpace: O(n! * n)\n\n\n5. Backtracking (Optimal)\n\nThis approach generates permutations in-place by swapping elements.\n\nComplexity:\nTime: O(n! * n)\nSpace: O(n! * n)\n\n\nCommon Pitfalls\n\n• Adding Reference Instead of Copy\nWhen a complete permutation is found, you must add a copy of the current permutation list to the result. Adding the reference directly means all entries in the result will point to the same list, which gets modified during backtracking. Always use perm.copy(), new ArrayList<>(perm), or equivalent. \n\n• Forgetting to Backtrack\nAfter recursively exploring with an element added to the permutation, you must remove it (backtrack) before trying the next element. Forgetting to pop the element or reset the visited flag results in incomplete exploration of the decision tree and missing permutations. \n\n• Inefficient Element Tracking\nUsing linear search to check if an element is already in the permutation leads to O(n) overhead per check, resulting in O(n! _ n^2) time complexity. Using a boolean visited array or bitmask reduces this to O(1) per check, achieving the optimal O(n! _ n) complexity. ",
         "acceptanceRate": 0.5
     },
     {
         "id": "subsets-ii",
-        "title": "Subsets Ii",
+        "title": "Subsets II",
         "difficulty": "Medium",
         "category": "Backtracking",
         "tags": [
@@ -2875,11 +2891,13 @@ export const importedProblems: Problem[] = [
         "testCases": [
             {
                 "input": "3\n1 2 1",
-                "expectedOutput": "1 1 2 1 1 1 2 1 2"
+                "expectedOutput": "[]\n1\n1 2\n1 1\n1 2 1\n2",
+                "match": "items-any-order"
             },
             {
                 "input": "2\n7 7",
-                "expectedOutput": "7  7 7"
+                "expectedOutput": "[]\n7\n7 7",
+                "match": "items-any-order"
             }
         ],
         "judge0Limits": {
@@ -2889,13 +2907,13 @@ export const importedProblems: Problem[] = [
             "stack_limit": 64000
         },
         "languageId": 54,
-        "starterCode": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    vector<vector<int>> subsetsIi(vector<int>& nums) {\n        \n    }\n};\n\nint main() {\n    ios_base::sync_with_stdio(false);\n    cin.tie(NULL);\n    \n    int n;\n    cin >> n;\n    vector<int> nums(n);\n    for (int i = 0; i < n; ++i) {\n        cin >> nums[i];\n    }\n    \n    Solution sol;\n    vector<vector<int>> result = sol.subsetsIi(nums);\n    \n    for (const auto& subset : result) {\n        for (int num : subset) {\n            cout << num << \" \";\n        }\n        cout << endl;\n    }\n    \n    return 0;\n}",
+        "starterCode": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    vector<vector<int>> subsetsIi(vector<int>& nums) {\n        \n    }\n};\n\nint main() {\n    ios_base::sync_with_stdio(false);\n    cin.tie(NULL);\n\n    int n;\n    cin >> n;\n    vector<int> nums(n);\n    for (int i = 0; i < n; ++i) cin >> nums[i];\n\n    Solution sol;\n    // One result per line\n    for (const auto& row : sol.subsetsIi(nums)) {\n        if (row.empty()) cout << \"[]\";\n        for (size_t i = 0; i < row.size(); ++i) cout << (i ? \" \" : \"\") << row[i];\n        cout << \"\\n\";\n    }\n    return 0;\n}",
         "editorial": "Approach\n\n1. Brute Force\n\nThis brute-force method generates every possible subset by making a binary choice at each index:\n\nComplexity:\nTime: O(n * 2n)\nSpace: O(2n)\n\n\n2. Backtracking - I\n\nWe want all subsets, but the array may contain duplicates.If we blindly generate all subsets, we will produce repeated ones.So we must avoid picking the same value in the same decision level more than once.\n\nComplexity:\nTime: O(n * 2n)\nSpace: O(n)\n\n\n3. Backtracking - II\n\nWe want to generate all subsets, but duplicates in the input can create repeated subsets.To avoid duplicates cleanly, instead of making \"pick / not pick\" decisions, this approach builds subsets by choosing each possible next element—but only once per unique value at each recursion level.\n\nComplexity:\nTime: O(n * 2n)\nSpace: O(n)\n\n\n4. Iteration\n\nThis iterative method builds subsets step by step.Normally, for each new number, we add it to every existing subset.But duplicates cause repeated subsets — so we must avoid recombining duplicates with all previous subsets.\n\nComplexity:\nTime: O(n * 2n)\nSpace: O(1)\n\n\nCommon Pitfalls\n\n• Forgetting to Sort the Array First\nSorting is essential because it groups duplicate elements together, enabling the skip logic to work correctly. Without sorting, duplicates scattered throughout the array cannot be detected and skipped, resulting in duplicate subsets. \n\n• Incorrect Duplicate Skipping Condition\nThe condition j > i && nums[j] == nums[j-1] must use j > i, not j > 0 or j >= i. Using j > 0 would skip the first occurrence of a duplicate at each recursion level, missing valid subsets. The check ensures we only skip duplicates after the first one at the current decision level. \n\n• Modifying the Subset Reference Incorrectly\nWhen adding subsets to the result, you must copy the current subset (e.g., subset[:] in Python or new ArrayList<>(subset) in Java). Adding the reference directly means all entries in the result will point to the same list, which gets modified during backtracking. ",
         "acceptanceRate": 0.5
     },
     {
         "id": "combination-sum-ii",
-        "title": "Combination Sum Ii",
+        "title": "Combination Sum II",
         "difficulty": "Medium",
         "category": "Backtracking",
         "tags": [
@@ -2906,23 +2924,25 @@ export const importedProblems: Problem[] = [
         "examples": [
             {
                 "input": "candidates = [9,2,2,4,6,1,5], target = 8",
-                "output": "[",
+                "output": "[[1,2,5],[2,2,4],[2,6]]",
                 "explanation": ""
             },
             {
                 "input": "candidates = [1,2,3,4,5], target = 7",
-                "output": "[",
+                "output": "[[1,2,4],[2,5],[3,4]]",
                 "explanation": ""
             }
         ],
         "testCases": [
             {
                 "input": "7\n9 2 2 4 6 1 5\n8",
-                "expectedOutput": ""
+                "expectedOutput": "1 2 5\n2 2 4\n2 6",
+                "match": "items-any-order"
             },
             {
                 "input": "5\n1 2 3 4 5\n7",
-                "expectedOutput": ""
+                "expectedOutput": "1 2 4\n2 5\n3 4",
+                "match": "items-any-order"
             }
         ],
         "judge0Limits": {
@@ -2932,7 +2952,7 @@ export const importedProblems: Problem[] = [
             "stack_limit": 64000
         },
         "languageId": 54,
-        "starterCode": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    vector<vector<int>> combinationSumIi(vector<int>& candidates, int target) {\n        \n        return {};\n    }\n};\n\nint main() {\n    ios_base::sync_with_stdio(false);\n    cin.tie(NULL);\n    \n    int n;\n    cin >> n;\n    vector<int> candidates(n);\n    for (int i = 0; i < n; ++i) {\n        cin >> candidates[i];\n    }\n    int target;\n    cin >> target;\n    \n    Solution sol;\n    vector<vector<int>> result = sol.combinationSumIi(candidates, target);\n    \n    for (const auto& combination : result) {\n        for (int num : combination) {\n            cout << num << \" \";\n        }\n        cout << \"\\n\";\n    }\n    \n    return 0;\n}",
+        "starterCode": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    vector<vector<int>> combinationSumIi(vector<int>& candidates, int target) {\n        \n        return {};\n    }\n};\n\nint main() {\n    ios_base::sync_with_stdio(false);\n    cin.tie(NULL);\n\n    int n;\n    cin >> n;\n    vector<int> candidates(n);\n    for (int i = 0; i < n; ++i) cin >> candidates[i];\n    int target;\n    cin >> target;\n\n    Solution sol;\n    // One result per line\n    for (const auto& row : sol.combinationSumIi(candidates, target)) {\n        if (row.empty()) cout << \"[]\";\n        for (size_t i = 0; i < row.size(); ++i) cout << (i ? \" \" : \"\") << row[i];\n        cout << \"\\n\";\n    }\n    return 0;\n}",
         "editorial": "Approach\n\n1. Brute Force\n\nThe brute-force approach tries every possible subset of the candidate numbers.\n\nComplexity:\nTime: O(n * 2n)\nSpace: O(n * 2n)\n\n\n2. Backtracking\n\nThe goal is to choose numbers that sum to the target, but each number can be used once, and the list may contain duplicates.To avoid generating duplicate combinations, we:\n\nComplexity:\nTime: O(n * 2n)\nSpace: O(n)\n\n\n3. Backtracking (Hash Map)\n\nInstead of sorting and skipping duplicates, this method uses a frequency map that stores how many times each number appears.Example:If input is [1,1,2,2,2,3], we convert it into:\n\nComplexity:\nTime: O(n * 2n)\nSpace: O(n)\n\n\n4. Backtracking (Optimal)\n\nWe need all unique combinations where each number can be used at most once, and duplicates in the input should not create duplicate combinations.\n\nComplexity:\nTime: O(n * 2n)\nSpace: O(n)\n\n\nCommon Pitfalls\n\n• Generating Duplicate Combinations\nThe input contains duplicates, and each element can only be used once. Without proper duplicate handling, [1,1,2] with target 3 might produce [1,2] twice. Always sort first and skip consecutive duplicates at the same recursion level. \n\n• Reusing Elements (Using i Instead of i + 1)\nUnlike Combination Sum I where elements can be reused, this problem requires each element to be used at most once. Recursing with the same index allows reuse. \n\n• Forgetting to Sort Before Skipping Duplicates\nThe duplicate-skipping logic candidates[i] == candidates[i-1] only works on a sorted array. Without sorting, duplicates won't be adjacent and the skip logic fails silently, producing duplicate combinations. ",
         "acceptanceRate": 0.5
     },
@@ -2961,11 +2981,13 @@ export const importedProblems: Problem[] = [
         "testCases": [
             {
                 "input": "aab",
-                "expectedOutput": "\"a\" \"a\" \"b\" \"aa\" \"b\""
+                "expectedOutput": "\"a\" \"a\" \"b\"\n\"aa\" \"b\"",
+                "match": "rows-any-order"
             },
             {
                 "input": "a",
-                "expectedOutput": "\"a\""
+                "expectedOutput": "\"a\"",
+                "match": "rows-any-order"
             }
         ],
         "judge0Limits": {
@@ -2975,7 +2997,7 @@ export const importedProblems: Problem[] = [
             "stack_limit": 64000
         },
         "languageId": 54,
-        "starterCode": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    vector<vector<string>> palindromicSubstrings(string s) {\n        \n        return {};\n    }\n};\n\nint main() {\n    ios_base::sync_with_stdio(false);\n    cin.tie(NULL);\n    \n    string s;\n    cin >> s;\n    \n    Solution sol;\n    vector<vector<string>> result = sol.palindromicSubstrings(s);\n    \n    for (const auto& list : result) {\n        for (const auto& str : list) {\n            cout << \"\\\"\" << str << \"\\\" \";\n        }\n        cout << endl;\n    }\n    \n    return 0;\n}",
+        "starterCode": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    vector<vector<string>> palindromicSubstrings(string s) {\n        \n        return {};\n    }\n};\n\nint main() {\n    ios_base::sync_with_stdio(false);\n    cin.tie(NULL);\n\n    string s;\n    cin >> s;\n\n    Solution sol;\n    // One result per line\n    for (const auto& row : sol.palindromicSubstrings(s)) {\n        if (row.empty()) cout << \"[]\";\n        for (size_t i = 0; i < row.size(); ++i) cout << (i ? \" \" : \"\") << \"\\\"\" << row[i] << \"\\\"\";\n        cout << \"\\n\";\n    }\n    return 0;\n}",
         "editorial": "Approach\n\n1. Backtracking - I\n\nWe want to split the string into pieces, but we only keep a split if every piece is a palindrome.\n\nComplexity:\nTime: O(n * 2n)\nSpace: O(n)\n\n\n2. Backtracking - II\n\nWe build the partition from left to right.\n\nComplexity:\nTime: O(n * 2n)\nSpace: O(n)\n\n\n3. Backtracking (DP)\n\nIn plain backtracking, we repeatedly check whether substrings are palindromes, which costs extra time.To optimize this, we precompute all palindrome substrings once using Dynamic Programming (DP).\n\nComplexity:\nTime: O(n * 2n)\nSpace: O(n2)\n\n\n4. Recursion\n\nThis approach combines Dynamic Programming and pure recursion (return-based).\n\nComplexity:\nTime: O(n * 2n)\nSpace: O(n2)\n\n\nCommon Pitfalls\n\n• Forgetting to Copy the Partition Before Adding to Results\nWhen adding the current partition to the results list, you must add a copy of the list, not a reference to it. Since backtracking modifies the same partition list, adding the reference directly means all entries in the result will point to the same (eventually empty) list. \n\n• Incorrect Base Case in Backtracking\nThe base case should trigger when the starting index reaches the end of the string, indicating a complete valid partition. A common mistake is to check i > len(s) instead of i >= len(s) or i == len(s), causing missed partitions or index errors. \n\n• Redundant Palindrome Checks Without Memoization\nRepeatedly checking whether the same substring is a palindrome across different recursion branches wastes time. Without precomputing palindrome information using DP, the same substring may be checked O(2^n) times, significantly slowing down the solution for longer strings. ",
         "acceptanceRate": 0.5
     },
@@ -3004,11 +3026,13 @@ export const importedProblems: Problem[] = [
         "testCases": [
             {
                 "input": "34",
-                "expectedOutput": "\"dg\" \"dh\" \"di\" \"eg\" \"eh\" \"ei\" \"fg\" \"fh\" \"fi\""
+                "expectedOutput": "\"dg\" \"dh\" \"di\" \"eg\" \"eh\" \"ei\" \"fg\" \"fh\" \"fi\"",
+                "match": "items-any-order"
             },
             {
                 "input": "",
-                "expectedOutput": ""
+                "expectedOutput": "",
+                "match": "items-any-order"
             }
         ],
         "judge0Limits": {
@@ -3047,11 +3071,13 @@ export const importedProblems: Problem[] = [
         "testCases": [
             {
                 "input": "4",
-                "expectedOutput": "\".Q..\" \"...Q\" \"Q...\" \"..Q.\" \"..Q.\" \"Q...\" \"...Q\" \".Q..\""
+                "expectedOutput": "\".Q..\" \"...Q\" \"Q...\" \"..Q.\"\n\"..Q.\" \"Q...\" \"...Q\" \".Q..\"",
+                "match": "rows-any-order"
             },
             {
                 "input": "1",
-                "expectedOutput": "\"Q\""
+                "expectedOutput": "\"Q\"",
+                "match": "rows-any-order"
             }
         ],
         "judge0Limits": {
@@ -3061,7 +3087,7 @@ export const importedProblems: Problem[] = [
             "stack_limit": 64000
         },
         "languageId": 54,
-        "starterCode": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    vector<vector<string>> solveNQueens(int n) {\n        \n        return {};\n    }\n};\n\nint main() {\n    ios_base::sync_with_stdio(false);\n    cin.tie(NULL);\n    \n    int n;\n    cin >> n;\n    \n    Solution sol;\n    vector<vector<string>> solutions = sol.solveNQueens(n);\n    \n    for (const auto& solution : solutions) {\n        for (const auto& row : solution) {\n            cout << \"\\\"\" << row << \"\\\" \";\n        }\n    }\n    cout << endl;\n    \n    return 0;\n}",
+        "starterCode": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    vector<vector<string>> solveNQueens(int n) {\n        \n        return {};\n    }\n};\n\nint main() {\n    ios_base::sync_with_stdio(false);\n    cin.tie(NULL);\n\n    int n;\n    cin >> n;\n\n    Solution sol;\n    // One result per line\n    for (const auto& row : sol.solveNQueens(n)) {\n        if (row.empty()) cout << \"[]\";\n        for (size_t i = 0; i < row.size(); ++i) cout << (i ? \" \" : \"\") << \"\\\"\" << row[i] << \"\\\"\";\n        cout << \"\\n\";\n    }\n    return 0;\n}",
         "editorial": "Approach\n\n1. Backtracking\n\nThe goal is to place one queen in each row such that no two queens attack each other.\n\nComplexity:\nTime: O(n!)\nSpace: O(n2)\n\n\n2. Backtracking (Hash Set)\n\nInstead of checking the board every time to see if a queen is safe, we remember the attacked positions using hash sets.\n\nComplexity:\nTime: O(n!)\nSpace: O(n2)\n\n\n3. Backtracking (Visited Array)\n\nThis approach is the array-based version of the hash-set solution.\n\nComplexity:\nTime: O(n!)\nSpace: O(n2)\n\n\n4. Backtracking (Bit Mask)\n\nThis is the most optimized backtracking approach for the N-Queens problem.\n\nComplexity:\nTime: O(n!)\nSpace: O(n2)\n\n\nCommon Pitfalls\n\n• Checking Only Columns and Forgetting Diagonals\nA frequent mistake is checking only whether a column is occupied while neglecting diagonal conflicts. Queens attack along both diagonals, so you must verify the upper-left diagonal (where row - col is constant) and the upper-right diagonal (where row + col is constant). Missing either diagonal check will produce invalid board configurations. \n\n• Incorrect Diagonal Index Calculation\nWhen using arrays to track diagonal occupancy, the negative diagonal row - col can produce negative indices. You must offset this value by adding n (i.e., use row - col + n) to ensure valid array indices. Forgetting this offset causes array index out of bounds errors or incorrect diagonal tracking. \n\n• Forgetting to Backtrack State\nAfter recursively exploring a placement and returning, you must undo the state changes (remove the queen from sets/arrays and reset the board position to \".\"). Failing to properly backtrack leaves stale state that incorrectly blocks future valid placements, causing the algorithm to miss valid solutions. \n\n• Scanning Below Current Row in Safety Check\nSince queens are placed row by row from top to bottom, only rows above the current row can contain previously placed queens. A common error is scanning the entire column or both diagonal directions (up and down). This is wasteful at best and can cause incorrect behavior if the board is not properly initialized. Only check upward directions: the column above, upper-left diagonal, and upper-right diagonal. \n\n• Not Creating a Deep Copy of the Board When Saving Solutions\nWhen a valid configuration is found, you must create a copy of the board before adding it to the results. Simply appending a reference to the same board object means all stored solutions will reflect subsequent modifications during backtracking. Always convert each row to a new string and create a fresh list for each solution. ",
         "acceptanceRate": 0.5
     },
@@ -3079,23 +3105,23 @@ export const importedProblems: Problem[] = [
         "constraints": [],
         "examples": [
             {
-                "input": "grid = [",
+                "input": "grid = [\n  [\"0\",\"1\",\"1\",\"1\",\"0\"],\n  [\"0\",\"1\",\"0\",\"1\",\"0\"],\n  [\"1\",\"1\",\"0\",\"0\",\"0\"],\n  [\"0\",\"0\",\"0\",\"0\",\"0\"]\n]",
                 "output": "1",
                 "explanation": ""
             },
             {
-                "input": "grid = [",
+                "input": "grid = [\n  [\"1\",\"1\",\"0\",\"0\",\"1\"],\n  [\"1\",\"1\",\"0\",\"0\",\"1\"],\n  [\"0\",\"0\",\"1\",\"0\",\"0\"],\n  [\"0\",\"0\",\"0\",\"1\",\"1\"]\n]",
                 "output": "4",
                 "explanation": ""
             }
         ],
         "testCases": [
             {
-                "input": "[",
+                "input": "4 5\n0 1 1 1 0\n0 1 0 1 0\n1 1 0 0 0\n0 0 0 0 0",
                 "expectedOutput": "1"
             },
             {
-                "input": "[",
+                "input": "4 5\n1 1 0 0 1\n1 1 0 0 1\n0 0 1 0 0\n0 0 0 1 1",
                 "expectedOutput": "4"
             }
         ],
@@ -3106,7 +3132,7 @@ export const importedProblems: Problem[] = [
             "stack_limit": 64000
         },
         "languageId": 54,
-        "starterCode": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    int numberOfIslands(vector<vector<char>>& grid) {\n        \n        return 0;\n    }\n};\n\nint main() {\n    ios_base::sync_with_stdio(false);\n    cin.tie(NULL);\n    \n    Solution sol;\n    string input;\n    getline(cin, input);\n    \n    // Parse the input string to a 2D grid\n    vector<vector<char>> grid;\n    stringstream ss(input);\n    string row;\n    while (getline(ss, row, ',')) {\n        vector<char> gridRow;\n        for (char c : row) {\n            if (c == '1' || c == '0') {\n                gridRow.push_back(c);\n            }\n        }\n        if (!gridRow.empty()) {\n            grid.push_back(gridRow);\n        }\n    }\n    \n    int result = sol.numberOfIslands(grid);\n    cout << result << endl;\n    \n    return 0;\n}",
+        "starterCode": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    int numberOfIslands(vector<vector<char>>& grid) {\n        \n        return 0;\n    }\n};\n\nint main() {\n    ios_base::sync_with_stdio(false);\n    cin.tie(NULL);\n\n    int m, n;\n    cin >> m >> n;\n    vector<vector<char>> grid(m, vector<char>(n));\n    for (int i = 0; i < m; ++i) {\n        for (int j = 0; j < n; ++j) cin >> grid[i][j];\n    }\n\n    Solution sol;\n    cout << sol.numberOfIslands(grid) << endl;\n    return 0;\n}",
         "editorial": "Approach\n\n1. Depth First Search\n\nThink of the grid as a map where '1' is land and '0' is water.An island is a group of connected land cells (up, down, left, right).Whenever we find a land cell that hasn’t been visited, we start a DFS to sink the entire island by marking all its connected land as water. Each DFS call corresponds to one island.\n\nComplexity:\nTime: O(m * n)\nSpace: O(m * n)\n\n\n2. Breadth First Search\n\nTreat the grid like a map where '1' represents land and '0' represents water.Each island is a group of connected land cells.When we encounter a land cell, we use BFS to visit all connected land cells and mark them as water, ensuring the same island is not counted again.\n\nComplexity:\nTime: O(m * n)\nSpace: O(m * n)\n\n\n3. Disjoint Set Union\n\nThink of every land cell ('1') as its own separate island initially.When two land cells are adjacent (up, down, left, right), they actually belong to the same island, so we should merge them.\n\nComplexity:\nTime: O(m * n)\nSpace: O(m * n)\n\n\nCommon Pitfalls\n\n• Not Marking Cells as Visited\nWhen exploring an island, you must mark cells as visited (either by changing them to '0' or using a visited set). Forgetting this causes infinite loops as the DFS/BFS keeps revisiting the same cells. \n\n• Counting Every Land Cell Instead of Islands\nEach island should be counted once when you first encounter it. A common mistake is incrementing the count for every '1' cell rather than only incrementing when starting a new DFS/BFS traversal. \n\n• Incorrect Boundary Checks\nAlways verify that row and column indices are within bounds before accessing the grid. Off-by-one errors or missing boundary checks cause index out of bounds errors. \n\n• Diagonal Connections\nThis problem only considers horizontal and vertical connections (4-directional). Including diagonal neighbors incorrectly merges separate islands and undercounts the total. ",
         "acceptanceRate": 0.5
     },
@@ -3141,16 +3167,16 @@ export const importedProblems: Problem[] = [
         ],
         "testCases": [
             {
-                "input": "3\n2 1,3 2",
-                "expectedOutput": "2 1 3 2"
+                "input": "3\n2\n1,3\n2",
+                "expectedOutput": "[[2],[1,3],[2]]"
             },
             {
-                "input": "1",
-                "expectedOutput": ""
+                "input": "1\n",
+                "expectedOutput": "[[]]"
             },
             {
                 "input": "0",
-                "expectedOutput": ""
+                "expectedOutput": "[]"
             }
         ],
         "judge0Limits": {
@@ -3160,7 +3186,7 @@ export const importedProblems: Problem[] = [
             "stack_limit": 64000
         },
         "languageId": 54,
-        "starterCode": "#include <bits/stdc++.h>\nusing namespace std;\n\n// Definition for a Node.\nclass Node {\npublic:\n    int val;\n    vector<Node*> neighbors;\n    Node() {\n        val = 0;\n        neighbors = vector<Node*>();\n    }\n    Node(int _val) {\n        val = _val;\n        neighbors = vector<Node*>();\n    }\n    Node(int _val, vector<Node*> _neighbors) {\n        val = _val;\n        neighbors = _neighbors;\n    }\n};\n\nclass Solution {\npublic:\n    Node* cloneGraph(Node* node) {\n        \n        return nullptr;\n    }\n};\n\nint main() {\n    ios_base::sync_with_stdio(false);\n    cin.tie(NULL);\n    \n    Solution sol;\n    \n    int n;\n    cin >> n;\n    if (n == 0) {\n        cout << \"\" << endl;\n        return 0;\n    }\n    \n    vector<Node*> nodes(n + 1, nullptr);\n    for (int i = 1; i <= n; ++i) {\n        nodes[i] = new Node(i);\n    }\n    \n    string line;\n    cin.ignore();\n    for (int i = 1; i <= n; ++i) {\n        getline(cin, line);\n        if (line.empty()) continue;\n        stringstream ss(line);\n        int neighbor;\n        while (ss >> neighbor) {\n            nodes[i]->neighbors.push_back(nodes[neighbor]);\n            if (ss.peek() == ',') ss.ignore();\n        }\n    }\n    \n    Node* clonedGraph = sol.cloneGraph(nodes[1]);\n    \n    // Output logic for the cloned graph\n    // This is a placeholder, actual output logic will depend on the implementation\n    // of the cloneGraph function.\n    if (clonedGraph) {\n        cout << clonedGraph->val << \" \";\n        for (auto neighbor : clonedGraph->neighbors) {\n            cout << neighbor->val << \" \";\n        }\n        cout << endl;\n    } else {\n        cout << \"\" << endl;\n    }\n    \n    return 0;\n}",
+        "starterCode": "#include <bits/stdc++.h>\nusing namespace std;\n\n// Definition for a Node.\nclass Node {\npublic:\n    int val;\n    vector<Node*> neighbors;\n    Node() {\n        val = 0;\n        neighbors = vector<Node*>();\n    }\n    Node(int _val) {\n        val = _val;\n        neighbors = vector<Node*>();\n    }\n    Node(int _val, vector<Node*> _neighbors) {\n        val = _val;\n        neighbors = _neighbors;\n    }\n};\n\nclass Solution {\npublic:\n    Node* cloneGraph(Node* node) {\n        \n        return nullptr;\n    }\n};\n\nint main() {\n    ios_base::sync_with_stdio(false);\n    cin.tie(NULL);\n\n    // Line i lists the neighbors of node i, separated by commas\n    int n;\n    cin >> n;\n    cin.ignore();\n    vector<Node*> nodes;\n    for (int i = 1; i <= n; ++i) nodes.push_back(new Node(i));\n    for (int i = 0; i < n; ++i) {\n        string line, neighbor;\n        getline(cin, line);\n        stringstream ss(line);\n        while (getline(ss, neighbor, ',')) nodes[i]->neighbors.push_back(nodes[stoi(neighbor) - 1]);\n    }\n\n    Solution sol;\n    Node* clone = sol.cloneGraph(n > 0 ? nodes[0] : nullptr);\n    map<int, Node*> seen;\n    vector<Node*> pending;\n    if (clone) pending.push_back(clone);\n    while (!pending.empty()) {\n        Node* node = pending.back();\n        pending.pop_back();\n        if (find(nodes.begin(), nodes.end(), node) != nodes.end()) {\n            cout << \"Not a deep copy: the clone contains a node of the original\" << endl;\n            return 0;\n        }\n        if (!seen.insert({node->val, node}).second) continue;\n        for (Node* neighbor : node->neighbors) pending.push_back(neighbor);\n    }\n    cout << \"[\";\n    for (auto it = seen.begin(); it != seen.end(); ++it) {\n        vector<int> values;\n        for (Node* neighbor : it->second->neighbors) values.push_back(neighbor->val);\n        sort(values.begin(), values.end());\n        cout << (it == seen.begin() ? \"[\" : \",[\");\n        for (size_t i = 0; i < values.size(); ++i) cout << (i ? \",\" : \"\") << values[i];\n        cout << \"]\";\n    }\n    cout << \"]\" << endl;\n    return 0;\n}",
         "editorial": "Approach\n\n1. Depth First Seacrh\n\nThe graph may contain cycles, so we cannot simply copy nodes recursively without remembering what we've already copied.To handle this, we use a map (old → new):\n\nComplexity:\nTime: O(V+E)\nSpace: O(V)\n\n\n2. Breadth First Search\n\nThe graph can have cycles, so while cloning we must avoid creating duplicate nodes or looping forever.Using Breadth First Search (BFS), we explore the graph level by level and keep a map from original nodes to their clones.\n\nComplexity:\nTime: O(V+E)\nSpace: O(V)\n\n\nCommon Pitfalls\n\n• Forgetting to Handle Cycles\nFailing to track visited nodes causes infinite recursion when the graph contains cycles. Always use a map to store already-cloned nodes before processing neighbors. \n\n• Cloning the Same Node Multiple Times\nWithout a mapping from original to cloned nodes, the same node may be cloned multiple times, breaking the graph structure. Two neighbors pointing to the same original node should point to the same cloned node. \n\n• Adding Clone to Map After Processing Neighbors\nThe clone must be added to the map immediately after creation, before recursing on neighbors. Otherwise, back-edges to the current node will create a new clone instead of reusing the existing one. ",
         "acceptanceRate": 0.5
     },
@@ -3178,14 +3204,14 @@ export const importedProblems: Problem[] = [
         "constraints": [],
         "examples": [
             {
-                "input": "grid = [",
+                "input": "grid = [\n  [0,1,1,0,1],\n  [1,0,1,0,1],\n  [0,1,1,0,1],\n  [0,1,0,0,1]\n]",
                 "output": "6",
                 "explanation": ""
             }
         ],
         "testCases": [
             {
-                "input": "[",
+                "input": "4 5\n0 1 1 0 1\n1 0 1 0 1\n0 1 1 0 1\n0 1 0 0 1",
                 "expectedOutput": "6"
             }
         ],
@@ -3196,7 +3222,7 @@ export const importedProblems: Problem[] = [
             "stack_limit": 64000
         },
         "languageId": 54,
-        "starterCode": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    int maxAreaOfIsland(vector<vector<int>>& grid) {\n        \n        return 0;\n    }\n};\n\nint main() {\n    ios_base::sync_with_stdio(false);\n    cin.tie(NULL);\n    \n    Solution sol;\n    string input;\n    getline(cin, input);\n    \n    // Parse the input string to a 2D vector\n    vector<vector<int>> grid;\n    input = input.substr(1, input.size() - 2); // Remove the outer brackets\n    stringstream ss(input);\n    string row;\n    \n    while (getline(ss, row, ']')) {\n        if (row.empty() || row == \",\") continue;\n        if (row[0] == ',') row = row.substr(1); // Remove leading comma if present\n        row = row.substr(1); // Remove leading '['\n        stringstream rowStream(row);\n        string cell;\n        vector<int> gridRow;\n        while (getline(rowStream, cell, ',')) {\n            gridRow.push_back(stoi(cell));\n        }\n        grid.push_back(gridRow);\n    }\n    \n    int result = sol.maxAreaOfIsland(grid);\n    cout << result << endl;\n    \n    return 0;\n}",
+        "starterCode": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    int maxAreaOfIsland(vector<vector<int>>& grid) {\n        \n        return 0;\n    }\n};\n\nint main() {\n    ios_base::sync_with_stdio(false);\n    cin.tie(NULL);\n\n    int m, n;\n    cin >> m >> n;\n    vector<vector<int>> grid(m, vector<int>(n));\n    for (int i = 0; i < m; ++i) {\n        for (int j = 0; j < n; ++j) cin >> grid[i][j];\n    }\n\n    Solution sol;\n    cout << sol.maxAreaOfIsland(grid) << endl;\n    return 0;\n}",
         "editorial": "Approach\n\n1. Depth First Search\n\nAn island is a group of connected 1s.To find the maximum area, we explore each island fully and count how many cells it contains.\n\nComplexity:\nTime: O(m * n)\nSpace: O(m * n)\n\n\n2. Breadth First Search\n\nAn island is a group of connected 1s.To find the maximum area, we explore each island completely and count how many cells it has.\n\nComplexity:\nTime: O(m * n)\nSpace: O(m * n)\n\n\n3. Disjoint Set Union\n\nThink of each land cell (1) as a node in a graph.If two land cells are adjacent (up, down, left, right), they belong to the same island.\n\nComplexity:\nTime: O(m * n)\nSpace: O(m * n)\n\n\nCommon Pitfalls\n\n• Forgetting to Mark Cells as Visited\nA common mistake is not marking cells as visited before or immediately after processing them. This leads to infinite recursion in DFS or infinite loops in BFS, as the same cell gets added to the queue or call stack repeatedly. Always mark a cell as visited (either by using a separate visited set or by modifying the grid value to 0) before exploring its neighbors. \n\n• Incorrect Boundary Checks\nFailing to properly check grid boundaries before accessing grid[r][c] causes index-out-of-bounds errors. The order of conditions matters: always check r >= 0 && r < ROWS && c >= 0 && c < COLS before checking grid[r][c]. Short-circuit evaluation prevents the array access when indices are invalid. \n\n• Counting Area Incorrectly in BFS\nIn BFS, a subtle bug occurs when you increment the area count at the wrong time. The area should be incremented when a cell is added to the queue and marked as visited, not when it is dequeued. If you increment when dequeuing, you may count the same cell multiple times if it gets added to the queue from different neighbors before being processed. ",
         "acceptanceRate": 0.5
     },
@@ -3214,7 +3240,7 @@ export const importedProblems: Problem[] = [
         "constraints": [],
         "examples": [
             {
-                "input": "heights = [",
+                "input": "heights = [\n  [4,2,7,3,4],\n  [7,4,6,4,7],\n  [6,3,5,3,6]\n]",
                 "output": "[[0,2],[0,4],[1,0],[1,1],[1,2],[1,3],[1,4],[2,0]]",
                 "explanation": ""
             },
@@ -3226,12 +3252,14 @@ export const importedProblems: Problem[] = [
         ],
         "testCases": [
             {
-                "input": "[",
-                "expectedOutput": "0 2 0 4 1 0 1 1 1 2 1 3 1 4 2 0"
+                "input": "3 5\n4 2 7 3 4\n7 4 6 4 7\n6 3 5 3 6",
+                "expectedOutput": "0 2\n0 4\n1 0\n1 1\n1 2\n1 3\n1 4\n2 0",
+                "match": "rows-any-order"
             },
             {
-                "input": "2\n1 1",
-                "expectedOutput": "0 0 1 0"
+                "input": "2 1\n1\n1",
+                "expectedOutput": "0 0\n1 0",
+                "match": "rows-any-order"
             }
         ],
         "judge0Limits": {
@@ -3241,7 +3269,7 @@ export const importedProblems: Problem[] = [
             "stack_limit": 64000
         },
         "languageId": 54,
-        "starterCode": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    vector<vector<int>> pacificAtlanticWaterFlow(vector<vector<int>>& heights) {\n        \n        return {};\n    }\n};\n\nint main() {\n    ios_base::sync_with_stdio(false);\n    cin.tie(NULL);\n    \n    int m, n;\n    cin >> m >> n;\n    vector<vector<int>> heights(m, vector<int>(n));\n    for (int i = 0; i < m; ++i) {\n        for (int j = 0; j < n; ++j) {\n            cin >> heights[i][j];\n        }\n    }\n    \n    Solution sol;\n    vector<vector<int>> result = sol.pacificAtlanticWaterFlow(heights);\n    \n    for (const auto& cell : result) {\n        cout << cell[0] << \" \" << cell[1] << \" \";\n    }\n    cout << endl;\n    \n    return 0;\n}",
+        "starterCode": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    vector<vector<int>> pacificAtlanticWaterFlow(vector<vector<int>>& heights) {\n        \n        return {};\n    }\n};\n\nint main() {\n    ios_base::sync_with_stdio(false);\n    cin.tie(NULL);\n\n    int m, n;\n    cin >> m >> n;\n    vector<vector<int>> heights(m, vector<int>(n));\n    for (int i = 0; i < m; ++i) {\n        for (int j = 0; j < n; ++j) cin >> heights[i][j];\n    }\n\n    Solution sol;\n    // One result per line\n    for (const auto& row : sol.pacificAtlanticWaterFlow(heights)) {\n        if (row.empty()) cout << \"[]\";\n        for (size_t i = 0; i < row.size(); ++i) cout << (i ? \" \" : \"\") << row[i];\n        cout << \"\\n\";\n    }\n    return 0;\n}",
         "editorial": "Approach\n\n1. Brute Force (Backtracking)\n\nFor each cell, we try to see where water can flow if it starts there.\n\nComplexity:\nTime: O(m * n * 4m * n)\nSpace: O(m * n)\n\n\n2. Depth First Search\n\nInstead of starting DFS from every cell (slow), we reverse the thinking:\n\nComplexity:\nTime: O(m * n)\nSpace: O(m * n)\n\n\n3. Breadth First Search\n\nDo the same “reverse flow” idea, but with BFS.\n\nComplexity:\nTime: O(m * n)\nSpace: O(m * n)\n\n\nCommon Pitfalls\n\n• Using the Wrong Flow Direction Comparison\nWhen starting from ocean borders and moving inward, the comparison must check if the neighbor height is greater than or equal to the current height (water flows uphill in reverse). Using the normal downhill comparison (neighbor <= current) gives incorrect reachability since the logic is reversed. \n\n• Running Separate DFS/BFS for Each Cell\nA brute force approach that runs a full traversal from every cell to check ocean reachability leads to O((m*n)^2) time complexity or worse. The efficient approach is to run only two traversals total: one multi-source search from all Pacific border cells and one from all Atlantic border cells. \n\n• Not Properly Handling Edge and Corner Cells\nEdge cells border one ocean while corner cells border both oceans. A common bug is forgetting that cells on the top row and left column touch the Pacific, while cells on the bottom row and right column touch the Atlantic. Missing any border initialization causes incomplete reachability sets. ",
         "acceptanceRate": 0.5
     },
@@ -3259,15 +3287,15 @@ export const importedProblems: Problem[] = [
         "constraints": [],
         "examples": [
             {
-                "input": "board = [",
-                "output": "[",
+                "input": "board = [\n  [\"X\",\"X\",\"X\",\"X\"],\n  [\"X\",\"O\",\"O\",\"X\"],\n  [\"X\",\"O\",\"O\",\"X\"],\n  [\"X\",\"X\",\"X\",\"O\"]\n]",
+                "output": "[\n  [\"X\",\"X\",\"X\",\"X\"],\n  [\"X\",\"X\",\"X\",\"X\"],\n  [\"X\",\"X\",\"X\",\"X\"],\n  [\"X\",\"X\",\"X\",\"O\"]\n]",
                 "explanation": ""
             }
         ],
         "testCases": [
             {
-                "input": "[",
-                "expectedOutput": ""
+                "input": "4 4\nX X X X\nX O O X\nX O O X\nX X X O",
+                "expectedOutput": "X X X X\nX X X X\nX X X X\nX X X O"
             }
         ],
         "judge0Limits": {
@@ -3290,7 +3318,7 @@ export const importedProblems: Problem[] = [
             "graph",
             "bfs"
         ],
-        "description": "You are given a 2-D matrix grid. Each cell can have one of three possible values: Every minute, if a fresh fruit is horizontally or vertically adjacent to a rotten fruit, then the fresh fruit also becomes rotten. Return the minimum number of minutes that must elapse until there are zero fresh fruits remaining. If this state is impossible within the grid, return -1.",
+        "description": "You are given a 2-D matrix grid. Each cell can have one of three possible values:\n\n- `0` is an empty cell\n- `1` is a fresh fruit\n- `2` is a rotten fruit\n\nEvery minute, if a fresh fruit is horizontally or vertically adjacent to a rotten fruit, then the fresh fruit also becomes rotten. Return the minimum number of minutes that must elapse until there are zero fresh fruits remaining. If this state is impossible within the grid, return -1.",
         "constraints": [],
         "examples": [
             {
@@ -3306,11 +3334,11 @@ export const importedProblems: Problem[] = [
         ],
         "testCases": [
             {
-                "input": "3\n1,1,0 0,1,1 0,1,2",
+                "input": "3\n1,1,0\n0,1,1\n0,1,2",
                 "expectedOutput": "4"
             },
             {
-                "input": "3\n1,0,1 0,2,0 1,0,1",
+                "input": "3\n1,0,1\n0,2,0\n1,0,1",
                 "expectedOutput": "-1"
             }
         ],
@@ -3334,28 +3362,28 @@ export const importedProblems: Problem[] = [
             "graph",
             "bfs"
         ],
-        "description": "You are given a m×nm \\times nm×n 2D grid initialized with these three possible values: Fill each land cell with the distance to its nearest treasure chest. If a land cell cannot reach a treasure chest then the value should remain INF. Assume the grid can only be traversed up, down, left, or right. Modify the grid in-place.",
+        "description": "You are given an m x n 2D grid initialized with these three possible values:\n\n- `-1` is a water cell that cannot be crossed\n- `0` is a treasure chest\n- `INF` (2147483647) is a land cell that can be crossed\n\nFill each land cell with the distance to its nearest treasure chest. If a land cell cannot reach a treasure chest then the value should remain INF. Assume the grid can only be traversed up, down, left, or right. Modify the grid in-place.",
         "constraints": [],
         "examples": [
             {
-                "input": "[",
-                "output": "[",
+                "input": "rooms = [\n  [2147483647,-1,0,2147483647],\n  [2147483647,2147483647,2147483647,-1],\n  [2147483647,-1,2147483647,-1],\n  [0,-1,2147483647,2147483647]\n]",
+                "output": "[\n  [3,-1,0,1],\n  [2,2,1,-1],\n  [1,-1,2,-1],\n  [0,-1,3,4]\n]",
                 "explanation": ""
             },
             {
-                "input": "[",
-                "output": "[",
+                "input": "rooms = [\n  [0,-1],\n  [2147483647,2147483647]\n]",
+                "output": "[\n  [0,-1],\n  [1,2]\n]",
                 "explanation": ""
             }
         ],
         "testCases": [
             {
-                "input": "",
-                "expectedOutput": ""
+                "input": "4 4\n2147483647 -1 0 2147483647\n2147483647 2147483647 2147483647 -1\n2147483647 -1 2147483647 -1\n0 -1 2147483647 2147483647",
+                "expectedOutput": "3 -1 0 1\n2 2 1 -1\n1 -1 2 -1\n0 -1 3 4"
             },
             {
-                "input": "",
-                "expectedOutput": ""
+                "input": "2 2\n0 -1\n2147483647 2147483647",
+                "expectedOutput": "0 -1\n1 2"
             }
         ],
         "judge0Limits": {
@@ -3415,7 +3443,7 @@ export const importedProblems: Problem[] = [
     },
     {
         "id": "course-schedule-ii",
-        "title": "Course Schedule Ii",
+        "title": "Course Schedule II",
         "difficulty": "Medium",
         "category": "Graph",
         "tags": [
@@ -3439,7 +3467,11 @@ export const importedProblems: Problem[] = [
         "testCases": [
             {
                 "input": "3\n1\n1,0",
-                "expectedOutput": "0 1 2"
+                "expectedOutput": "0 1 2",
+                "alsoAccepted": [
+                    "0 2 1",
+                    "2 0 1"
+                ]
             },
             {
                 "input": "3\n3\n0,1 1,2 2,0",
@@ -3585,7 +3617,7 @@ export const importedProblems: Problem[] = [
             "stack_limit": 64000
         },
         "languageId": 54,
-        "starterCode": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    int networkDelayTime(vector<vector<int>>& times, int n, int k) {\n        \n        return 0;\n    }\n};\n\nint main() {\n    ios_base::sync_with_stdio(false);\n    cin.tie(NULL);\n    \n    int n;\n    cin >> n;\n    cin.ignore(); // To ignore the newline character after the integer input\n    \n    string timesInput;\n    getline(cin, timesInput);\n    vector<vector<int>> times;\n    stringstream ss(timesInput);\n    string edge;\n    \n    while (getline(ss, edge, ' ')) {\n        stringstream edgeStream(edge);\n        string part;\n        vector<int> edgeData;\n        while (getline(edgeStream, part, ',')) {\n            edgeData.push_back(stoi(part));\n        }\n        times.push_back(edgeData);\n    }\n    \n    int k;\n    cin >> k;\n    \n    Solution sol;\n    int result = sol.networkDelayTime(times, n, k);\n    cout << result << endl;\n    \n    return 0;\n}",
+        "starterCode": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    int networkDelayTime(vector<vector<int>>& times, int n, int k) {\n        \n        return 0;\n    }\n};\n\nint main() {\n    ios_base::sync_with_stdio(false);\n    cin.tie(NULL);\n\n    int m;\n    cin >> m;\n    vector<vector<int>> times(m, vector<int>(3));\n    for (int i = 0; i < m; ++i) {\n        char comma;\n        cin >> times[i][0] >> comma >> times[i][1] >> comma >> times[i][2];\n    }\n    int n, k;\n    cin >> n >> k;\n\n    Solution sol;\n    cout << sol.networkDelayTime(times, n, k) << endl;\n    return 0;\n}",
         "editorial": "Approach\n\n1. Depth First Search\n\nWe want to know how long it takes for a signal to reach all nodes starting from node k.\n\nComplexity:\nTime: O(V * E)\nSpace: O(V+E)\n\n\n2. Floyd Warshall Algorithm\n\nWe want the shortest time between every pair of nodes so that we can easily know how long it takes for the signal to reach all nodes starting from k.\n\nComplexity:\nTime: O(V3)\nSpace: O(V2)\n\n\n3. Bellman Ford Algorithm\n\nWe want the shortest time for a signal to reach every node starting from node k.\n\nComplexity:\nTime: O(V * E)\nSpace: O(V)\n\n\n4. Shortest Path Faster Algorithm\n\nSPFA (Shortest Path Faster Algorithm) is an optimized version of Bellman–Ford.\n\nComplexity:\nTime: O(V+E)\nSpace: O(V+E)\n\n\n5. Dijkstra's Algorithm\n\nDijkstra's Algorithm finds the shortest time from the source node k to all other nodes when all edge weights are non-negative.\n\nComplexity:\nTime: O(Elog V)\nSpace: O(V+E)\n\n\nCommon Pitfalls\n\n• Returning Max Instead of Checking Unreachable Nodes\nThe answer is the maximum time to reach any node, but only if all nodes are reachable. Some solutions return the maximum distance without first checking if any node remains at infinity. This returns an incorrect large value instead of -1 when nodes are unreachable. \n\n• Using 1-Based vs 0-Based Indexing\nNodes are numbered from 1 to n, not 0 to n-1. Mixing up indexing when building the adjacency list or distance array causes out-of-bounds errors or skipped nodes. Consistently use either 1-based arrays of size n+1 or subtract 1 from all node numbers. \n\n• Revisiting Nodes Without Proper Checks\nIn Dijkstra's algorithm, once a node is finalized (popped from the min-heap), its shortest distance is determined. Processing the same node again wastes time and can cause issues in some implementations. Always skip nodes that have already been visited or whose current distance exceeds the known shortest. ",
         "acceptanceRate": 0.5
     },
@@ -3607,7 +3639,7 @@ export const importedProblems: Problem[] = [
                 "explanation": ""
             },
             {
-                "input": "grid = [",
+                "input": "grid = [\n  [0,1,2,10],\n  [9,14,4,13],\n  [12,3,8,15],\n  [11,5,7,6]\n]",
                 "output": "8",
                 "explanation": ""
             }
@@ -3618,7 +3650,7 @@ export const importedProblems: Problem[] = [
                 "expectedOutput": "3"
             },
             {
-                "input": "[",
+                "input": "4\n0,1,2,10\n9,14,4,13\n12,3,8,15\n11,5,7,6",
                 "expectedOutput": "8"
             }
         ],
@@ -3643,7 +3675,7 @@ export const importedProblems: Problem[] = [
             "dijkstra",
             "bellman-ford"
         ],
-        "description": "There are n airports, labeled from 0 to n - 1, which are connected by some flights. You are given an array flights where flights[i] = [from_i, to_i, price_i] represents a one-way flight from airport from_i to airport to_i with cost price_i. You may assume there are no duplicate flights and no flights from an airport to itself. You are also given three integers src, dst, and k where: Return the cheapest price from src to dst with at most k stops, or return -1 if it is impossible.",
+        "description": "There are n airports, labeled from 0 to n - 1, which are connected by some flights. You are given an array flights where flights[i] = [from_i, to_i, price_i] represents a one-way flight from airport from_i to airport to_i with cost price_i. You may assume there are no duplicate flights and no flights from an airport to itself. You are also given three integers src, dst, and k where:\n\n- `src` is the starting airport\n- `dst` is the destination airport\n- `k` is the maximum number of stops you can make, not counting src and dst\n\nReturn the cheapest price from src to dst with at most k stops, or return -1 if it is impossible.",
         "constraints": [],
         "examples": [
             {
@@ -3789,7 +3821,10 @@ export const importedProblems: Problem[] = [
         "testCases": [
             {
                 "input": "ababd",
-                "expectedOutput": "\"bab\""
+                "expectedOutput": "\"bab\"",
+                "alsoAccepted": [
+                    "\"aba\""
+                ]
             },
             {
                 "input": "abbc",
@@ -3815,7 +3850,7 @@ export const importedProblems: Problem[] = [
         "tags": [
             "dp"
         ],
-        "description": "A string consisting of uppercase english characters can be encoded to a number using the following mapping: To decode a message, digits must be grouped and then mapped back into letters using the reverse of the mapping above. There may be multiple ways to decode a message. For example, \"1012\" can be mapped into: The grouping (1 01 2) is invalid because 01 cannot be mapped into a letter since it contains a leading zero. Given a string s containing only digits, return the number of ways to decode it. You can assume that the answer fits in a 32-bit integer.",
+        "description": "A string consisting of uppercase english characters can be encoded to a number using the following mapping: 'A' -> \"1\", 'B' -> \"2\", ..., 'Z' -> \"26\".\n\nTo decode a message, digits must be grouped and then mapped back into letters using the reverse of the mapping above. There may be multiple ways to decode a message. For example, \"1012\" can be mapped into:\n\n- \"JAB\" with the grouping (10 1 2)\n- \"JL\" with the grouping (10 12)\n\nThe grouping (1 01 2) is invalid because 01 cannot be mapped into a letter since it contains a leading zero. Given a string s containing only digits, return the number of ways to decode it. You can assume that the answer fits in a 32-bit integer.",
         "constraints": [],
         "examples": [
             {
@@ -4091,7 +4126,7 @@ export const importedProblems: Problem[] = [
         "tags": [
             "dp"
         ],
-        "description": "You are given an integer array prices where prices[i] is the price of NeetCoin on the ith day. You may buy and sell one NeetCoin multiple times with the following restrictions: You may complete as many transactions as you like. Return the maximum profit you can achieve.",
+        "description": "You are given an integer array prices where prices[i] is the price of NeetCoin on the ith day. You may buy and sell one NeetCoin multiple times with the following restrictions:\n\n- After you sell your NeetCoin, you cannot buy another one on the next day (there is a cooldown of one day).\n- You may only own at most one NeetCoin at a time.\n\nYou may complete as many transactions as you like. Return the maximum profit you can achieve.",
         "constraints": [],
         "examples": [
             {
@@ -4186,7 +4221,7 @@ export const importedProblems: Problem[] = [
         "tags": [
             "dp"
         ],
-        "description": "You are given two strings word1 and word2, each consisting of lowercase English letters. You are allowed to perform three operations on word1 an unlimited number of times: Return the minimum number of operations to make word1 equal word2.",
+        "description": "You are given two strings word1 and word2, each consisting of lowercase English letters. You are allowed to perform three operations on word1 an unlimited number of times:\n\n- Insert a character at any position\n- Delete a character at any position\n- Replace a character at any position\n\nReturn the minimum number of operations to make word1 equal word2.",
         "constraints": [],
         "examples": [
             {
@@ -4324,7 +4359,7 @@ export const importedProblems: Problem[] = [
         "tags": [
             "greedy"
         ],
-        "description": "There are n gas stations along a circular route. You are given two integer arrays gas and cost where: You have a car that can store an unlimited amount of gas, but you begin the journey with an empty tank at one of the gas stations. Return the starting gas station's index such that you can travel around the circuit once in the clockwise direction. If it's impossible, then return -1. It's guaranteed that at most one solution exists.",
+        "description": "There are n gas stations along a circular route. You are given two integer arrays gas and cost where:\n\n- `gas[i]` is the amount of gas at the ith station.\n- `cost[i]` is the amount of gas needed to travel from the ith station to the next one. The last station leads back to the first.\n\nYou have a car that can store an unlimited amount of gas, but you begin the journey with an empty tank at one of the gas stations. Return the starting gas station's index such that you can travel around the circuit once in the clockwise direction. If it's impossible, then return -1. It's guaranteed that at most one solution exists.",
         "constraints": [],
         "examples": [
             {
@@ -4410,7 +4445,7 @@ export const importedProblems: Problem[] = [
         "tags": [
             "greedy"
         ],
-        "description": "You are given a string s which contains only three types of characters: '(', ')' and '*'. Return true if s is valid, otherwise return false. A string is valid if it follows all of the following rules:",
+        "description": "You are given a string s which contains only three types of characters: '(', ')' and '*'. Return true if s is valid, otherwise return false. A string is valid if it follows all of the following rules:\n\n- Every '(' has a matching ')' after it.\n- Every ')' has a matching '(' before it.\n- A '*' can be a ')', a '(' or an empty string.",
         "constraints": [],
         "examples": [
             {
@@ -4510,15 +4545,15 @@ export const importedProblems: Problem[] = [
         ],
         "testCases": [
             {
-                "input": "2\n1,2 3,4",
+                "input": "2\n1,2\n3,4",
                 "expectedOutput": "1 2 4 3"
             },
             {
-                "input": "3\n1,2,3 4,5,6 7,8,9",
+                "input": "3\n1,2,3\n4,5,6\n7,8,9",
                 "expectedOutput": "1 2 3 6 9 8 7 4 5"
             },
             {
-                "input": "3\n1,2,3,4 5,6,7,8 9,10,11,12",
+                "input": "3\n1,2,3,4\n5,6,7,8\n9,10,11,12",
                 "expectedOutput": "1 2 3 4 8 12 11 10 9 5 6 7"
             }
         ],

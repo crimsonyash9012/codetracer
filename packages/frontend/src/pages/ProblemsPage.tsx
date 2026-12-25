@@ -28,13 +28,13 @@ export function ProblemsPage() {
   return (
     <main className="mx-auto max-w-7xl px-4 py-8">
       <Link to="/dhurandhar" className="block mb-6">
-        <div className="flex items-center justify-between rounded-lg border border-primary bg-muted px-5 py-4 transition-colors hover:bg-accent">
-          <span className="text-2xl font-semibold text-primary" style={{ fontFamily: "'Cinzel', serif" }}>The Dhurandhar Chronicles</span>
-          <span className="text-lg font-medium text-primary">Solve Now &rarr;</span>
+        <div className="flex items-center justify-between gap-4 rounded-lg border border-primary bg-muted px-5 py-4 transition-colors hover:bg-accent">
+          <span className="text-2xl font-medium tracking-tight text-primary">The Dhurandhar Chronicles</span>
+          <span className="shrink-0 text-lg font-medium text-primary">Solve Now &rarr;</span>
         </div>
       </Link>
       {bountyLoading ? (
-        <div className="flex items-center justify-center py-24 font-mono text-sm text-muted-foreground">
+        <div className="flex items-center justify-center py-24 text-sm text-muted-foreground">
           Loading...
         </div>
       ) : (

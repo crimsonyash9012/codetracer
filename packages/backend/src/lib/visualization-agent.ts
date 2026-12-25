@@ -1,6 +1,6 @@
-import { ChatOpenAI } from "@langchain/openai";
 import { HumanMessage, SystemMessage } from "@langchain/core/messages";
 import type { VisualizationData, VisualizationInput } from "@algoarena/shared";
+import { createGroqModel, waitOutRateLimit } from "./groq.js";
 import fs from "fs";
 import path from "path";
 import { fileURLToPath } from 'url';
@@ -16,6 +16,8 @@ const SYSTEM_PROMPT = fs.readFileSync(PROMPT_PATH, "utf-8");
 export interface VisualizationRequest {
   algorithm: string;
   highlight: string;
+  /** The user's own code, so the agent draws what it does instead of guessing. */
+  user_code: string;
 }
 
 /**
@@ -25,19 +27,21 @@ export interface VisualizationRequest {
 export async function generateVisualization(
   request: VisualizationRequest
 ): Promise<VisualizationData> {
-  const model = new ChatOpenAI({
-    model: "gpt-5.2",
+  const model = createGroqModel({
+    reasoningEffort: "medium",
+    maxCompletionTokens: 4096,
     temperature: 0.3,
-    openAIApiKey: process.env.OPENAI_API_KEY,
+    maxRetries: 0,
+    timeoutMs: 60_000,
   });
 
   // Build request message
   const requestMessage = JSON.stringify(request, null, 2);
 
-  const response = await model.invoke([
-    new SystemMessage(SYSTEM_PROMPT),
-    new HumanMessage(requestMessage),
-  ]);
+  // It usually follows a coach reply, which has just used up part of the per-minute limit.
+  const response = await waitOutRateLimit(45, () =>
+    model.invoke([new SystemMessage(SYSTEM_PROMPT), new HumanMessage(requestMessage)])
+  );
 
   const content = typeof response.content === "string" ? response.content : "";
 

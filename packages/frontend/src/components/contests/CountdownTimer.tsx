@@ -28,7 +28,7 @@ export function CountdownTimer({ targetTime, label, onComplete }: CountdownTimer
 
   if (timeLeft <= 0) {
     return (
-      <div className="flex items-center gap-2 font-mono text-sm text-muted-foreground">
+      <div className="flex items-center gap-2 text-sm text-muted-foreground">
         <Clock className="h-4 w-4" />
         <span>{label || "Time's up!"}</span>
       </div>
@@ -45,7 +45,7 @@ export function CountdownTimer({ targetTime, label, onComplete }: CountdownTimer
     <div className="flex items-center gap-2">
       <Clock className={`h-4 w-4 ${isUrgent ? "text-red-400" : "text-emerald-400"}`} />
       <span
-        className={`font-mono text-sm font-semibold ${
+        className={`tabular-nums text-sm font-semibold ${
           isUrgent ? "text-red-400" : "text-emerald-400"
         }`}
       >
@@ -84,7 +84,7 @@ export function LargeCountdown({ targetTime, label, onComplete }: LargeCountdown
     return (
       <div className="rounded-lg border border-border bg-card p-8 text-center">
         <Clock className="mx-auto h-12 w-12 text-zinc-600" />
-        <p className="mt-4 font-mono text-lg text-muted-foreground">Contest has started!</p>
+        <p className="mt-4 text-lg text-muted-foreground">Contest has started!</p>
       </div>
     );
   }
@@ -96,35 +96,35 @@ export function LargeCountdown({ targetTime, label, onComplete }: LargeCountdown
 
   return (
     <div className="rounded-lg border border-border bg-card p-8 text-center">
-      <p className="mb-6 font-mono text-sm text-muted-foreground">{label}</p>
+      <p className="mb-6 text-sm text-muted-foreground">{label}</p>
       <div className="flex items-center justify-center gap-4">
         {days > 0 && (
           <div className="flex flex-col items-center">
-            <span className="font-mono text-4xl font-bold text-emerald-400">
+            <span className="tabular-nums text-4xl font-bold text-emerald-400">
               {days}
             </span>
-            <span className="mt-1 font-mono text-xs text-muted-foreground">DAYS</span>
+            <span className="mt-1 text-xs text-muted-foreground">DAYS</span>
           </div>
         )}
         <div className="flex flex-col items-center">
-          <span className="font-mono text-4xl font-bold text-emerald-400">
+          <span className="tabular-nums text-4xl font-bold text-emerald-400">
             {String(hours).padStart(2, "0")}
           </span>
-          <span className="mt-1 font-mono text-xs text-muted-foreground">HOURS</span>
+          <span className="mt-1 text-xs text-muted-foreground">HOURS</span>
         </div>
-        <span className="font-mono text-4xl font-bold text-zinc-600">:</span>
+        <span className="tabular-nums text-4xl font-bold text-zinc-600">:</span>
         <div className="flex flex-col items-center">
-          <span className="font-mono text-4xl font-bold text-emerald-400">
+          <span className="tabular-nums text-4xl font-bold text-emerald-400">
             {String(minutes).padStart(2, "0")}
           </span>
-          <span className="mt-1 font-mono text-xs text-muted-foreground">MINUTES</span>
+          <span className="mt-1 text-xs text-muted-foreground">MINUTES</span>
         </div>
-        <span className="font-mono text-4xl font-bold text-zinc-600">:</span>
+        <span className="tabular-nums text-4xl font-bold text-zinc-600">:</span>
         <div className="flex flex-col items-center">
-          <span className="font-mono text-4xl font-bold text-emerald-400">
+          <span className="tabular-nums text-4xl font-bold text-emerald-400">
             {String(seconds).padStart(2, "0")}
           </span>
-          <span className="mt-1 font-mono text-xs text-muted-foreground">SECONDS</span>
+          <span className="mt-1 text-xs text-muted-foreground">SECONDS</span>
         </div>
       </div>
     </div>

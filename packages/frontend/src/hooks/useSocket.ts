@@ -123,6 +123,8 @@ export function useSocket<TNamespace extends SocketNamespace>(
 
     const socket = io(`${socketUrl}${namespace}`, {
       withCredentials: true,         // forward session cookies same-origin
+      // Browsers that block cross-site cookies still get in, as in api-client.ts
+      auth: (send) => send({ token: localStorage.getItem("auth-token") }),
       transports: ["websocket", "polling"],
       reconnection: true,
       reconnectionAttempts: 10,

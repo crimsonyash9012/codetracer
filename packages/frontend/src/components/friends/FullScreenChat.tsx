@@ -173,7 +173,7 @@ export function FullScreenChat({ conversationId, otherUsername, onMarkRead }: Fu
             <div className="border-b border-border px-6 py-3">
                 <Link
                     to={`/profile/${otherUsername}`}
-                    className="font-semibold text-foreground hover:text-emerald-400 transition-colors inline-block"
+                    className="font-semibold text-foreground hover:text-primary transition-colors inline-block"
                 >
                     {otherUsername}
                 </Link>
@@ -222,7 +222,7 @@ export function FullScreenChat({ conversationId, otherUsername, onMarkRead }: Fu
                         }}
                         placeholder={`Message ${otherUsername}...`}
                         rows={1}
-                        className="flex-1 resize-none rounded-xl bg-muted/70 border border-border px-4 py-2.5 text-sm text-foreground placeholder-zinc-500 outline-none focus:border-emerald-500/60 transition-colors min-h-[44px] max-h-[120px]"
+                        className="flex-1 resize-none rounded-xl bg-muted/70 border border-border px-4 py-2.5 text-sm text-foreground placeholder-zinc-500 outline-none focus:border-primary/60 transition-colors min-h-[44px] max-h-[120px]"
                     />
                     <button
                         onClick={() => void sendMessage()}

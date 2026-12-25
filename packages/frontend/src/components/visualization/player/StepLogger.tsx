@@ -4,7 +4,7 @@ const KINDS: Record<string, { bg: string, text: string, dot: string }> = {
   visit:          { bg: 'rgba(245,158,11,0.15)',  text: '#D97706', dot: '#F59E0B' },
   active:         { bg: 'rgba(16,185,129,0.15)',  text: '#059669', dot: '#10B981' },
   visited:        { bg: 'rgba(107,114,128,0.1)',  text: '#9CA3AF', dot: '#9CA3AF' },
-  exploring:      { bg: 'rgba(59,130,246,0.15)',  text: '#3B82F6', dot: '#3B82F6' },
+  exploring:      { bg: 'hsl(var(--primary) / 0.12)', text: 'hsl(var(--primary))', dot: 'hsl(var(--brand))' },
   compare:        { bg: 'rgba(139,92,246,0.15)',  text: '#8B5CF6', dot: '#8B5CF6' },
   swap:           { bg: 'rgba(239,68,68,0.15)',   text: '#EF4444', dot: '#EF4444' },
   update:         { bg: 'rgba(139,92,246,0.15)',  text: '#8B5CF6', dot: '#8B5CF6' },
@@ -101,7 +101,14 @@ export default function StepLogger({ steps, currentIndex }: StepLoggerProps) {
   }, [entries, currentIndex]);
 
   useEffect(() => {
-    if (activeRef.current && containerRef.current) activeRef.current.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+    // Scroll only the log. scrollIntoView would drag the whole page along with it.
+    const container = containerRef.current;
+    const active = activeRef.current;
+    if (!container || !active) return;
+    const box = container.getBoundingClientRect();
+    const row = active.getBoundingClientRect();
+    const delta = row.top < box.top ? row.top - box.top : row.bottom > box.bottom ? row.bottom - box.bottom : 0;
+    if (delta !== 0) container.scrollBy({ top: delta, behavior: 'smooth' });
   }, [activeEntryIndex]);
 
   return (
@@ -122,9 +129,9 @@ export default function StepLogger({ steps, currentIndex }: StepLoggerProps) {
               display: 'flex', alignItems: 'center', gap: 8, padding: '3px 12px',
               background: isActive ? kind.bg : 'transparent',
               opacity: isPast ? 0.45 : 1, transition: 'background 150ms ease, opacity 150ms ease' }}>
-              <span style={{ fontSize: 10, color: 'hsl(var(--muted-foreground))', fontFamily: 'monospace', minWidth: 32, flexShrink: 0 }}>{entry.stepIndex + 1}</span>
+              <span style={{ fontSize: 10, color: 'hsl(var(--muted-foreground))', fontFamily: "'JetBrains Mono', monospace", minWidth: 32, flexShrink: 0 }}>{entry.stepIndex + 1}</span>
               <span style={{ width: 6, height: 6, borderRadius: '50%', background: isActive ? kind.dot : 'hsl(var(--border))', flexShrink: 0, transition: 'background 150ms ease' }} />
-              <span style={{ fontSize: 12, fontFamily: 'monospace', color: isActive ? kind.text : 'hsl(var(--foreground))',
+              <span style={{ fontSize: 12, fontFamily: "'JetBrains Mono', monospace", color: isActive ? kind.text : 'hsl(var(--foreground))',
                 fontWeight: isActive ? 600 : 400, whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>{entry.text}</span>
             </div>
           );

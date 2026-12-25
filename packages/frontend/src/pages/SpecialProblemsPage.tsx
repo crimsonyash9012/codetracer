@@ -46,7 +46,7 @@ export function SpecialProblemsPage() {
       {/* Header */}
       <div className="mb-8">
         <div className="mb-2 text-center">
-          <h1 className="fire-title text-4xl font-bold text-foreground" style={{ fontFamily: "'Cinzel', serif" }}>DHURANDHAR</h1>
+          <h1 className="display text-5xl text-primary md:text-7xl">DHURANDHAR</h1>
         </div>
 
       </div>
@@ -55,18 +55,18 @@ export function SpecialProblemsPage() {
       {/* Problem list */}
       <div className="rounded-lg border border-border overflow-hidden">
         {loading ? (
-          <div className="px-6 py-12 text-center font-mono text-sm text-muted-foreground">
+          <div className="px-6 py-12 text-center text-sm text-muted-foreground">
             Loading...
           </div>
         ) : (
           <table className="w-full">
             <thead>
               <tr className="border-b border-border bg-card/50">
-                <th className="px-4 py-3 text-left font-mono text-xs text-muted-foreground w-12">#</th>
-                <th className="px-4 py-3 text-left font-mono text-xs text-muted-foreground">Title</th>
-                <th className="px-4 py-3 text-left font-mono text-xs text-muted-foreground w-28">Difficulty</th>
-                <th className="px-4 py-3 text-left font-mono text-xs text-muted-foreground w-40">Category</th>
-                <th className="px-4 py-3 text-right font-mono text-xs text-muted-foreground w-20">Status</th>
+                <th className="px-4 py-3 text-left text-xs text-muted-foreground w-12">#</th>
+                <th className="px-4 py-3 text-left text-xs text-muted-foreground">Title</th>
+                <th className="px-4 py-3 text-left text-xs text-muted-foreground w-28">Difficulty</th>
+                <th className="px-4 py-3 text-left text-xs text-muted-foreground w-40">Category</th>
+                <th className="px-4 py-3 text-right text-xs text-muted-foreground w-20">Status</th>
               </tr>
             </thead>
             <tbody>
@@ -80,14 +80,14 @@ export function SpecialProblemsPage() {
                     className="border-b border-border last:border-0 transition-colors cursor-pointer hover:bg-card/50"
                   >
                     {/* Number */}
-                    <td className="px-4 py-4 font-mono text-sm text-muted-foreground">
+                    <td className="px-4 py-4 text-sm text-muted-foreground">
                       {idx + 1}
                     </td>
 
                     {/* Title */}
                     <td className="px-4 py-4">
                       <div className="flex items-center gap-2">
-                        <span className={`font-mono text-sm font-medium text-foreground ${solved ? 'line-through text-muted-foreground' : ''}`}>
+                        <span className={`text-sm font-medium text-foreground ${solved ? 'line-through text-muted-foreground' : ''}`}>
                           {problem.title}
                         </span>
                         <ChevronRight size={14} className="text-muted-foreground/50" />
@@ -96,13 +96,13 @@ export function SpecialProblemsPage() {
 
                     {/* Difficulty */}
                     <td className="px-4 py-4">
-                      <span className={`inline-flex items-center rounded border px-2 py-0.5 font-mono text-xs font-medium ${DIFFICULTY_COLORS[problem.difficulty]} ${DIFFICULTY_BG[problem.difficulty]}`}>
+                      <span className={`inline-flex items-center rounded border px-2 py-0.5 text-xs font-medium ${DIFFICULTY_COLORS[problem.difficulty]} ${DIFFICULTY_BG[problem.difficulty]}`}>
                         {problem.difficulty}
                       </span>
                     </td>
 
                     {/* Category */}
-                    <td className="px-4 py-4 font-mono text-xs text-muted-foreground">
+                    <td className="px-4 py-4 text-xs text-muted-foreground">
                       {problem.category}
                     </td>
 
@@ -111,7 +111,7 @@ export function SpecialProblemsPage() {
                       {solved ? (
                         <CheckCircle2 size={18} className="inline text-emerald-400" />
                       ) : (
-                        <span className="font-mono text-xs text-muted-foreground/40">—</span>
+                        <span className="text-xs text-muted-foreground/40">—</span>
                       )}
                     </td>
                   </tr>
@@ -121,7 +121,7 @@ export function SpecialProblemsPage() {
           </table>
         )}
       </div>
-      <p className="font-mono text-xs text-muted-foreground/50 text-center mt-3">Peak Detailing.</p>
+      <p className="text-xs text-muted-foreground/50 text-center mt-3">Peak Detailing.</p>
     </main>
   );
 }

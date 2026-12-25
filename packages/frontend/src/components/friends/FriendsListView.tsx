@@ -46,16 +46,16 @@ function FriendItem({ friend, onClick }: FriendItemProps) {
             <div className="relative shrink-0">
                 {friend.avatar_svg ? (
                     <div
-                        className="h-9 w-9 rounded-full bg-zinc-700 overflow-hidden"
+                        className="h-9 w-9 rounded-full bg-accent overflow-hidden"
                         dangerouslySetInnerHTML={{ __html: friend.avatar_svg }}
                     />
                 ) : (
-                    <div className="h-9 w-9 rounded-full bg-zinc-700 flex items-center justify-center text-sm font-bold text-muted-foreground">
+                    <div className="h-9 w-9 rounded-full bg-accent flex items-center justify-center text-sm font-bold text-muted-foreground">
                         {friend.username[0]?.toUpperCase()}
                     </div>
                 )}
                 {friend.is_online && (
-                    <span className="absolute -bottom-0.5 -right-0.5 h-3 w-3 rounded-full border-2 border-zinc-900 bg-primary" />
+                    <span className="absolute -bottom-0.5 -right-0.5 h-3 w-3 rounded-full border-2 border-background bg-primary" />
                 )}
             </div>
 
@@ -77,7 +77,7 @@ function FriendItem({ friend, onClick }: FriendItemProps) {
                         {friend.last_problem_activity.status === "solved" ? "solved" : "solving"}{" "}
                         <Link
                             to={`/problems/${friend.last_problem_activity.problem_id}`}
-                            className="text-emerald-400/80 hover:text-emerald-400"
+                            className="text-emerald-400/80 hover:text-primary"
                             onClick={(e) => e.stopPropagation()}
                         >
                             {friend.last_problem_activity.problem_name}
@@ -132,7 +132,7 @@ export function FriendsListView() {
         <div className="flex h-full flex-col">
             {/* Header */}
             <div className="flex items-center justify-between px-4 py-3 border-b border-border">
-                <h2 className="font-semibold text-foreground font-mono">Friends</h2>
+                <h2 className="font-semibold text-foreground heading">Friends</h2>
                 <div className="flex items-center gap-1">
                     <button
                         onClick={() => setView("search")}

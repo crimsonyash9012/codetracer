@@ -80,7 +80,7 @@ export default function PointerLabel({
           color: '#fff',
           fontSize: 11,
           fontWeight: 700,
-          fontFamily: 'monospace',
+          fontFamily: "'JetBrains Mono', monospace",
           padding: '2px 7px',
           borderRadius: 10,
           whiteSpace: 'nowrap',

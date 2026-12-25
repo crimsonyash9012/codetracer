@@ -219,7 +219,7 @@ export function NotificationItem({
       )}
 
       {actionResult && (
-        <div className="ml-7 font-mono text-xs font-semibold text-muted-foreground">
+        <div className="ml-7 text-xs font-semibold text-muted-foreground">
           {actionResult}
         </div>
       )}

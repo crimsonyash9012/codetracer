@@ -135,7 +135,7 @@ All authenticated endpoints require a valid JWT in the `auth-token` httpOnly coo
 | POST | `/contests` | ✅ | Create contest `{ title, is_public, starts_at, duration_minutes, problems[], invited_user_ids? }` |
 | GET | `/contests/:id` | optional | Contest detail with problems, participants, leaderboard |
 | POST | `/contests/:id/join` | ✅ | Join a contest |
-| POST | `/contests/:id/submit` | ✅ | Submit solution `{ problem_id, source_code, language_id }` |
+| POST | `/contests/:id/submit` | ✅ | Submit solution `{ problem_id, source_code, language_id }`; returns the submission and per-case `results` |
 
 **Contest creation — `problems` array (2–5 items):**
 ```json
@@ -157,8 +157,7 @@ Problems are **randomly selected** by the backend from the problem pool, filtere
 
 | Method | Path | Auth | Description |
 |--------|------|------|-------------|
-| POST | `/judge/submit` | ✅ | Proxy → Judge0 CE (source_code, language_id, stdin, expected_output) |
-| GET | `/judge/result/:token` | ✅ | Poll for submission result |
+| POST | `/judge` | ✅ | Runs `{ sourceCode, languageId, testCases, judge0Limits }` and returns `{ results, allPassed }`. Compiler warnings are in `compile_output`; `stderr` holds only what the program itself printed |
 
 **⚡ Security:** API key never reaches client. All requests proxied through backend.
 
@@ -177,6 +176,11 @@ Problems are **randomly selected** by the backend from the problem pool, filtere
 
 | Method | Path | Auth | Description |
 |--------|------|------|-------------|
-| POST | `/chat` | ✅ | Send message to AI coach → streaming response |
+| POST | `/chat` | ✅ | Ask the AI coach one question → SSE |
+| DELETE | `/chat/:problemId` | ✅ | Forget the conversation about a problem |
 
-The AI coach uses LangChain with the problem's editorial as internal context. It **guides and nudges** — never gives full solutions.
+**Body:** `{ problemId, message, code, lastSubmissionResult, codeChangedSinceRun }`. The server looks up the problem and its editorial and keeps the history itself.
+
+**Events:** `text` (the whole reply, after the output checks), `visualizing`, `visualization`, `done`, `error`. Types: `ChatRequest` and `ChatEvent` in `@algoarena/shared`.
+
+The coach **only gives hints** and only talks about the open problem. See `docs/chatbot-system-prompt.md`.

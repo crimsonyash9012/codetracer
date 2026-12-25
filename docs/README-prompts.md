@@ -6,7 +6,7 @@
 algoarena/
 ├── CLAUDE.md                              ← Claude Code reads this automatically
 ├── docs/
-│   ├── chatbot-system-prompt.md           ← Runtime prompt for Main Chatbot Agent
+│   ├── chatbot-system-prompt.md           ← How the AI coach and its guardrails work
 │   ├── visualization-agent-prompt.md      ← Runtime prompt for Visualization Agent
 │   └── problem-data-reference.md          ← Schema + examples for adding problems
 └── .env.local                             ← Secrets (never commit)
@@ -22,9 +22,9 @@ algoarena/
 
 ### `docs/chatbot-system-prompt.md`
 - This is **NOT** read by Claude Code automatically
-- It's the system prompt that gets injected into **LangChain** at runtime for the Main Chatbot Agent
+- It explains how the AI coach behaves and how its guardrails work. The runtime prompt itself is `SYSTEM_PROMPT` in `src/lib/chatbot.ts`
 - Claude Code uses it as reference when building or modifying `src/lib/chatbot.ts`
-- Contains: coaching behavior, anti-gaming rules, Judge0 status handling, visualization triggers
+- Contains: coaching behavior, request flow, input/output checks, token-saving measures, known limits
 
 ### `docs/visualization-agent-prompt.md`
 - Also NOT read by Claude Code automatically

@@ -121,7 +121,7 @@ export function ActivityHeatmap({ heatmap }: ActivityHeatmapProps) {
   return (
     <div className="relative">
       <div className="mb-2 flex items-center gap-4">
-        <h3 className="font-mono text-sm font-medium text-muted-foreground">
+        <h3 className="text-sm font-medium text-muted-foreground">
           Activity
         </h3>
         <div className="flex items-center gap-1 text-xs text-muted-foreground">
@@ -144,7 +144,7 @@ export function ActivityHeatmap({ heatmap }: ActivityHeatmapProps) {
           {monthLabels.map((label, i) => (
             <div
               key={i}
-              className="font-mono text-xs text-muted-foreground"
+              className="text-xs text-muted-foreground"
               style={{
                 position: "absolute",
                 left: `${20 + label.weekIndex * 13}px`,
@@ -159,13 +159,13 @@ export function ActivityHeatmap({ heatmap }: ActivityHeatmapProps) {
         <div className="flex gap-1" style={{ marginTop: "16px" }}>
           {/* Day of week labels */}
           <div className="flex flex-col justify-around pr-1">
-            <span className="font-mono text-xs text-zinc-600">Sun</span>
-            <span className="font-mono text-xs text-zinc-600">Mon</span>
-            <span className="font-mono text-xs text-zinc-600">Tue</span>
-            <span className="font-mono text-xs text-zinc-600">Wed</span>
-            <span className="font-mono text-xs text-zinc-600">Thu</span>
-            <span className="font-mono text-xs text-zinc-600">Fri</span>
-            <span className="font-mono text-xs text-zinc-600">Sat</span>
+            <span className="text-xs text-zinc-600">Sun</span>
+            <span className="text-xs text-zinc-600">Mon</span>
+            <span className="text-xs text-zinc-600">Tue</span>
+            <span className="text-xs text-zinc-600">Wed</span>
+            <span className="text-xs text-zinc-600">Thu</span>
+            <span className="text-xs text-zinc-600">Fri</span>
+            <span className="text-xs text-zinc-600">Sat</span>
           </div>
 
           {/* Heatmap grid */}
@@ -180,7 +180,7 @@ export function ActivityHeatmap({ heatmap }: ActivityHeatmapProps) {
                   return (
                     <div
                       key={dayIdx}
-                      className={`h-2.5 w-2.5 rounded-sm transition-all hover:ring-1 hover:ring-emerald-400 ${getColorClass(day.count)}`}
+                      className={`h-2.5 w-2.5 rounded-sm transition-all hover:ring-1 hover:ring-primary ${getColorClass(day.count)}`}
                       onMouseEnter={(e) => handleMouseEnter(day, e)}
                       onMouseLeave={handleMouseLeave}
                     />
@@ -201,7 +201,7 @@ export function ActivityHeatmap({ heatmap }: ActivityHeatmapProps) {
             top: `${tooltipPos.y}px`,
           }}
         >
-          <div className="whitespace-nowrap font-mono text-xs text-foreground">
+          <div className="whitespace-nowrap text-xs text-foreground">
             <span className="font-semibold text-emerald-400">
               {hoveredDay.count}
             </span>{" "}

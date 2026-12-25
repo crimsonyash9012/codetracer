@@ -37,7 +37,7 @@ export function MessageRenderer({ message }: MessageRendererProps) {
                         </p>
                     )}
                     <p className="whitespace-pre-wrap break-words">{message.content}</p>
-                    <p className={`mt-1 text-right text-[10px] ${isSelf ? "text-emerald-200/70" : "text-muted-foreground"}`}>
+                    <p className={`mt-1 text-right text-[10px] ${isSelf ? "text-primary-foreground/80" : "text-muted-foreground"}`}>
                         {new Date(message.createdAt).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })}
                     </p>
                 </div>
@@ -58,12 +58,12 @@ export function MessageRenderer({ message }: MessageRendererProps) {
                     <p className="mb-1 text-xs font-semibold text-emerald-400">{message.senderUsername}</p>
                     <div className="mb-2 flex items-center gap-2">
                         <ExternalLink className="h-3.5 w-3.5 text-muted-foreground shrink-0" />
-                        <span className="text-xs text-muted-foreground uppercase tracking-wide font-mono">Problem Recommendation</span>
+                        <span className="text-xs text-muted-foreground uppercase tracking-wide">Problem Recommendation</span>
                     </div>
                     {meta.problem_id ? (
                         <Link
                             to={`/problems/${meta.problem_id}`}
-                            className="font-semibold text-foreground hover:text-emerald-400 transition-colors"
+                            className="font-semibold text-foreground hover:text-primary transition-colors"
                         >
                             {meta.problem_name ?? meta.problem_id}
                         </Link>
@@ -71,7 +71,7 @@ export function MessageRenderer({ message }: MessageRendererProps) {
                         <p className="font-semibold text-foreground">{meta.problem_name}</p>
                     )}
                     {meta.difficulty && (
-                        <span className={`mt-1 inline-block text-xs font-mono ${difficultyColor(meta.difficulty)}`}>
+                        <span className={`mt-1 inline-block text-xs ${difficultyColor(meta.difficulty)}`}>
                             {meta.difficulty}
                         </span>
                     )}
@@ -95,12 +95,12 @@ export function MessageRenderer({ message }: MessageRendererProps) {
                     <p className="mb-1 text-xs font-semibold text-emerald-400">{message.senderUsername}</p>
                     <div className="mb-2 flex items-center gap-2">
                         <Code className="h-3.5 w-3.5 text-muted-foreground shrink-0" />
-                        <span className="text-xs text-muted-foreground uppercase tracking-wide font-mono">
+                        <span className="text-xs text-muted-foreground uppercase tracking-wide">
                             {meta.language ?? "Code"}
                         </span>
                     </div>
                     {meta.code && (
-                        <pre className="overflow-x-auto rounded-lg bg-background border border-border/50 p-3 text-xs font-mono text-foreground whitespace-pre leading-relaxed">
+                        <pre className="overflow-x-auto rounded-lg bg-background border border-border/50 p-3 text-xs font-code text-foreground whitespace-pre leading-relaxed">
                             <code>{meta.code}</code>
                         </pre>
                     )}
@@ -124,7 +124,7 @@ export function MessageRenderer({ message }: MessageRendererProps) {
                     <p className="mb-1 text-xs font-semibold text-emerald-400">{message.senderUsername}</p>
                     <div className="mb-2 flex items-center gap-2">
                         <Trophy className="h-3.5 w-3.5 text-yellow-400 shrink-0" />
-                        <span className="text-xs text-muted-foreground uppercase tracking-wide font-mono">Contest Invite</span>
+                        <span className="text-xs text-muted-foreground uppercase tracking-wide">Contest Invite</span>
                     </div>
                     <p className="font-semibold text-foreground">{meta.contest_name ?? "Contest"}</p>
                     {meta.start_time && (

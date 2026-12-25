@@ -4,7 +4,6 @@ const STORAGE_KEY = 'algoarena-editor-prefs';
 
 export const DEFAULT_PREFERENCES: EditorPreferences = {
   fontSize: 14,
-  theme: 'vs-dark',
   lineNumbers: true,
   wordWrap: 'off',
   minimap: false,

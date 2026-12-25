@@ -261,7 +261,7 @@ function ToastItem({ toast, onDismiss, onClick }: ToastItemProps) {
       <div className="flex items-start gap-3">
         <div className="mt-0.5 flex-shrink-0">{getIcon()}</div>
         <div className="flex-1">
-          <p className="font-mono text-sm text-foreground">{getMessage()}</p>
+          <p className="text-sm text-foreground">{getMessage()}</p>
         </div>
         <button
           onClick={handleDismiss}

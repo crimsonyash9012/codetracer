@@ -51,7 +51,7 @@ export function VisualizationRenderer({ data }: { data: VisualizationData }) {
   if (loading) {
     return (
       <div className="rounded-md border border-border bg-card p-4 text-center">
-        <p className="font-mono text-xs text-muted-foreground">Loading visualization...</p>
+        <p className="text-xs text-muted-foreground">Loading visualization...</p>
       </div>
     );
   }
@@ -59,8 +59,8 @@ export function VisualizationRenderer({ data }: { data: VisualizationData }) {
   if (error) {
     return (
       <div className="rounded-md border border-red-900/50 bg-red-950/20 p-3">
-        <p className="font-mono text-xs text-red-400">{data.description}</p>
-        <p className="mt-2 font-mono text-xs text-red-500">Error: {error}</p>
+        <p className="text-xs text-red-400">{data.description}</p>
+        <p className="mt-2 text-xs text-red-500">Error: {error}</p>
       </div>
     );
   }
@@ -71,7 +71,7 @@ export function VisualizationRenderer({ data }: { data: VisualizationData }) {
         <VisualizationInputEditor inputs={data.inputs} onRerun={handleRerun} />
       )}
       <div className="rounded-md border border-border bg-card p-3">
-        <p className="mb-3 font-mono text-xs text-muted-foreground">{data.description}</p>
+        <p className="mb-3 text-xs text-muted-foreground">{data.description}</p>
         <VisualizationPlayer config={config} steps={steps} />
       </div>
     </div>

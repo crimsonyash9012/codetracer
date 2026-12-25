@@ -6,38 +6,15 @@ import { useNavigate } from "react-router-dom";
 import { useFriends } from "./FriendsContext";
 import { MessageRenderer } from "./MessageRenderer";
 import { useChatSocket, useSocketEvent } from "../../hooks/useSocket";
+import { apiToPayload, type ApiMessage } from "../../lib/chat-messages";
 import type { MessagePayload, MessageNewPayload } from "../../lib/socket/events";
 
 import { api } from "../../lib/api-client";
-
-interface ApiMessage {
-    id: string;
-    conversation_id: string;
-    sender_id: number;
-    sender_username: string;
-    type: "text" | "problem_recommendation" | "code_snippet" | "contest_invite";
-    content: string;
-    metadata: Record<string, unknown> | null;
-    created_at: string;
-}
 
 interface MessagesResponse {
     messages: ApiMessage[];
     has_more: boolean;
     cursor: { before?: string };
-}
-
-function apiToPayload(m: ApiMessage): MessagePayload {
-    return {
-        id: m.id,
-        conversationId: m.conversation_id,
-        senderId: m.sender_id,
-        senderUsername: m.sender_username,
-        type: m.type,
-        content: m.content,
-        metadata: m.metadata,
-        createdAt: m.created_at,
-    };
 }
 
 export function SidebarChat() {
@@ -205,11 +182,11 @@ export function SidebarChat() {
 
                 {activeFriend?.avatar_svg ? (
                     <div
-                        className="h-7 w-7 rounded-full bg-zinc-700 overflow-hidden shrink-0"
+                        className="h-7 w-7 rounded-full bg-accent overflow-hidden shrink-0"
                         dangerouslySetInnerHTML={{ __html: activeFriend.avatar_svg }}
                     />
                 ) : (
-                    <div className="h-7 w-7 rounded-full bg-zinc-700 flex items-center justify-center text-xs font-bold text-muted-foreground shrink-0">
+                    <div className="h-7 w-7 rounded-full bg-accent flex items-center justify-center text-xs font-bold text-muted-foreground shrink-0">
                         {activeFriend?.username[0]?.toUpperCase()}
                     </div>
                 )}
@@ -223,7 +200,7 @@ export function SidebarChat() {
                             {activeFriend.last_problem_activity.status === "solved" ? "solved" : "solving"}{" "}
                             <a
                                 href={`/problems/${activeFriend.last_problem_activity.problem_id}`}
-                                className="text-emerald-400/80 hover:text-emerald-400"
+                                className="text-emerald-400/80 hover:text-primary"
                             >
                                 {activeFriend.last_problem_activity.problem_name}
                             </a>
@@ -291,7 +268,7 @@ export function SidebarChat() {
                         }}
                         placeholder="Message..."
                         rows={1}
-                        className="flex-1 resize-none rounded-lg bg-muted/70 border border-border px-3 py-2 text-sm text-foreground placeholder-zinc-500 outline-none focus:border-emerald-500/60 transition-colors min-h-[36px] max-h-[100px]"
+                        className="flex-1 resize-none rounded-lg bg-muted/70 border border-border px-3 py-2 text-sm text-foreground placeholder-zinc-500 outline-none focus:border-primary/60 transition-colors min-h-[36px] max-h-[100px]"
                     />
                     <button
                         onClick={() => void sendMessage()}

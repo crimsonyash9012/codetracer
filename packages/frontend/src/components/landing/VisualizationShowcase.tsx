@@ -1,5 +1,6 @@
 import { useState, useEffect, useCallback } from 'react';
 import { VisualizationPlayer, executeVisualizationCode } from '../visualization';
+import { ShowcaseSection } from './ShowcaseSection';
 
 /**
  * Disjoint Set Union (Union-Find) visualization code.
@@ -117,85 +118,40 @@ export function VisualizationShowcase() {
   }, [runVisualization]);
 
   return (
-    <section className="mx-auto max-w-7xl px-4 py-10 md:py-14">
-      <p className="font-mono text-xs font-medium uppercase tracking-widest text-muted-foreground mb-6">
-        // algorithm visualizations
-      </p>
-
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-12 items-center">
-        {/* Real visualization player */}
-        <div className="rounded-lg border border-border bg-card overflow-hidden order-2 md:order-1">
-          {/* Header */}
-          <div className="flex items-center justify-between border-b border-border px-4 py-2.5">
-            <span className="font-mono text-xs font-semibold text-foreground">Disjoint Set Union (Union-Find)</span>
-            <span className="font-mono text-[10px] text-muted-foreground">Live Demo</span>
-          </div>
-
-          {/* Player area */}
-          <div style={{ height: 420 }}>
-            {loading && (
-              <div className="flex items-center justify-center h-full">
-                <p className="font-mono text-xs text-muted-foreground">Loading visualization...</p>
-              </div>
-            )}
-            {error && (
-              <div className="flex items-center justify-center h-full px-4">
-                <p className="font-mono text-xs text-red-500">Error: {error}</p>
-              </div>
-            )}
-            {!loading && !error && config && (
-              <VisualizationPlayer config={config} steps={steps} initialStep={initialStep} />
-            )}
-          </div>
+    <ShowcaseSection
+      eyebrow="Algorithm visualizations"
+      title="Watch algorithms come alive, step by step"
+      points={[
+        'Arrays, trees, graphs, linked lists, DSU, and more',
+        'Play, pause, step through at your own pace',
+        'Real code execution, not a static mockup',
+      ]}
+      flip
+    >
+      <div className="overflow-hidden rounded-md border border-border bg-card">
+        {/* Header */}
+        <div className="flex items-center justify-between border-b border-border px-4 py-2.5">
+          <span className="font-type text-xs font-semibold text-foreground">Disjoint Set Union (Union-Find)</span>
+          <span className="font-type text-xs text-primary">Live demo: press play</span>
         </div>
 
-        {/* Text */}
-        <div className="order-1 md:order-2">
-          {/* Doodle hint */}
-          <div className="mb-4 -ml-6 -mt-4 flex items-center gap-2">
-            <svg width="120" height="32" viewBox="0 0 120 32" fill="none" className="text-primary -rotate-2">
-              {/* Squiggly arrow pointing left toward the player */}
-              <path
-                d="M115 8 C105 4, 95 14, 85 10 C75 6, 65 16, 55 12 C45 8, 35 18, 25 14 L28 8 M25 14 L30 18"
-                stroke="currentColor"
-                strokeWidth="2"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                fill="none"
-              />
-            </svg>
-            <span
-              className="text-primary text-sm select-none -mt-2"
-              style={{
-                fontFamily: "'Comic Sans MS', 'Comic Sans', 'Segoe Print', 'Bradley Hand', cursive",
-                fontStyle: 'italic',
-                transform: 'rotate(-1deg)',
-                display: 'inline-block',
-              }}
-            >
-              try clicking the play button!
-            </span>
-          </div>
-
-          <h2 className="font-mono text-2xl md:text-3xl font-bold text-foreground leading-tight">
-            Watch algorithms come alive, step by step
-          </h2>
-          <div className="mt-6 space-y-3">
-            <Bullet text="Arrays, trees, graphs, linked lists, DSU, and more" />
-            <Bullet text="Play, pause, step through at your own pace" />
-            <Bullet text="Real code execution — not a static mockup" />
-          </div>
+        {/* Player area */}
+        <div style={{ height: 420 }}>
+          {loading && (
+            <div className="flex items-center justify-center h-full">
+              <p className="font-type text-xs text-muted-foreground">Loading visualization...</p>
+            </div>
+          )}
+          {error && (
+            <div className="flex items-center justify-center h-full px-4">
+              <p className="font-type text-xs text-red-500">Error: {error}</p>
+            </div>
+          )}
+          {!loading && !error && config && (
+            <VisualizationPlayer config={config} steps={steps} initialStep={initialStep} />
+          )}
         </div>
       </div>
-    </section>
-  );
-}
-
-function Bullet({ text }: { text: string }) {
-  return (
-    <p className="font-mono text-sm text-muted-foreground">
-      <span className="text-primary mr-2">{'>'}</span>
-      {text}
-    </p>
+    </ShowcaseSection>
   );
 }

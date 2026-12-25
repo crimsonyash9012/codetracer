@@ -49,7 +49,7 @@ export function FriendsSidebar() {
             {/* Panel */}
             <div
                 ref={panelRef}
-                className={`fixed right-0 top-14 z-50 flex h-[calc(100vh-3.5rem)] w-[22rem] flex-col border-l border-border bg-background shadow-2xl transition-transform duration-200 ease-out ${isSidebarOpen ? "translate-x-0" : "translate-x-full"
+                className={`fixed right-0 top-14 z-50 flex h-[calc(100vh-3.5rem)] w-[22rem] flex-col border-l border-border bg-background transition-transform duration-200 ease-out ${isSidebarOpen ? "translate-x-0 shadow-2xl" : "translate-x-full"
                     }`}
                 aria-label="Friends sidebar"
             >

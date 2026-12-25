@@ -76,7 +76,7 @@ export function ProblemTable({
           <div className="flex flex-wrap items-center gap-2">
             <button
               onClick={() => setCategory("All")}
-              className={`rounded-md px-3 py-1.5 font-mono text-xs font-bold uppercase tracking-widest transition-all ${
+              className={`rounded-md px-3 py-1.5 text-sm font-medium transition-colors ${
                 category === "All"
                   ? "bg-primary/10 text-primary border border-primary ring-1 ring-primary/30"
                   : "border border-border bg-card text-muted-foreground hover:border-primary/50 hover:text-primary"
@@ -88,7 +88,7 @@ export function ProblemTable({
               <button
                 key={c}
                 onClick={() => setCategory(c)}
-                className={`rounded-md px-3 py-1.5 font-mono text-xs font-bold uppercase tracking-widest transition-all ${
+                className={`rounded-md px-3 py-1.5 text-sm font-medium transition-colors ${
                   category === c
                     ? "bg-primary/10 text-primary border border-primary ring-1 ring-primary/30"
                     : "border border-border bg-card text-muted-foreground hover:border-primary/50 hover:text-primary"
@@ -114,7 +114,7 @@ export function ProblemTable({
             <button
               onClick={() => setSortOrder(sortOrder === "asc" ? "desc" : "asc")}
               title={`Sort: ${sortOrder === "asc" ? "Easy to Hard" : "Hard to Easy"}`}
-              className="flex h-10 w-10 items-center justify-center rounded-md border border-border bg-card font-mono text-sm font-medium text-foreground transition-colors hover:bg-secondary"
+              className="flex h-10 w-10 items-center justify-center rounded-md border border-border bg-card text-sm font-medium text-foreground transition-colors hover:bg-secondary"
             >
               <ArrowUpDown size={18} className={sortOrder === "desc" ? "rotate-180 transition-transform" : "transition-transform"} />
             </button>
@@ -123,30 +123,31 @@ export function ProblemTable({
                 isSearchExpanded || search ? "w-64" : "w-10"
               }`}
             >
-              <div 
-                className={`absolute inset-0 flex items-center justify-center rounded-md border border-border bg-card transition-colors ${
-                  isSearchExpanded || search ? "border-primary ring-1 ring-primary" : "hover:bg-secondary"
+              {/* A label, so clicking the collapsed icon focuses the input and expands it */}
+              <label
+                className={`absolute inset-0 flex cursor-pointer items-center justify-center rounded-md border bg-card transition-colors ${
+                  isSearchExpanded || search ? "border-primary ring-1 ring-primary" : "border-border hover:bg-secondary"
                 }`}
-                onClick={() => setIsSearchExpanded(true)}
               >
                 <Search
                   size={18}
                   className={`transition-colors ${
-                    isSearchExpanded || search ? "ml-3 text-primary" : "text-muted-foreground"
+                    isSearchExpanded || search ? "ml-3 shrink-0 text-primary" : "text-muted-foreground"
                   }`}
                 />
                 <input
                   type="text"
+                  aria-label="Search problems"
                   placeholder="Search problems..."
                   value={search}
                   onFocus={() => setIsSearchExpanded(true)}
                   onBlur={() => setIsSearchExpanded(false)}
                   onChange={(e) => setSearch(e.target.value)}
-                  className={`h-full w-full bg-transparent font-mono text-sm text-foreground placeholder-zinc-500 outline-none transition-all duration-300 ${
-                    isSearchExpanded || search ? "opacity-100 pl-2 pr-3" : "w-0 opacity-0"
+                  className={`h-full bg-transparent text-sm text-foreground placeholder:text-muted-foreground outline-none transition-all duration-300 ${
+                    isSearchExpanded || search ? "w-full pl-2 pr-3 opacity-100" : "w-0 opacity-0"
                   }`}
                 />
-              </div>
+              </label>
             </div>
           </div>
         </div>
@@ -157,24 +158,24 @@ export function ProblemTable({
         <table className="w-full">
           <thead>
             <tr className="border-b border-border bg-card/50">
-              <th className="px-4 py-3 text-left font-mono text-xs font-medium uppercase tracking-wider text-muted-foreground">
+              <th className="px-4 py-3 text-left text-sm font-medium text-muted-foreground">
                 Status
               </th>
-              <th className="px-4 py-3 text-left font-mono text-xs font-medium uppercase tracking-wider text-muted-foreground">
+              <th className="px-4 py-3 text-left text-sm font-medium text-muted-foreground">
                 Title
               </th>
-              <th className="px-4 py-3 text-left font-mono text-xs font-medium uppercase tracking-wider text-muted-foreground">
+              <th className="px-4 py-3 text-left text-sm font-medium text-muted-foreground">
                 Difficulty
               </th>
-              <th className="px-4 py-3 text-left font-mono text-xs font-medium uppercase tracking-wider text-muted-foreground">
+              <th className="hidden md:table-cell px-4 py-3 text-left text-sm font-medium text-muted-foreground">
                 Category
               </th>
-              <th className="px-4 py-3 text-right font-mono text-xs font-medium uppercase tracking-wider text-muted-foreground">
+              <th className="hidden md:table-cell px-4 py-3 text-right text-sm font-medium text-muted-foreground">
                 Acceptance
               </th>
             </tr>
           </thead>
-          <tbody className="divide-y divide-zinc-800/50">
+          <tbody className="divide-y divide-border">
             {filteredAndSorted.map((problem) => {
               const isSolved = solvedProblems.includes(problem.id);
               const isBounty = bounty?.problemId === problem.id;
@@ -197,15 +198,15 @@ export function ProblemTable({
                     <div className="flex items-center gap-2">
                       <Link
                         to={`/problems/${problem.id}`}
-                        className="font-mono text-sm text-foreground transition-colors hover:text-emerald-400"
+                        className="text-base font-medium text-foreground transition-colors hover:text-primary"
                       >
                         {problem.title}
                       </Link>
                       {isBounty && (
-                        <span className="group relative flex items-center gap-1 rounded bg-amber-500/20 px-1.5 py-0.5 font-mono text-[10px] font-semibold text-amber-400 cursor-default">
+                        <span className="group relative flex items-center gap-1 rounded bg-amber-500/20 px-1.5 py-0.5 text-xs font-medium tabular-nums text-amber-400 cursor-default">
                           <Flame size={10} />
                           {formatTimeRemaining(timeRemaining)} left
-                          <span className="pointer-events-none absolute bottom-full left-1/2 mb-1.5 -translate-x-1/2 whitespace-nowrap rounded bg-zinc-900 border border-amber-500/30 px-2 py-1 font-mono text-[10px] text-amber-400 opacity-0 transition-opacity group-hover:opacity-100">
+                          <span className="pointer-events-none absolute bottom-full left-1/2 mb-1.5 -translate-x-1/2 whitespace-nowrap rounded bg-popover border border-amber-500/30 px-2 py-1 text-xs text-amber-400 opacity-0 transition-opacity group-hover:opacity-100">
                             Gain 2x XP
                           </span>
                         </span>
@@ -215,7 +216,7 @@ export function ProblemTable({
                       {problem.tags.map((tag) => (
                         <span
                           key={tag}
-                          className="rounded bg-muted px-1.5 py-0.5 text-[10px] font-medium text-muted-foreground"
+                          className="rounded bg-muted px-1.5 py-0.5 text-xs text-muted-foreground"
                         >
                           {tag}
                         </span>
@@ -225,18 +226,18 @@ export function ProblemTable({
                 </td>
                 <td className="px-4 py-3">
                   <span
-                    className={`font-mono text-sm font-medium ${DIFFICULTY_COLORS[problem.difficulty]}`}
+                    className={`text-sm font-medium ${DIFFICULTY_COLORS[problem.difficulty]}`}
                   >
                     {problem.difficulty}
                   </span>
                 </td>
-                <td className="px-4 py-3 font-mono text-sm text-muted-foreground">
+                <td className="hidden md:table-cell px-4 py-3 text-sm text-muted-foreground">
                   {problem.category}
                 </td>
-                <td className="px-4 py-3 text-right font-mono text-sm text-muted-foreground">
+                <td className="hidden md:table-cell px-4 py-3 text-right text-sm tabular-nums text-muted-foreground">
                   {problem.acceptanceRate
                     ? `${(problem.acceptanceRate * 100).toFixed(0)}%`
-                    : "â€”"}
+                    : "—"}
                 </td>
               </tr>
             );
@@ -245,7 +246,7 @@ export function ProblemTable({
               <tr>
                 <td
                   colSpan={5}
-                  className="px-4 py-12 text-center font-mono text-sm text-muted-foreground"
+                  className="px-4 py-12 text-center text-sm text-muted-foreground"
                 >
                   No problems match your filters.
                 </td>

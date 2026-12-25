@@ -16,382 +16,35 @@
 }
 
 @layer base {
+  /* The single codetracer theme: paper, ink and signal orange. */
   :root {
-    --background: 0 0% 100%;
-    --foreground: 222.2 84% 4.9%;
-    --card: 0 0% 100%;
-    --card-foreground: 222.2 84% 4.9%;
-    --popover: 0 0% 100%;
-    --popover-foreground: 222.2 84% 4.9%;
-    --primary: 221.2 83.2% 53.3%;
-    --primary-foreground: 210 40% 98%;
-    --secondary: 210 40% 96.1%;
-    --secondary-foreground: 222.2 47.4% 11.2%;
-    --muted: 210 40% 96.1%;
-    --muted-foreground: 215.4 16.3% 46.9%;
-    --accent: 210 40% 96.1%;
-    --accent-foreground: 222.2 47.4% 11.2%;
-    --destructive: 0 84.2% 60.2%;
-    --destructive-foreground: 210 40% 98%;
-    --border: 214.3 31.8% 91.4%;
-    --input: 214.3 31.8% 91.4%;
-    --ring: 221.2 83.2% 53.3%;
-    --radius: 0.5rem;
-    --viz-active-bg: 152 65% 90%;
-    --viz-active-text: 152 55% 25%;
+    --background: 60 17% 94%;
+    --foreground: 23 9% 17%;
+    --card: 60 29% 97%;
+    --card-foreground: 23 9% 17%;
+    --popover: 60 29% 97%;
+    --popover-foreground: 23 9% 17%;
+    /* Deep enough for small text and white labels; --brand is for large surfaces. */
+    --primary: 15 100% 40%;
+    --primary-foreground: 60 17% 97%;
+    --brand: 15 99% 48%;
+    --brand-deep: 9 92% 43%;
+    --secondary: 60 17% 88%;
+    --secondary-foreground: 23 9% 17%;
+    --muted: 60 17% 89%;
+    --muted-foreground: 60 6% 35%;
+    --accent: 60 16% 84%;
+    --accent-foreground: 23 9% 17%;
+    --destructive: 0 72% 42%;
+    --destructive-foreground: 60 17% 97%;
+    --border: 60 13% 78%;
+    --input: 60 13% 78%;
+    --ring: 15 100% 40%;
+    --radius: 4px;
+    --viz-active-bg: 152 45% 82%;
+    --viz-active-text: 152 60% 20%;
   }
 
-  .dark {
-    --background: 222.2 84% 4.9%;
-    --foreground: 210 40% 98%;
-    --card: 222.2 84% 4.9%;
-    --card-foreground: 210 40% 98%;
-    --popover: 222.2 84% 4.9%;
-    --popover-foreground: 210 40% 98%;
-    --primary: 217.2 91.2% 59.8%;
-    --primary-foreground: 222.2 47.4% 11.2%;
-    --secondary: 217.2 32.6% 17.5%;
-    --secondary-foreground: 210 40% 98%;
-    --muted: 217.2 32.6% 17.5%;
-    --muted-foreground: 215 20.2% 65.1%;
-    --accent: 217.2 32.6% 17.5%;
-    --accent-foreground: 210 40% 98%;
-    --destructive: 0 62.8% 30.6%;
-    --destructive-foreground: 210 40% 98%;
-    --border: 217.2 32.6% 17.5%;
-    --input: 217.2 32.6% 17.5%;
-    --ring: 224.3 76.3% 48%;
-    --viz-active-bg: 152 45% 16%;
-    --viz-active-text: 152 60% 65%;
-  }
-
-  /* OCEAN THEME */
-  .theme-ocean {
-    --background: 224 71% 4%;
-    --foreground: 213 31% 91%;
-    --card: 224 71% 4%;
-    --card-foreground: 213 31% 91%;
-    --popover: 224 71% 4%;
-    --popover-foreground: 213 31% 91%;
-    --primary: 199 89% 48%;
-    --primary-foreground: 0 0% 100%;
-    --secondary: 222 47% 11%;
-    --secondary-foreground: 210 40% 98%;
-    --muted: 223 47% 11%;
-    --muted-foreground: 215.4 16.3% 56.9%;
-    --accent: 216 34% 17%;
-    --accent-foreground: 210 40% 98%;
-    --destructive: 0 63% 31%;
-    --destructive-foreground: 210 40% 98%;
-    --border: 216 34% 17%;
-    --input: 216 34% 17%;
-    --ring: 199 89% 48%;
-    --viz-active-bg: 152 45% 14%;
-    --viz-active-text: 152 60% 65%;
-  }
-
-  /* SUNSET THEME */
-  .theme-sunset {
-    --background: 345 50% 10%;
-    --foreground: 30 50% 98%;
-    --card: 345 50% 10%;
-    --card-foreground: 30 50% 98%;
-    --popover: 345 50% 10%;
-    --popover-foreground: 30 50% 98%;
-    --primary: 20 100% 60%;
-    --primary-foreground: 0 0% 100%;
-    --secondary: 340 30% 20%;
-    --secondary-foreground: 30 50% 98%;
-    --muted: 340 30% 20%;
-    --muted-foreground: 20 20% 70%;
-    --accent: 340 30% 20%;
-    --accent-foreground: 30 50% 98%;
-    --destructive: 0 84% 60%;
-    --destructive-foreground: 0 0% 100%;
-    --border: 340 30% 20%;
-    --input: 340 30% 20%;
-    --ring: 20 100% 60%;
-    --viz-active-bg: 152 40% 16%;
-    --viz-active-text: 152 60% 65%;
-  }
-
-  /* CYBERPUNK THEME */
-  .theme-cyberpunk {
-    --background: 270 50% 4%;
-    --foreground: 60 100% 95%;
-    --card: 270 50% 4%;
-    --card-foreground: 60 100% 95%;
-    --popover: 270 50% 4%;
-    --popover-foreground: 60 100% 95%;
-    --primary: 60 100% 50%;
-    --primary-foreground: 270 50% 4%;
-    --secondary: 270 30% 15%;
-    --secondary-foreground: 60 100% 95%;
-    --muted: 270 30% 15%;
-    --muted-foreground: 270 20% 70%;
-    --accent: 300 100% 50%;
-    --accent-foreground: 0 0% 100%;
-    --destructive: 340 100% 50%;
-    --destructive-foreground: 0 0% 100%;
-    --border: 270 30% 15%;
-    --input: 270 30% 15%;
-    --ring: 60 100% 50%;
-    --viz-active-bg: 120 70% 10%;
-    --viz-active-text: 120 70% 60%;
-  }
-
-  /* FOREST THEME */
-  .theme-forest {
-    --background: 140 40% 6%;
-    --foreground: 120 20% 95%;
-    --card: 140 40% 6%;
-    --card-foreground: 120 20% 95%;
-    --popover: 140 40% 6%;
-    --popover-foreground: 120 20% 95%;
-    --primary: 150 70% 40%;
-    --primary-foreground: 0 0% 100%;
-    --secondary: 140 30% 15%;
-    --secondary-foreground: 120 20% 95%;
-    --muted: 140 30% 15%;
-    --muted-foreground: 140 15% 65%;
-    --accent: 140 30% 15%;
-    --accent-foreground: 120 20% 95%;
-    --destructive: 0 84% 60%;
-    --destructive-foreground: 0 0% 100%;
-    --border: 140 30% 15%;
-    --input: 140 30% 15%;
-    --ring: 150 70% 40%;
-    --viz-active-bg: 152 55% 18%;
-    --viz-active-text: 152 70% 70%;
-  }
-
-  /* MIDNIGHT THEME */
-  .theme-midnight {
-    --background: 230 60% 4%;
-    --foreground: 220 20% 90%;
-    --card: 230 60% 4%;
-    --card-foreground: 220 20% 90%;
-    --popover: 230 60% 4%;
-    --popover-foreground: 220 20% 90%;
-    --primary: 250 80% 65%;
-    --primary-foreground: 0 0% 100%;
-    --secondary: 230 40% 12%;
-    --secondary-foreground: 220 20% 90%;
-    --muted: 230 40% 12%;
-    --muted-foreground: 230 15% 60%;
-    --accent: 230 40% 12%;
-    --accent-foreground: 220 20% 90%;
-    --destructive: 340 70% 50%;
-    --destructive-foreground: 0 0% 100%;
-    --border: 230 40% 12%;
-    --input: 230 40% 12%;
-    --ring: 250 80% 65%;
-    --viz-active-bg: 152 45% 14%;
-    --viz-active-text: 152 60% 65%;
-  }
-
-  /* ROSE THEME */
-  .theme-rose {
-    --background: 350 40% 7%;
-    --foreground: 350 20% 95%;
-    --card: 350 40% 7%;
-    --card-foreground: 350 20% 95%;
-    --popover: 350 40% 7%;
-    --popover-foreground: 350 20% 95%;
-    --primary: 350 70% 55%;
-    --primary-foreground: 0 0% 100%;
-    --secondary: 350 30% 15%;
-    --secondary-foreground: 350 20% 95%;
-    --muted: 350 30% 15%;
-    --muted-foreground: 350 15% 65%;
-    --accent: 350 30% 15%;
-    --accent-foreground: 350 20% 95%;
-    --destructive: 0 84% 60%;
-    --destructive-foreground: 0 0% 100%;
-    --border: 350 30% 15%;
-    --input: 350 30% 15%;
-    --ring: 350 70% 55%;
-    --viz-active-bg: 152 40% 14%;
-    --viz-active-text: 152 60% 65%;
-  }
-
-  /* BUBBLEGUM THEME */
-  .theme-bubblegum {
-    --background: 340 70% 97%;
-    --foreground: 340 40% 18%;
-    --card: 340 50% 95%;
-    --card-foreground: 340 40% 18%;
-    --popover: 340 50% 95%;
-    --popover-foreground: 340 40% 18%;
-    --primary: 340 72% 58%;
-    --primary-foreground: 0 0% 100%;
-    --secondary: 340 40% 88%;
-    --secondary-foreground: 340 40% 18%;
-    --muted: 340 40% 91%;
-    --muted-foreground: 340 25% 45%;
-    --accent: 340 50% 85%;
-    --accent-foreground: 340 40% 18%;
-    --destructive: 0 72% 51%;
-    --destructive-foreground: 0 0% 100%;
-    --border: 340 35% 82%;
-    --input: 340 35% 82%;
-    --ring: 340 72% 58%;
-    --viz-active-bg: 152 55% 88%;
-    --viz-active-text: 152 50% 22%;
-  }
-
-  /* LAVENDER THEME */
-  .theme-lavender {
-    --background: 270 55% 97%;
-    --foreground: 270 40% 18%;
-    --card: 270 40% 95%;
-    --card-foreground: 270 40% 18%;
-    --popover: 270 40% 95%;
-    --popover-foreground: 270 40% 18%;
-    --primary: 270 68% 60%;
-    --primary-foreground: 0 0% 100%;
-    --secondary: 270 35% 88%;
-    --secondary-foreground: 270 40% 18%;
-    --muted: 270 35% 91%;
-    --muted-foreground: 270 20% 45%;
-    --accent: 270 40% 85%;
-    --accent-foreground: 270 40% 18%;
-    --destructive: 0 72% 51%;
-    --destructive-foreground: 0 0% 100%;
-    --border: 270 28% 82%;
-    --input: 270 28% 82%;
-    --ring: 270 68% 60%;
-    --viz-active-bg: 152 55% 88%;
-    --viz-active-text: 152 50% 22%;
-  }
-
-  /* PEACH THEME */
-  .theme-peach {
-    --background: 25 80% 97%;
-    --foreground: 25 50% 15%;
-    --card: 25 60% 95%;
-    --card-foreground: 25 50% 15%;
-    --popover: 25 60% 95%;
-    --popover-foreground: 25 50% 15%;
-    --primary: 25 88% 54%;
-    --primary-foreground: 0 0% 100%;
-    --secondary: 25 50% 88%;
-    --secondary-foreground: 25 50% 15%;
-    --muted: 25 50% 91%;
-    --muted-foreground: 25 30% 45%;
-    --accent: 25 55% 85%;
-    --accent-foreground: 25 50% 15%;
-    --destructive: 0 72% 51%;
-    --destructive-foreground: 0 0% 100%;
-    --border: 25 40% 82%;
-    --input: 25 40% 82%;
-    --ring: 25 88% 54%;
-    --viz-active-bg: 152 55% 88%;
-    --viz-active-text: 152 50% 22%;
-  }
-
-  /* SKY THEME */
-  .theme-sky {
-    --background: 200 70% 97%;
-    --foreground: 200 60% 12%;
-    --card: 200 55% 95%;
-    --card-foreground: 200 60% 12%;
-    --popover: 200 55% 95%;
-    --popover-foreground: 200 60% 12%;
-    --primary: 200 90% 46%;
-    --primary-foreground: 0 0% 100%;
-    --secondary: 200 45% 88%;
-    --secondary-foreground: 200 60% 12%;
-    --muted: 200 45% 91%;
-    --muted-foreground: 200 30% 42%;
-    --accent: 200 50% 85%;
-    --accent-foreground: 200 60% 12%;
-    --destructive: 0 72% 51%;
-    --destructive-foreground: 0 0% 100%;
-    --border: 200 35% 82%;
-    --input: 200 35% 82%;
-    --ring: 200 90% 46%;
-    --viz-active-bg: 152 55% 88%;
-    --viz-active-text: 152 50% 22%;
-  }
-
-  /* LEMON THEME */
-  .theme-lemon {
-    --background: 54 90% 97%;
-    --foreground: 54 60% 12%;
-    --card: 54 70% 94%;
-    --card-foreground: 54 60% 12%;
-    --popover: 54 70% 94%;
-    --popover-foreground: 54 60% 12%;
-    --primary: 46 95% 46%;
-    --primary-foreground: 46 90% 8%;
-    --secondary: 54 55% 86%;
-    --secondary-foreground: 54 60% 12%;
-    --muted: 54 55% 89%;
-    --muted-foreground: 54 35% 40%;
-    --accent: 54 60% 83%;
-    --accent-foreground: 54 60% 12%;
-    --destructive: 0 72% 51%;
-    --destructive-foreground: 0 0% 100%;
-    --border: 54 45% 80%;
-    --input: 54 45% 80%;
-    --ring: 46 95% 46%;
-    --viz-active-bg: 152 55% 88%;
-    --viz-active-text: 152 50% 22%;
-  }
-
-  /* FIRE THEME — special problems only, not exposed in theme switcher */
-  .theme-fire {
-    --background: 0 0% 4%;
-    --foreground: 30 70% 90%;
-    --card: 0 0% 7%;
-    --card-foreground: 30 70% 90%;
-    --popover: 0 0% 7%;
-    --popover-foreground: 30 70% 90%;
-    --primary: 22 100% 52%;
-    --primary-foreground: 0 0% 100%;
-    --secondary: 5 50% 10%;
-    --secondary-foreground: 30 70% 90%;
-    --muted: 5 40% 12%;
-    --muted-foreground: 20 30% 55%;
-    --accent: 5 50% 14%;
-    --accent-foreground: 30 70% 90%;
-    --destructive: 0 84% 60%;
-    --destructive-foreground: 0 0% 100%;
-    --border: 5 45% 16%;
-    --input: 5 45% 16%;
-    --ring: 22 100% 52%;
-    --viz-active-bg: 15 80% 16%;
-    --viz-active-text: 30 90% 65%;
-  }
-
-  /* SOLAR THEME */
-  .theme-solar {
-    --background: 40 50% 8%;
-    --foreground: 40 20% 95%;
-    --card: 40 50% 8%;
-    --card-foreground: 40 20% 95%;
-    --popover: 40 50% 8%;
-    --popover-foreground: 40 20% 95%;
-    --primary: 40 90% 55%;
-    --primary-foreground: 40 90% 5%;
-    --secondary: 40 30% 18%;
-    --secondary-foreground: 40 20% 95%;
-    --muted: 40 30% 18%;
-    --muted-foreground: 40 15% 65%;
-    --accent: 40 30% 18%;
-    --accent-foreground: 40 20% 95%;
-    --destructive: 0 84% 60%;
-    --destructive-foreground: 0 0% 100%;
-    --border: 40 30% 18%;
-    --input: 40 30% 18%;
-    --ring: 40 90% 55%;
-    --viz-active-bg: 152 40% 16%;
-    --viz-active-text: 152 60% 65%;
-  }
-}
-
-@layer base {
   * {
     @apply border-border;
   }
@@ -403,35 +56,51 @@
   body {
     @apply bg-background text-foreground;
   }
-}
 
-/* Fire theme — body glow and heading effects */
-.theme-fire body {
-  background-image:
-    radial-gradient(ellipse 90% 35% at 50% 100%, hsl(15 90% 18% / 0.45) 0%, transparent 100%),
-    radial-gradient(ellipse 50% 20% at 20% 80%, hsl(5 80% 14% / 0.3) 0%, transparent 100%),
-    radial-gradient(ellipse 50% 20% at 80% 80%, hsl(30 100% 16% / 0.25) 0%, transparent 100%);
-}
-
-@keyframes fire-blaze {
-  0%, 100% {
-    color: hsl(22 100% 55%);
-    text-shadow:
-      0 0 14px hsl(22 100% 52% / 0.9),
-      0 0 40px hsl(18 100% 44% / 0.65),
-      0 0 80px hsl(10 100% 35% / 0.4);
+  ::selection {
+    background: hsl(var(--brand));
+    color: hsl(var(--primary-foreground));
   }
-  50% {
-    color: hsl(8 100% 48%);
-    text-shadow:
-      0 0 10px hsl(8 100% 44% / 0.85),
-      0 0 30px hsl(4 100% 34% / 0.6),
-      0 0 65px hsl(0 100% 24% / 0.35);
+
+  :focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 3px;
   }
 }
 
-.theme-fire .fire-title {
-  animation: fire-blaze 2.2s ease-in-out infinite;
+@layer components {
+  /* Dot-matrix label: navigation, buttons, eyebrows. */
+  .label-dot {
+    font-family: 'Doto', 'Libertinus Mono', monospace;
+    font-variation-settings: 'ROND' 100;
+    font-weight: 900;
+    font-size: 1rem;
+    line-height: 1.25;
+    letter-spacing: 0.04em;
+    /* Fatten the dots a touch so small labels keep their contrast. */
+    -webkit-text-stroke: 0.45px currentColor;
+    text-transform: uppercase;
+  }
+
+  .display {
+    font-family: 'Outfit', system-ui, sans-serif;
+    font-weight: 500;
+    letter-spacing: -0.045em;
+    line-height: 0.98;
+  }
+
+  .btn-pill {
+    @apply label-dot inline-flex items-center justify-center whitespace-nowrap rounded-full border border-current px-6 py-3 transition-colors duration-150;
+  }
+}
+
+@layer utilities {
+  h1.heading,
+  h2.heading {
+    font-family: 'Outfit', system-ui, sans-serif;
+    font-weight: 500;
+    letter-spacing: -0.03em;
+  }
 }
 
 /* Monaco editor read-only region decorations */
@@ -446,4 +115,40 @@
 
 .editor-readonly-separator-top {
   border-top: 1px dashed rgba(128, 128, 128, 0.35) !important;
+}
+
+/* Page fade for the main nav links (`viewTransition` in Navbar). Browsers without
+   view transitions switch pages instantly. */
+.site-header {
+  view-transition-name: site-header;
+}
+
+::view-transition {
+  background: hsl(var(--background));
+}
+
+::view-transition-old(root) {
+  animation: page-fade 110ms ease-in reverse both;
+}
+
+::view-transition-new(root) {
+  animation: page-fade 180ms ease-out 90ms both;
+}
+
+::view-transition-group(site-header) {
+  animation-duration: 200ms;
+}
+
+@keyframes page-fade {
+  from {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
+  }
 }

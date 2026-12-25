@@ -24,6 +24,10 @@ export interface ProblemExample {
 export interface TestCase {
     input: string;
     expectedOutput: string;
+    /** Order that does not matter: whole lines only, or the items inside each line as well. */
+    match?: "rows-any-order" | "items-any-order";
+    /** Other correct answers, for problems with more than one. */
+    alsoAccepted?: string[];
 }
 
 export interface Judge0Limits {
@@ -92,25 +96,23 @@ export interface VisualizationData {
     inputs?: VisualizationInput[];
 }
 
-export interface ProblemContext {
-    problemDescription: string;
-    editorial: string;
-    testCases: TestCase[];
-    codeContext: string;
-    lastSubmissionResult: SubmissionResult | null;
-    previouslySolved: string[];
-}
-
+/** The server looks up the problem and remembers the conversation, so neither is sent. */
 export interface ChatRequest {
+    problemId: string;
     message: string;
-    problemContext: ProblemContext;
-    history?: { role: "user" | "assistant"; content: string }[];
+    code: string;
+    lastSubmissionResult: SubmissionResult | null;
+    /** True when the code was edited after `lastSubmissionResult` was produced. */
+    codeChangedSinceRun: boolean;
 }
 
-export interface ChatResponse {
-    reply: string;
-    visualization?: VisualizationData;
-}
+/** Server-sent events emitted by POST /api/chat. */
+export type ChatEvent =
+    | { type: "text"; text: string }
+    | { type: "visualizing" }
+    | { type: "visualization"; data: VisualizationData }
+    | { type: "done" }
+    | { type: "error"; message: string };
 
 export interface JudgeRequest {
     sourceCode: string;

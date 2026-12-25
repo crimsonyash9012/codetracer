@@ -1,12 +1,11 @@
 import { useRef, useEffect } from 'react';
-import { useTheme } from '@/contexts/ThemeContext';
 import Editor, { OnMount } from '@monaco-editor/react';
 import type * as Monaco from 'monaco-editor';
 import { registerCompletionProvider } from '@/lib/editor/autocomplete/completion-provider';
 import { registerLinting } from '@/lib/editor/linting/diagnostic-provider';
 import { registerKeyboardShortcuts } from '@/lib/editor/shortcuts/keyboard-actions';
 import { setupRestrictedEditing } from '@/lib/editor/restricted-editing';
-import { registerMonacoThemes, MONACO_THEME_ID, type AppTheme } from '@/lib/editor/monaco-themes';
+import { registerMonacoTheme, MONACO_THEME } from '@/lib/editor/monaco-themes';
 
 interface CodeEditorProps {
   code: string;
@@ -16,22 +15,16 @@ interface CodeEditorProps {
 
 export function CodeEditor({ code, onChange, onSubmit }: CodeEditorProps) {
   const editorRef = useRef<Monaco.editor.IStandaloneCodeEditor | null>(null);
-  const monacoRef = useRef<typeof Monaco | null>(null);
   const lintingCleanupRef = useRef<(() => void) | null>(null);
   const completionProviderRef = useRef<Monaco.IDisposable | null>(null);
   const restrictedEditingRef = useRef<Monaco.IDisposable | null>(null);
 
-  const { theme: appTheme } = useTheme();
-  const monacoTheme = MONACO_THEME_ID[appTheme as AppTheme] ?? 'app-midnight';
-
   // Handle editor mount
   const handleEditorDidMount: OnMount = (editor, monaco) => {
     editorRef.current = editor;
-    monacoRef.current = monaco;
 
-    // Register all custom themes, then apply the current one
-    registerMonacoThemes(monaco);
-    monaco.editor.setTheme(MONACO_THEME_ID[appTheme as AppTheme] ?? 'app-midnight');
+    registerMonacoTheme(monaco);
+    monaco.editor.setTheme(MONACO_THEME);
 
     // Register autocomplete provider
     completionProviderRef.current = registerCompletionProvider(monaco);
@@ -45,16 +38,14 @@ export function CodeEditor({ code, onChange, onSubmit }: CodeEditorProps) {
     // Set up read-only regions for boilerplate code
     restrictedEditingRef.current = setupRestrictedEditing(monaco, editor);
 
+    // Monaco caches glyph widths, so measure again once the web font has arrived
+    void document.fonts
+      .load("500 15px 'JetBrains Mono'")
+      .then(() => monaco.editor.remeasureFonts(), () => undefined);
+
     // Focus editor
     editor.focus();
   };
-
-  // Sync Monaco theme with app theme
-  useEffect(() => {
-    if (monacoRef.current) {
-      monacoRef.current.editor.setTheme(monacoTheme);
-    }
-  }, [monacoTheme]);
 
   // Cleanup on unmount
   useEffect(() => {
@@ -80,15 +71,16 @@ export function CodeEditor({ code, onChange, onSubmit }: CodeEditorProps) {
         <Editor
           height="100%"
           language="cpp"
-          theme={monacoTheme}
+          theme={MONACO_THEME}
           value={code}
           onChange={(value) => onChange(value || '')}
           onMount={handleEditorDidMount}
           options={{
             minimap: { enabled: false },
-            fontSize: 14,
-            fontFamily: "'JetBrains Mono', 'Fira Code', 'Cascadia Code', 'Consolas', 'Courier New', monospace",
-            fontLigatures: true,
+            fontSize: 15,
+            fontWeight: '500',
+            fontFamily: "'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace",
+            fontLigatures: false,
             lineHeight: 1.6,
             scrollBeyondLastLine: false,
             padding: { top: 16 },

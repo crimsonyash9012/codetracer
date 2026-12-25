@@ -110,7 +110,7 @@ export function ContestsPage() {
       <main className="mx-auto max-w-7xl px-4 py-8">
         <div className="rounded-lg border border-border bg-card p-8 text-center">
           <Trophy className="mx-auto h-12 w-12 text-zinc-600" />
-          <h2 className="mt-4 font-mono text-xl font-bold text-foreground">
+          <h2 className="mt-4 heading text-xl font-bold text-foreground">
             Sign in to participate in contests
           </h2>
           <p className="mt-2 text-sm text-muted-foreground">Compete with others and track your progress</p>
@@ -127,15 +127,15 @@ export function ContestsPage() {
     <main className="mx-auto max-w-7xl px-4 py-8">
       <div className="mb-8 flex items-center justify-between">
         <div>
-          <h1 className="font-mono text-3xl font-bold tracking-tight text-foreground">Contests</h1>
-          <p className="mt-2 font-mono text-sm text-muted-foreground">
+          <h1 className="heading text-3xl font-bold tracking-tight text-foreground">Contests</h1>
+          <p className="mt-2 text-sm text-muted-foreground">
             Compete against others in timed coding challenges
           </p>
         </div>
 
         <button
           onClick={() => setShowCreateModal(true)}
-          className="flex items-center gap-2 rounded-md bg-primary px-4 py-2 font-mono text-sm font-medium text-white transition-colors hover:bg-primary"
+          className="flex items-center gap-2 rounded-md bg-primary px-4 py-2 text-sm font-medium text-white transition-colors hover:bg-primary"
         >
           <Plus className="h-4 w-4" />
           Create Contest
@@ -145,7 +145,7 @@ export function ContestsPage() {
       {/* My Contests */}
       {myContests.length > 0 && (
         <section className="mb-12">
-          <h2 className="mb-4 font-mono text-xl font-bold text-foreground">My Contests</h2>
+          <h2 className="mb-4 heading text-xl font-bold text-foreground">My Contests</h2>
           <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
             {myContests.map((contest) => (
               <ContestCard
@@ -161,7 +161,7 @@ export function ContestsPage() {
 
       {/* Public Contests */}
       <section>
-        <h2 className="mb-4 font-mono text-xl font-bold text-foreground">Public Contests</h2>
+        <h2 className="mb-4 heading text-xl font-bold text-foreground">Public Contests</h2>
         {publicContests.length === 0 ? (
           <div className="rounded-lg border border-border bg-card p-8 text-center">
             <p className="text-sm text-muted-foreground">No public contests available</p>
@@ -214,7 +214,7 @@ function ContestCard({
       className="block rounded-lg border border-border bg-card p-5 transition-colors hover:border-border hover:bg-muted"
     >
       <div className="mb-3 flex items-start justify-between">
-        <h3 className="font-mono text-lg font-semibold text-foreground">{contest.title}</h3>
+        <h3 className="text-lg font-semibold text-foreground">{contest.title}</h3>
         <StatusBadge status={status} />
       </div>
 
@@ -238,7 +238,7 @@ function ContestCard({
         </div>
 
         {showScore && (
-          <div className="flex items-center gap-2 font-mono font-semibold text-emerald-400">
+          <div className="flex items-center gap-2 font-semibold text-emerald-400">
             <Trophy className="h-4 w-4" />
             <span>{score} points</span>
           </div>
@@ -251,7 +251,7 @@ function ContestCard({
             e.preventDefault();
             onJoin?.();
           }}
-          className="mt-4 w-full rounded-md bg-primary py-2 font-mono text-sm font-medium text-white transition-colors hover:bg-primary"
+          className="mt-4 w-full rounded-md bg-primary py-2 text-sm font-medium text-white transition-colors hover:bg-primary"
         >
           Join Contest
         </button>
@@ -264,7 +264,7 @@ function StatusBadge({ status }: { status: ContestStatus }) {
   const styles = {
     upcoming: 'bg-blue-500/10 text-blue-400 border-blue-500/20',
     active: 'bg-primary/10 text-emerald-400 border-emerald-500/20',
-    completed: 'bg-zinc-700/10 text-muted-foreground border-border/20',
+    completed: 'bg-muted text-muted-foreground border-border/20',
   };
 
   const labels = {
@@ -275,7 +275,7 @@ function StatusBadge({ status }: { status: ContestStatus }) {
 
   return (
     <span
-      className={`rounded-full border px-3 py-1 font-mono text-xs font-medium ${styles[status]}`}
+      className={`rounded-full border px-3 py-1 text-xs font-medium ${styles[status]}`}
     >
       {labels[status]}
     </span>

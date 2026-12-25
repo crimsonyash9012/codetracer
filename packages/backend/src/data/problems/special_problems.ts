@@ -133,6 +133,7 @@ Any valid escape path is accepted.`,
       {
         input: `4 5\n#####\nPY...\n#....\n#####`,
         expectedOutput: `YES\nRRR`,
+        alsoAccepted: [`YES\nDRRR`, `YES\nRDRR`, `YES\nRRDR`, `YES\nRRRD`],
       },
       {
         input: `3 3\n###\n#YP\n###`,
@@ -140,7 +141,7 @@ Any valid escape path is accepted.`,
       },
       {
         input: `5 7\n#######\n#.....#\n#.Y.P.#\n#.....#\n##...##`,
-        expectedOutput: `YES\nDDR`,
+        expectedOutput: `YES\nDD`,
       },
       {
         input: `3 5\n#####\n#YPP#\n#####`,
@@ -148,7 +149,7 @@ Any valid escape path is accepted.`,
       },
       {
         input: `6 6\n######\nP....#\n#.##.#\n#.##Y#\n#....#\n######`,
-        expectedOutput: `YES\nDLLLL`,
+        expectedOutput: `NO`,
       },
     ],
 
@@ -571,7 +572,7 @@ Return the **maximum size** of your network after conquering a single enemy neig
       { input: "2\n1 1\n1 0", expectedOutput: "4" },
       { input: "3\n0 0 0\n0 1 0\n0 0 0", expectedOutput: "2" },
       { input: "1\n0", expectedOutput: "1" },
-      { input: "3\n1 1 0\n0 0 0\n0 1 1", expectedOutput: "3" },
+      { input: "3\n1 1 0\n0 0 0\n0 1 1", expectedOutput: "5" },
       { input: "4\n1 1 0 0\n1 0 0 1\n0 0 1 1\n0 1 1 1", expectedOutput: "7" },
       { input: "2\n1 1\n1 1", expectedOutput: "4" },
     ],
@@ -959,7 +960,7 @@ Return the **maximum total damage** you can deal to the boss across all n rounds
       { input: "1\n10\n99",                expectedOutput: "10" },
       { input: "2\n1 1\n10 10",            expectedOutput: "10" },
       { input: "5\n5 3 8 2 7\n1 9 4 6 3", expectedOutput: "24" },
-      { input: "4\n9 9 9 9\n0 0 0 0",      expectedOutput: "27" },
+      { input: "4\n9 9 9 9\n0 0 0 0",      expectedOutput: "18" },
       { input: "2\n5 3\n0 7",             expectedOutput: "7"  },
     ],
 

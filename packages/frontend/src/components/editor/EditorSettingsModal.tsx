@@ -21,10 +21,10 @@ export function EditorSettingsModal({ currentPrefs, onSave, onClose }: EditorSet
       <div className="w-full max-w-md rounded-lg border border-border bg-card p-6">
         {/* Header */}
         <div className="mb-4 flex items-center justify-between">
-          <h2 className="text-xl font-semibold text-white">Editor Settings</h2>
+          <h2 className="text-xl font-semibold text-foreground">Editor Settings</h2>
           <button
             onClick={onClose}
-            className="rounded p-1 text-muted-foreground hover:bg-muted hover:text-white"
+            className="rounded p-1 text-muted-foreground hover:bg-muted hover:text-foreground"
           >
             <X className="h-5 w-5" />
           </button>
@@ -45,21 +45,8 @@ export function EditorSettingsModal({ currentPrefs, onSave, onClose }: EditorSet
               step="1"
               value={prefs.fontSize}
               onChange={(e) => setPrefs({ ...prefs, fontSize: Number(e.target.value) })}
-              className="w-full accent-emerald-500"
+              className="w-full accent-primary"
             />
-          </div>
-
-          {/* Theme */}
-          <div>
-            <label className="mb-2 block text-sm text-muted-foreground">Theme</label>
-            <select
-              value={prefs.theme}
-              onChange={(e) => setPrefs({ ...prefs, theme: e.target.value as 'vs-dark' | 'vs-light' })}
-              className="w-full rounded border border-border bg-muted px-3 py-2 text-white focus:border-emerald-500 focus:outline-none"
-            >
-              <option value="vs-dark">Dark</option>
-              <option value="vs-light">Light</option>
-            </select>
           </div>
 
           {/* Tab Size */}
@@ -75,7 +62,7 @@ export function EditorSettingsModal({ currentPrefs, onSave, onClose }: EditorSet
               step="2"
               value={prefs.tabSize}
               onChange={(e) => setPrefs({ ...prefs, tabSize: Number(e.target.value) })}
-              className="w-full accent-emerald-500"
+              className="w-full accent-primary"
             />
           </div>
 
@@ -86,7 +73,7 @@ export function EditorSettingsModal({ currentPrefs, onSave, onClose }: EditorSet
               type="checkbox"
               checked={prefs.lineNumbers}
               onChange={(e) => setPrefs({ ...prefs, lineNumbers: e.target.checked })}
-              className="h-4 w-4 accent-emerald-500"
+              className="h-4 w-4 accent-primary"
             />
           </div>
 
@@ -97,7 +84,7 @@ export function EditorSettingsModal({ currentPrefs, onSave, onClose }: EditorSet
               type="checkbox"
               checked={prefs.wordWrap === 'on'}
               onChange={(e) => setPrefs({ ...prefs, wordWrap: e.target.checked ? 'on' : 'off' })}
-              className="h-4 w-4 accent-emerald-500"
+              className="h-4 w-4 accent-primary"
             />
           </div>
 
@@ -108,7 +95,7 @@ export function EditorSettingsModal({ currentPrefs, onSave, onClose }: EditorSet
               type="checkbox"
               checked={prefs.minimap}
               onChange={(e) => setPrefs({ ...prefs, minimap: e.target.checked })}
-              className="h-4 w-4 accent-emerald-500"
+              className="h-4 w-4 accent-primary"
             />
           </div>
         </div>
@@ -117,7 +104,7 @@ export function EditorSettingsModal({ currentPrefs, onSave, onClose }: EditorSet
         <div className="mt-6 flex justify-end gap-3">
           <button
             onClick={onClose}
-            className="rounded border border-border bg-muted px-4 py-2 text-sm text-muted-foreground hover:bg-zinc-700"
+            className="rounded border border-border bg-muted px-4 py-2 text-sm text-muted-foreground hover:bg-accent"
           >
             Cancel
           </button>

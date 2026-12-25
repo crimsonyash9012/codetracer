@@ -8,7 +8,8 @@ import { authenticate, optionalAuth } from '../middleware/auth.js';
 import { prisma } from '../lib/prisma.js';
 import { getContestStatus, calculateContestScore, getContestEndTime, getContestRemainingMs } from '../lib/contest-status.js';
 import { selectRandomProblems, sendContestInvites, buildContestLeaderboard, type ProblemSlotSpec } from '../lib/contest-helpers.js';
-import { submitCode } from '../lib/judge0.js';
+import { judgeCode } from '../lib/verdict.js';
+import type { SubmissionResult } from '@algoarena/shared';
 import { problems as allProblems } from '../data/problems.js';
 import type { Prisma } from '@prisma/client';
 import { emitContestInviteNotifications } from '../socket/notification-helpers.js';
@@ -802,50 +803,26 @@ router.post('/:id/submit', authenticate, async (req: Request, res: Response) => 
     // ------------------------------------------------------------------
     // Run all test cases through Judge0
     // ------------------------------------------------------------------
-    const testCases = problemData.testCases;
-    let judgeStatusId = 3; // Accepted
-    let judgeStatusDescription = "Accepted";
-    let allPassed = true;
-
-    for (const tc of testCases) {
-      let result;
-      try {
-        result = await submitCode({
-          sourceCode: code,
-          languageId: 54, // C++ GCC 9.2.0
-          stdin: tc.input,
-          expectedOutput: tc.expectedOutput,
-          limits: problemData.judge0Limits,
-        });
-      } catch (err) {
-        console.error(
-          `[submit] Judge0 error for contest ${contestId} problem ${problemId}:`,
-          err
-        );
-        res.status(503).json({ error: "Code execution service unavailable" });
-        return;
-      }
-
-      // Any non-Accepted status terminates evaluation early
-      if (result.status.id !== 3) {
-        allPassed = false;
-        judgeStatusId = result.status.id;
-        judgeStatusDescription = result.status.description;
-        break;
-      }
-
-      // Accepted status but output mismatch → Wrong Answer
-      const actualOutput = result.stdout?.trim() ?? "";
-      const expectedOutput = tc.expectedOutput.trim();
-      if (actualOutput !== expectedOutput) {
-        allPassed = false;
-        judgeStatusId = 4; // Wrong Answer
-        judgeStatusDescription = "Wrong Answer";
-        break;
-      }
+    let results: SubmissionResult[];
+    try {
+      results = await judgeCode(
+        code,
+        54, // C++ GCC 9.2.0
+        problemData.testCases,
+        problemData.judge0Limits
+      );
+    } catch (err) {
+      console.error(
+        `[submit] Judge0 error for contest ${contestId} problem ${problemId}:`,
+        err
+      );
+      res.status(503).json({ error: "Code execution service unavailable" });
+      return;
     }
 
-    const isCorrect = allPassed && judgeStatusId === 3;
+    const firstFailure = results.find((result) => !result.passed);
+    const isCorrect = !firstFailure;
+    const judgeStatusDescription = firstFailure?.status.description ?? "Accepted";
     const difficulty = contestProblem.difficulty as "easy" | "medium" | "hard";
     const score = calculateContestScore(difficulty, isCorrect);
 
@@ -935,6 +912,7 @@ router.post('/:id/submit', authenticate, async (req: Request, res: Response) => 
         status: judgeStatusDescription,
         submitted_at: submission.submitted_at.toISOString(),
       },
+      results,
       total_score: totalScore,
       leaderboard_rank: userRank,
     });

@@ -127,8 +127,10 @@ const problems = [{ id: 'two-sum', ... }]; // WRONG
 
 ## Tailwind CSS
 
+Fonts: `font-sans` (Outfit, the default) for interface text, `font-code` (JetBrains Mono) for code, input and output, `label-dot` for navigation labels. `font-type` (typewriter) is only for the landing, sign-in and onboarding pages.
+
 The frontend uses Tailwind CSS for styling. Common patterns:
-- Dark theme: `bg-zinc-900`, `text-zinc-100`, `border-zinc-700`
+- Single light theme defined in `packages/frontend/src/index.css`. Use tokens (`bg-background`, `text-foreground`, `border-border`, `text-primary`, `bg-brand`), not raw `zinc-*` classes
 - Accent colors: project-specific palette (see `docs/COLOR_SYSTEM_GUIDE.md`)
 - Responsive: `sm:`, `md:`, `lg:` breakpoints
 - Flex layouts: `flex items-center justify-between gap-4`

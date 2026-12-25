@@ -124,12 +124,12 @@ export function ContestDetailPage() {
       <main className="mx-auto max-w-5xl px-4 py-10">
         <div className="rounded-lg border border-border bg-card p-10 text-center">
           <Trophy className="mx-auto h-12 w-12 text-zinc-600" />
-          <h2 className="mt-4 font-mono text-xl font-bold text-foreground">
+          <h2 className="mt-4 heading text-xl font-bold text-foreground">
             {error ?? 'Contest not found'}
           </h2>
           <Link
             to="/contests"
-            className="mt-6 inline-flex items-center gap-2 rounded-md bg-muted px-4 py-2 font-mono text-sm text-muted-foreground hover:bg-zinc-700"
+            className="mt-6 inline-flex items-center gap-2 rounded-md bg-muted px-4 py-2 text-sm text-muted-foreground hover:bg-accent"
           >
             <ArrowLeft className="h-4 w-4" />
             Back to Contests
@@ -153,7 +153,7 @@ export function ContestDetailPage() {
       {/* Back nav */}
       <Link
         to="/contests"
-        className="mb-6 inline-flex items-center gap-2 font-mono text-sm text-muted-foreground transition-colors hover:text-foreground"
+        className="mb-6 inline-flex items-center gap-2 text-sm text-muted-foreground transition-colors hover:text-foreground"
       >
         <ArrowLeft className="h-4 w-4" />
         All Contests
@@ -164,14 +164,14 @@ export function ContestDetailPage() {
         <div className="flex flex-wrap items-start justify-between gap-4">
           <div>
             <div className="mb-2 flex items-center gap-3">
-              <h1 className="font-mono text-2xl font-bold text-foreground">{contest.title}</h1>
+              <h1 className="heading text-2xl font-bold text-foreground">{contest.title}</h1>
               <StatusBadge status={liveStatus} />
             </div>
-            <p className="font-mono text-sm text-muted-foreground">
+            <p className="text-sm text-muted-foreground">
               by{' '}
               <Link
                 to={`/profile/${contest.creator.username}`}
-                className="text-muted-foreground hover:text-emerald-400 transition-colors"
+                className="text-muted-foreground hover:text-primary transition-colors"
               >
                 {contest.creator.username}
               </Link>
@@ -187,7 +187,7 @@ export function ContestDetailPage() {
               <button
                 onClick={handleJoin}
                 disabled={joining}
-                className="flex items-center gap-2 rounded-md bg-primary px-4 py-2 font-mono text-sm font-medium text-white transition-colors hover:bg-primary disabled:opacity-50"
+                className="flex items-center gap-2 rounded-md bg-primary px-4 py-2 text-sm font-medium text-white transition-colors hover:bg-primary disabled:opacity-50"
               >
                 {joining ? <Loader2 className="h-4 w-4 animate-spin" /> : <Play className="h-4 w-4" />}
                 Join Contest
@@ -198,7 +198,7 @@ export function ContestDetailPage() {
                 onClick={() =>
                   navigate(`/contests/${contest.id}/problems/${contest.problems![0].problem.id}`)
                 }
-                className="flex items-center gap-2 rounded-md bg-primary px-4 py-2 font-mono text-sm font-medium text-white transition-colors hover:bg-primary"
+                className="flex items-center gap-2 rounded-md bg-primary px-4 py-2 text-sm font-medium text-white transition-colors hover:bg-primary"
               >
                 <Play className="h-4 w-4" />
                 Start Solving
@@ -208,7 +208,7 @@ export function ContestDetailPage() {
         </div>
 
         {/* Stats row */}
-        <div className="mt-5 flex flex-wrap items-center gap-6 border-t border-border pt-5 font-mono text-sm">
+        <div className="mt-5 flex flex-wrap items-center gap-6 border-t border-border pt-5 text-sm">
           <div className="flex items-center gap-2 text-muted-foreground">
             <Users className="h-4 w-4" />
             <span>{contest.participant_count} participants</span>
@@ -248,7 +248,7 @@ export function ContestDetailPage() {
             </div>
           )}
           {liveStatus === 'completed' && (
-            <div className="ml-auto flex items-center gap-2 font-mono text-sm text-muted-foreground">
+            <div className="ml-auto flex items-center gap-2 text-sm text-muted-foreground">
               <CheckCircle2 className="h-4 w-4 text-muted-foreground" />
               <span>Contest ended</span>
             </div>
@@ -277,8 +277,8 @@ export function ContestDetailPage() {
               <button
                 key={tab}
                 onClick={() => setActiveTab(tab)}
-                className={`px-5 py-2.5 font-mono text-sm font-medium capitalize transition-colors ${activeTab === tab
-                  ? 'border-b-2 border-emerald-500 text-emerald-400'
+                className={`px-5 py-2.5 text-sm font-medium capitalize transition-colors ${activeTab === tab
+                  ? 'border-b-2 border-primary text-primary'
                   : 'text-muted-foreground hover:text-muted-foreground'
                   }`}
               >
@@ -329,7 +329,7 @@ function StatusBadge({ status }: { status: ContestStatus }) {
   const styles: Record<ContestStatus, string> = {
     upcoming: 'bg-blue-500/10 text-blue-400 border-blue-500/20',
     active: 'bg-primary/10 text-emerald-400 border-emerald-500/20 animate-pulse',
-    completed: 'bg-zinc-700/10 text-muted-foreground border-border/20',
+    completed: 'bg-muted text-muted-foreground border-border/20',
   };
   const labels: Record<ContestStatus, string> = {
     upcoming: 'Upcoming',
@@ -338,7 +338,7 @@ function StatusBadge({ status }: { status: ContestStatus }) {
   };
   return (
     <span
-      className={`rounded-full border px-3 py-1 font-mono text-xs font-semibold ${styles[status]}`}
+      className={`rounded-full border px-3 py-1 text-xs font-semibold ${styles[status]}`}
     >
       {labels[status]}
     </span>
@@ -348,18 +348,18 @@ function StatusBadge({ status }: { status: ContestStatus }) {
 function ParticipantList({ participants }: { participants: string[] }) {
   return (
     <div className="rounded-xl border border-border bg-card p-5">
-      <h2 className="mb-4 font-mono text-sm font-semibold text-muted-foreground">
+      <h2 className="mb-4 heading text-sm font-semibold text-muted-foreground">
         Participants ({participants.length})
       </h2>
       {participants.length === 0 ? (
-        <p className="font-mono text-sm text-muted-foreground">No participants yet. Be the first to join!</p>
+        <p className="text-sm text-muted-foreground">No participants yet. Be the first to join!</p>
       ) : (
         <div className="flex flex-wrap gap-2">
           {participants.map((username) => (
             <Link
               key={username}
               to={`/profile/${username}`}
-              className="rounded-full bg-muted px-3 py-1 font-mono text-xs text-muted-foreground hover:bg-zinc-700 transition-colors"
+              className="rounded-full bg-muted px-3 py-1 text-xs text-muted-foreground hover:bg-accent transition-colors"
             >
               {username}
             </Link>
@@ -382,7 +382,7 @@ function ProblemsTab({ problems, contestId, isParticipant, status }: ProblemsTab
     return (
       <div className="rounded-lg border border-border bg-card p-8 text-center">
         <Lock className="mx-auto h-10 w-10 text-zinc-600" />
-        <p className="mt-4 font-mono text-sm text-muted-foreground">
+        <p className="mt-4 text-sm text-muted-foreground">
           Problems are revealed when the contest starts.
         </p>
       </div>
@@ -401,12 +401,12 @@ function ProblemsTab({ problems, contestId, isParticipant, status }: ProblemsTab
         const canSolve = isParticipant && status === 'active';
         const row = (
           <div className="flex items-center gap-4 rounded-xl border border-border bg-card px-5 py-4 transition-colors hover:border-border hover:bg-muted/60">
-            <span className="w-6 text-center font-mono text-sm font-semibold text-muted-foreground">
+            <span className="w-6 text-center text-sm font-semibold text-muted-foreground">
               {entry.order}
             </span>
-            <span className="flex-1 font-mono text-sm text-foreground">{entry.problem.title}</span>
+            <span className="flex-1 text-sm text-foreground">{entry.problem.title}</span>
             <span
-              className={`rounded-md px-2 py-1 font-mono text-xs font-medium capitalize ${difficultyStyles[entry.difficulty] ?? 'bg-muted text-muted-foreground'
+              className={`rounded-md px-2 py-1 text-xs font-medium capitalize ${difficultyStyles[entry.difficulty] ?? 'bg-muted text-muted-foreground'
                 }`}
             >
               {entry.difficulty}
@@ -426,7 +426,7 @@ function ProblemsTab({ problems, contestId, isParticipant, status }: ProblemsTab
         );
       })}
       {!isParticipant && (
-        <p className="pt-2 text-center font-mono text-xs text-muted-foreground">
+        <p className="pt-2 text-center text-xs text-muted-foreground">
           Join the contest to solve problems
         </p>
       )}

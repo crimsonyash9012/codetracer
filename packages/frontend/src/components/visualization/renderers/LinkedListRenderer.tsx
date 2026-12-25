@@ -247,7 +247,7 @@ export default function LinkedListRenderer({ config, steps, currentIndex, isSeek
 
   const { nodes, order, edges, pointers } = state;
 
-  if (order.length === 0) return <div style={{ color: '#9CA3AF', fontFamily: 'monospace', fontSize: 13 }}>No linked list data</div>;
+  if (order.length === 0) return <div style={{ color: '#9CA3AF', fontFamily: "'JetBrains Mono', monospace", fontSize: 13 }}>No linked list data</div>;
 
   const totalW = PAD_X * 2 + order.length * NODE_SPACING + 60; // extra for null
   const nodeY = PAD_Y;
@@ -326,7 +326,7 @@ export default function LinkedListRenderer({ config, steps, currentIndex, isSeek
           position: 'absolute',
           left: getNodeX(order.length) + 8,
           top: nodeY + NODE_SIZE / 2 - 10,
-          fontFamily: 'monospace',
+          fontFamily: "'JetBrains Mono', monospace",
           fontSize: 13,
           color: '#9CA3AF',
           fontWeight: 600,
@@ -347,7 +347,7 @@ export default function LinkedListRenderer({ config, steps, currentIndex, isSeek
             textAlign: 'center',
             fontSize: 10,
             color: '#9CA3AF',
-            fontFamily: 'monospace',
+            fontFamily: "'JetBrains Mono', monospace",
             transition: isSeek ? 'none' : 'left 300ms ease-out',
           }}
         >

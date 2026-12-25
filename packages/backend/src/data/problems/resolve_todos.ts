@@ -3,6 +3,7 @@ import fs from "fs";
 import path from "path";
 import dotenv from "dotenv";
 import { fileURLToPath } from "url";
+import { GROQ_BASE_URL, GROQ_MODEL } from "../../lib/groq.js";
 
 // ESM __dirname equivalent
 const __filename = fileURLToPath(import.meta.url);
@@ -11,8 +12,9 @@ const __dirname = path.dirname(__filename);
 // Load .env from backend root
 dotenv.config({ path: path.resolve(__dirname, "../../../.env") });
 
-const openai = new OpenAI({
-    apiKey: process.env.OPENAI_API_KEY,
+const groq = new OpenAI({
+    baseURL: GROQ_BASE_URL,
+    apiKey: process.env.GROQ_API_KEY,
 });
 
 const filePath = path.resolve(__dirname, "all_problems.ts");
@@ -85,8 +87,8 @@ Instructions:
 `;
 
         try {
-            const completion = await openai.chat.completions.create({
-                model: "gpt-4o",
+            const completion = await groq.chat.completions.create({
+                model: GROQ_MODEL,
                 messages: [
                     { role: "system", content: "You are a C++ boilerplate generator for coding platforms." },
                     { role: "user", content: prompt }

@@ -198,7 +198,7 @@ export default function LinearRenderer({ config, steps, currentIndex, isSeek }: 
       {elements.map((el) => (
         <div key={`lbl-${el.id}`} style={{ position: 'absolute', left: el.index * CELL,
           top: ELEM_Y + BOX_SIZE + 4, width: BOX_SIZE, textAlign: 'center',
-          fontSize: 10, color: 'hsl(var(--muted-foreground))', fontFamily: 'monospace',
+          fontSize: 10, color: 'hsl(var(--muted-foreground))', fontFamily: "'JetBrains Mono', monospace",
           transition: isSeek ? 'none' : `left ${DURATIONS.move}ms ease-out` }}>
           {config?.labels?.[el.index] ?? el.index}
         </div>

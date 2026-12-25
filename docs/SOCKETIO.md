@@ -20,7 +20,7 @@ Three namespaces are configured, each with JWT auth middleware.
 **File:** `packages/backend/src/socket/auth.ts`
 
 All sockets authenticate via JWT on connect:
-1. Token read from `socket.handshake.auth.token` or cookie `auth-token`
+1. Token read from cookie `auth-token`, then `socket.handshake.auth.token`, then the `Authorization` header
 2. Verified against `JWT_SECRET`
 3. User looked up by `google_id` from token payload
 4. `socket.data.user` set with `{ id, google_id, username, email, name }`

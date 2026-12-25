@@ -33,6 +33,17 @@ interface RequestOptions extends RequestInit {
 }
 
 /**
+ * Include stored JWT as Authorization header for cross-browser compatibility.
+ * Safari (ITP) and Firefox (ETP) block cross-site cookies from railway.app when
+ * the page is on vercel.app, even with sameSite=none. The localStorage token +
+ * Bearer header is the universal fallback.
+ */
+export function authHeader(): Record<string, string> {
+  const localToken = localStorage.getItem('auth-token');
+  return localToken ? { Authorization: `Bearer ${localToken}` } : {};
+}
+
+/**
  * Make an authenticated API request.
  *
  * Automatically includes credentials (cookies) and handles JSON responses.
@@ -44,21 +55,12 @@ export async function apiRequest<T = unknown>(
 ): Promise<T> {
   const url = `${API_BASE_URL}${endpoint}`;
 
-  // Include stored JWT as Authorization header for cross-browser compatibility.
-  // Safari (ITP) and Firefox (ETP) block cross-site cookies from railway.app when
-  // the page is on vercel.app, even with sameSite=none. The localStorage token +
-  // Bearer header is the universal fallback.
-  const localToken = localStorage.getItem('auth-token');
-  const authHeader: Record<string, string> = localToken
-    ? { Authorization: `Bearer ${localToken}` }
-    : {};
-
   const response = await fetch(url, {
     ...options,
     credentials: 'include', // Also send cookies for Chrome (still works there)
     headers: {
       'Content-Type': 'application/json',
-      ...authHeader,
+      ...authHeader(),
       ...options.headers,
     },
   });

@@ -195,4 +195,18 @@ Every problem's `starterCode` must include:
 3. A `main()` function that reads from stdin and writes to stdout
 4. The I/O format must match what `testCases[].input` provides
 
-This is because Judge0 runs the entire program — it doesn't call individual functions. The `main()` handles I/O so the user only needs to implement the `Solution` method.
+## How Output Is Compared
+
+Whitespace never matters. When a problem accepts more than one correct answer, say so on the test case:
+
+| Field | Meaning |
+|-------|---------|
+| `match: "rows-any-order"` | The lines may come in any order |
+| `match: "items-any-order"` | The values may come in any order |
+| `alsoAccepted: string[]` | Other outputs that are also correct |
+
+Input conventions: trees are read in level order with `null` for a missing child; class-design problems (LRU Cache, Trie, TimeMap...) read one command per line; a list of lists prints one row per line, with `[]` for an empty result. Keep the frontend and backend copies of the data identical.
+
+## Why `main()` Is Included
+
+Judge0 runs the entire program — it doesn't call individual functions. The `main()` handles I/O so the user only needs to implement the `Solution` method.

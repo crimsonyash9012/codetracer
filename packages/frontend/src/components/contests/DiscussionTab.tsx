@@ -4,16 +4,9 @@ import { useState, useEffect, useRef } from "react";
 import { Send, Loader2, MessageSquare } from "lucide-react";
 import { useChatSocket, useSocketEvent } from "../../hooks/useSocket";
 import { getContestStatus, type ContestStatus } from "../../lib/contest-status";
-import type { MessageNewPayload } from "../../lib/socket/events";
+import { addMessage, apiToPayload, type ApiMessage } from "../../lib/chat-messages";
+import type { MessagePayload } from "../../lib/socket/events";
 import { api } from "../../lib/api-client";
-
-interface Message {
-  id: string;
-  senderId: number;
-  senderUsername: string;
-  content: string;
-  createdAt: string;
-}
 
 interface DiscussionTabProps {
   contestId: string;
@@ -21,6 +14,8 @@ interface DiscussionTabProps {
   startsAt: string;
   durationMinutes: number;
   currentUserId?: number;
+  /** Take the height of the parent instead of a fixed one. */
+  fill?: boolean;
 }
 
 export function DiscussionTab({
@@ -29,13 +24,14 @@ export function DiscussionTab({
   startsAt,
   durationMinutes,
   currentUserId,
+  fill = false,
 }: DiscussionTabProps) {
-  const [messages, setMessages] = useState<Message[]>([]);
+  const [messages, setMessages] = useState<MessagePayload[]>([]);
   const [loading, setLoading] = useState(true);
   const [sendingMessage, setSendingMessage] = useState(false);
   const [messageInput, setMessageInput] = useState("");
   const { socket, isConnected } = useChatSocket();
-  const messagesEndRef = useRef<HTMLDivElement>(null);
+  const messageListRef = useRef<HTMLDivElement>(null);
 
   // Recompute contest status periodically so UI updates at boundaries
   const [status, setStatus] = useState<ContestStatus>(() =>
@@ -57,18 +53,9 @@ export function DiscussionTab({
   useEffect(() => {
     if (!conversationId) return;
 
-    api.get<{ messages: Array<Record<string, unknown>> }>(`/api/conversations/${conversationId}/messages?limit=100`)
+    api.get<{ messages: ApiMessage[] }>(`/api/conversations/${conversationId}/messages?limit=100`)
       .then((data) => {
-        const messagesList = data.messages || [];
-        setMessages(
-          messagesList.map((m: Record<string, unknown>) => ({
-            id: m.id as string,
-            senderId: (m.sender_id ?? m.senderId) as number,
-            senderUsername: (m.sender_username ?? m.senderUsername) as string,
-            content: m.content as string,
-            createdAt: (m.created_at ?? m.createdAt) as string,
-          }))
-        );
+        setMessages((data.messages || []).map(apiToPayload));
         setLoading(false);
       })
       .catch((err) => {
@@ -95,42 +82,28 @@ export function DiscussionTab({
 
   // Listen for new messages
   useSocketEvent(socket, "message:new", (payload: unknown) => {
-    const data = payload as MessageNewPayload;
-    const msg = data.message;
-    if (msg.conversationId === conversationId) {
-      setMessages((prev) => {
-        // Deduplicate: avoid adding if already present (from POST response)
-        if (prev.some((m) => m.id === msg.id)) return prev;
-        return [
-          ...prev,
-          {
-            id: msg.id,
-            senderId: msg.senderId,
-            senderUsername: msg.senderUsername,
-            content: msg.content,
-            createdAt: msg.createdAt,
-          },
-        ];
-      });
-    }
+    const message = apiToPayload((payload as { message: ApiMessage }).message);
+    if (message.conversationId === conversationId) setMessages((prev) => addMessage(prev, message));
   });
 
   // Auto-scroll to bottom
   useEffect(() => {
-    messagesEndRef.current?.scrollIntoView({ behavior: "smooth" });
+    messageListRef.current?.scrollTo({ top: messageListRef.current.scrollHeight, behavior: "smooth" });
   }, [messages]);
 
   const handleSendMessage = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!messageInput.trim() || !socket || !currentUserId) return;
+    if (!messageInput.trim() || !currentUserId) return;
 
     setSendingMessage(true);
 
     try {
-      await api.post(`/api/conversations/${conversationId}/messages`, {
+      // Our own message is shown from this reply, so it appears even if the socket is down.
+      const { message } = await api.post<{ message: ApiMessage }>(`/api/conversations/${conversationId}/messages`, {
         type: "text",
         content: messageInput.trim(),
       });
+      setMessages((prev) => addMessage(prev, apiToPayload(message)));
       setMessageInput("");
     } catch (err: any) {
       console.error("[DiscussionTab] Error sending message:", err);
@@ -151,9 +124,9 @@ export function DiscussionTab({
   }
 
   return (
-    <div className="flex h-[600px] flex-col rounded-lg border border-border bg-card">
+    <div className={`flex ${fill ? "h-full" : "h-[600px]"} flex-col rounded-lg border border-border bg-card`}>
       {/* Messages */}
-      <div className="flex-1 overflow-y-auto p-4 space-y-4">
+      <div ref={messageListRef} className="min-h-0 flex-1 overflow-y-auto p-4 space-y-4">
         {messages.length === 0 ? (
           <div className="flex h-full items-center justify-center">
             <div className="text-center">
@@ -179,14 +152,14 @@ export function DiscussionTab({
                   }`}
                 >
                   {!isCurrentUser && (
-                    <p className="mb-1 font-mono text-xs text-muted-foreground">
+                    <p className="mb-1 text-xs text-muted-foreground">
                       {message.senderUsername}
                     </p>
                   )}
                   <p className="break-words text-sm">{message.content}</p>
                   <p
-                    className={`mt-1 font-mono text-xs ${
-                      isCurrentUser ? "text-emerald-200" : "text-muted-foreground"
+                    className={`mt-1 text-xs ${
+                      isCurrentUser ? "text-white/80" : "text-muted-foreground"
                     }`}
                   >
                     {new Date(message.createdAt).toLocaleTimeString()}
@@ -196,7 +169,6 @@ export function DiscussionTab({
             );
           })
         )}
-        <div ref={messagesEndRef} />
       </div>
 
       {/* Input */}
@@ -219,12 +191,12 @@ export function DiscussionTab({
               onChange={(e) => setMessageInput(e.target.value)}
               placeholder="Type a message..."
               disabled={!canSendMessages || sendingMessage}
-              className="flex-1 rounded-md border border-border bg-muted px-3 py-2 font-mono text-sm text-foreground placeholder-zinc-500 focus:border-emerald-500 focus:outline-none disabled:opacity-50"
+              className="flex-1 rounded-md border border-border bg-muted px-3 py-2 text-sm text-foreground placeholder-zinc-500 focus:border-primary focus:outline-none disabled:opacity-50"
             />
             <button
               type="submit"
               disabled={!canSendMessages || !messageInput.trim() || sendingMessage}
-              className="flex items-center gap-2 rounded-md bg-primary px-4 py-2 font-mono text-sm font-medium text-white transition-colors hover:bg-primary disabled:opacity-50"
+              className="flex items-center gap-2 rounded-md bg-primary px-4 py-2 text-sm font-medium text-white transition-colors hover:bg-primary disabled:opacity-50"
             >
               {sendingMessage ? (
                 <Loader2 className="h-4 w-4 animate-spin" />

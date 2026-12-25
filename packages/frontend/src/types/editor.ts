@@ -1,6 +1,5 @@
 export interface EditorPreferences {
   fontSize: number;
-  theme: 'vs-dark' | 'vs-light';
   lineNumbers: boolean;
   wordWrap: 'on' | 'off';
   minimap: boolean;

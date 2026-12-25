@@ -198,7 +198,7 @@ export default function TreeRenderer({ config, steps, currentIndex, isSeek }: Re
 
   const { nodes, edges, nodeLayout, pointers, levelHighlights, annotations, elementGroups, rangeHighlights } = state;
   const nodeList = Object.values(nodes);
-  if (nodeList.length === 0) return <div style={{ color: '#9CA3AF', fontFamily: 'monospace', fontSize: 13 }}>No tree data</div>;
+  if (nodeList.length === 0) return <div style={{ color: '#9CA3AF', fontFamily: "'JetBrains Mono', monospace", fontSize: 13 }}>No tree data</div>;
 
   const xs = nodeList.map((n: any) => nodeLayout[n.id]?.x ?? 0);
   const ys = nodeList.map((n: any) => nodeLayout[n.id]?.y ?? 0);

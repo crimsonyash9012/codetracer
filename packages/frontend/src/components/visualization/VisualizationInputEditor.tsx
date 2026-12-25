@@ -94,12 +94,12 @@ export function VisualizationInputEditor({
   return (
     <div className="rounded-md border border-border bg-card p-3 mb-3">
       <div className="flex items-center justify-between mb-2">
-        <h4 className="font-mono text-xs font-semibold text-muted-foreground">
+        <h4 className="text-xs font-semibold text-muted-foreground">
           Input Parameters
         </h4>
         <button
           onClick={handleReset}
-          className="font-mono text-xs text-muted-foreground hover:text-muted-foreground transition-colors"
+          className="text-xs text-muted-foreground hover:text-muted-foreground transition-colors"
         >
           Reset
         </button>
@@ -112,7 +112,7 @@ export function VisualizationInputEditor({
 
           return (
             <div key={input.name}>
-              <label className="block font-mono text-xs text-muted-foreground mb-1">
+              <label className="block text-xs text-muted-foreground mb-1">
                 {input.label}
               </label>
               {input.type === "number" ? (
@@ -120,7 +120,7 @@ export function VisualizationInputEditor({
                   type="number"
                   value={value}
                   onChange={(e) => handleChange(input.name, e.target.value, input.type)}
-                  className={`w-full rounded border bg-muted px-2 py-1 font-mono text-xs text-foreground focus:outline-none focus:ring-1 ${
+                  className={`w-full rounded border bg-muted px-2 py-1 font-code text-xs text-foreground focus:outline-none focus:ring-1 ${
                     error
                       ? "border-red-500 focus:ring-red-500"
                       : "border-border focus:ring-blue-500"
@@ -136,7 +136,7 @@ export function VisualizationInputEditor({
                       ? "e.g., [1, 2, 3]"
                       : "Enter value"
                   }
-                  className={`w-full rounded border bg-muted px-2 py-1 font-mono text-xs text-foreground focus:outline-none focus:ring-1 ${
+                  className={`w-full rounded border bg-muted px-2 py-1 font-code text-xs text-foreground focus:outline-none focus:ring-1 ${
                     error
                       ? "border-red-500 focus:ring-red-500"
                       : "border-border focus:ring-blue-500"
@@ -144,7 +144,7 @@ export function VisualizationInputEditor({
                 />
               )}
               {error && (
-                <p className="mt-1 font-mono text-xs text-red-400">{error}</p>
+                <p className="mt-1 text-xs text-red-400">{error}</p>
               )}
             </div>
           );
@@ -154,10 +154,10 @@ export function VisualizationInputEditor({
       <button
         onClick={handleRerun}
         disabled={hasErrors}
-        className={`w-full rounded px-3 py-1.5 font-mono text-xs font-medium transition-colors ${
+        className={`w-full rounded px-3 py-1.5 text-xs font-medium transition-colors ${
           hasErrors
             ? "bg-muted text-zinc-600 cursor-not-allowed"
-            : "bg-blue-600 text-white hover:bg-blue-700"
+            : "bg-primary text-white hover:opacity-90"
         }`}
       >
         Re-run Visualization

@@ -149,12 +149,12 @@ export default function GridRenderer({ config, steps, currentIndex, isSeek }: Re
     <div style={{ position: 'relative', width: containerW, height: containerH }}>
       {Array.from({ length: cols }, (_, c) => (
         <div key={`col-${c}`} style={{ position: 'absolute', left: LABEL_OFFSET + c * CELL_STEP,
-          top: 4, width: CELL, textAlign: 'center', fontSize: 11, color: '#9CA3AF', fontFamily: 'monospace' }}>{c}</div>
+          top: 4, width: CELL, textAlign: 'center', fontSize: 11, color: '#9CA3AF', fontFamily: "'JetBrains Mono', monospace" }}>{c}</div>
       ))}
       {Array.from({ length: rows }, (_, r) => (
         <div key={`row-${r}`} style={{ position: 'absolute', left: 4,
           top: LABEL_OFFSET + r * CELL_STEP + CELL / 2 - 8,
-          fontSize: 11, color: '#9CA3AF', fontFamily: 'monospace' }}>{r}</div>
+          fontSize: 11, color: '#9CA3AF', fontFamily: "'JetBrains Mono', monospace" }}>{r}</div>
       ))}
       {elements.map((el: any) => (
         <AnimatedElement key={el.id}

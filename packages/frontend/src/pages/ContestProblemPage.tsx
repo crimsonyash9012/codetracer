@@ -121,10 +121,10 @@ export function ContestProblemPage() {
     return (
       <div className="flex h-screen flex-col items-center justify-center gap-4 bg-background">
         <Lock className="h-12 w-12 text-zinc-600" />
-        <p className="font-mono text-lg text-muted-foreground">{errorMsg ?? 'Problem not available'}</p>
+        <p className="text-lg text-muted-foreground">{errorMsg ?? 'Problem not available'}</p>
         <Link
           to={`/contests/${contestId}`}
-          className="flex items-center gap-2 rounded-md bg-muted px-4 py-2 font-mono text-sm text-muted-foreground hover:bg-zinc-700"
+          className="flex items-center gap-2 rounded-md bg-muted px-4 py-2 text-sm text-muted-foreground hover:bg-accent"
         >
           <ArrowLeft className="h-4 w-4" />
           Back to Contest

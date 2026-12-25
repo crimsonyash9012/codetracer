@@ -24,6 +24,10 @@ export interface ProblemExample {
 export interface TestCase {
   input: string;
   expectedOutput: string;
+  /** Order that does not matter: whole lines only, or the items inside each line as well. */
+  match?: "rows-any-order" | "items-any-order";
+  /** Other correct answers, for problems with more than one. */
+  alsoAccepted?: string[];
 }
 
 export interface Judge0Limits {

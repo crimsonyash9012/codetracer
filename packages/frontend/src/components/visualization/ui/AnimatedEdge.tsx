@@ -75,7 +75,7 @@ export default function AnimatedEdge({
             y={my + 4}
             textAnchor="middle"
             fontSize={11}
-            fontFamily="monospace"
+            fontFamily="'JetBrains Mono', monospace"
             fontWeight={600}
             fill="#374151"
             style={{

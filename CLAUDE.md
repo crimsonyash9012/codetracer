@@ -16,7 +16,7 @@ When a task requires analyzing many files or entire directories (100KB+), use `g
 - **Database:** Prisma 7 ORM — PostgreSQL via Supabase + legacy `better-sqlite3` for `users`/`submissions`
 - **Real-time:** Socket.IO 4.8 — 3 namespaces: `/chat`, `/contests`, `/notifications`
 - **Editor:** `react-simple-code-editor` + Prism.js — C++ only (`language_id: 54`, GCC 9.2.0)
-- **External APIs:** Judge0 CE API, OpenAI (LangChain agents)
+- **External APIs:** Judge0 CE API, Groq (LangChain agents, `openai/gpt-oss-120b`)
 
 **Why Monorepo?**
 Migrated from Next.js to Vite + Express for:
@@ -110,6 +110,7 @@ packages/
 │   │   │   ├── contest-status.ts
 │   │   │   ├── contest-helpers.ts
 │   │   │   ├── judge0.ts
+│   │   │   ├── groq.ts      # Shared Groq client for both agents
 │   │   │   ├── chatbot.ts   # LangChain main agent
 │   │   │   └── visualization-agent.ts # LangChain viz agent
 │   │   └── data/
@@ -161,7 +162,7 @@ GOOGLE_CLIENT_SECRET=...
 GOOGLE_CALLBACK_URL=http://localhost:3001/api/auth/google/callback
 JUDGE0_API_URL=https://judge0-ce.p.rapidapi.com
 JUDGE0_API_KEY=...
-OPENAI_API_KEY=sk-proj-...
+GROQ_API_KEY=gsk_...
 FRONTEND_URL=http://localhost:5173
 ```
 

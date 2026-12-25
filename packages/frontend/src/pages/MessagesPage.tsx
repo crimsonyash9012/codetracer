@@ -69,7 +69,7 @@ function MessagesPageInner() {
       {/* Left panel — conversation list */}
       <div className="w-80 shrink-0 border-r border-border flex flex-col">
         <div className="border-b border-border px-4 py-3">
-          <h1 className="font-mono font-semibold text-foreground">Messages</h1>
+          <h1 className="heading font-semibold text-foreground">Messages</h1>
         </div>
         <div className="flex-1 overflow-hidden">
           <ConversationList

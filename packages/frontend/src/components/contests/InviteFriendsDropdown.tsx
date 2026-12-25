@@ -64,7 +64,7 @@ export function InviteFriendsDropdown({ contestId }: InviteFriendsDropdownProps)
     <div className="relative" ref={dropdownRef}>
       <button
         onClick={() => setIsOpen(!isOpen)}
-        className="flex items-center gap-2 rounded-md bg-muted px-4 py-2 text-sm font-medium text-foreground transition-colors hover:bg-zinc-700"
+        className="flex items-center gap-2 rounded-md bg-muted px-4 py-2 text-sm font-medium text-foreground transition-colors hover:bg-accent"
       >
         <UserPlus size={16} className="text-muted-foreground" />
         Invite Friends
@@ -93,7 +93,7 @@ export function InviteFriendsDropdown({ contestId }: InviteFriendsDropdownProps)
                           alt={friend.username}
                           className="h-6 w-6 rounded-full bg-muted"
                         />
-                        <div className={`absolute bottom-0 right-0 h-2 w-2 rounded-full border border-zinc-900 ${friend.is_online ? 'bg-primary' : 'bg-zinc-500'}`} />
+                        <div className={`absolute bottom-0 right-0 h-2 w-2 rounded-full border border-background ${friend.is_online ? 'bg-primary' : 'bg-zinc-500'}`} />
                       </div>
                       <span className="text-sm font-medium text-foreground truncate max-w-[100px]">
                         {friend.username}

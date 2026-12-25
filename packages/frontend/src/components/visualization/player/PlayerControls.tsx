@@ -124,7 +124,7 @@ export default function PlayerControls({ player, totalSteps, currentTime }: Play
         style={{
           fontSize: 12,
           color: 'hsl(var(--muted-foreground))',
-          fontFamily: 'monospace',
+          fontFamily: "'JetBrains Mono', monospace",
           whiteSpace: 'nowrap',
           flexShrink: 0,
         }}
@@ -138,7 +138,7 @@ export default function PlayerControls({ player, totalSteps, currentTime }: Play
           style={{
             fontSize: 12,
             color: 'hsl(var(--muted-foreground))',
-            fontFamily: 'monospace',
+            fontFamily: "'JetBrains Mono', monospace",
             whiteSpace: 'nowrap',
             flexShrink: 0,
             background: 'hsl(var(--muted))',

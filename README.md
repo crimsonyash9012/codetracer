@@ -11,11 +11,11 @@ A DSA practice platform with a code editor, C++ execution, AI hints, and algorit
 
 ## Tech stack
 
-React, Vite, TypeScript, Express, Socket.IO, PostgreSQL, Prisma, Judge0, and OpenAI.
+React, Vite, TypeScript, Express, Socket.IO, PostgreSQL, Prisma, Judge0, and Groq.
 
 ## Local setup
 
-Requires Node.js, npm, PostgreSQL, and credentials for Google OAuth, Judge0, and OpenAI.
+Requires Node.js, npm, PostgreSQL, and credentials for Google OAuth, Judge0, and Groq.
 
 ```bash
 git clone https://github.com/crimsonyash9012/codetracer.git

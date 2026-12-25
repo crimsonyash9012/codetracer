@@ -92,7 +92,7 @@ export function RecommendModal({ problem, onClose }: RecommendModalProps) {
 
                 {/* Header */}
                 <div className="flex items-center justify-between border-b border-border px-5 py-4">
-                    <h2 className="font-mono text-lg font-bold text-foreground">Recommend to a Friend</h2>
+                    <h2 className="heading text-lg font-bold text-foreground">Recommend to a Friend</h2>
                     <button
                         onClick={onClose}
                         className="rounded-md p-1.5 text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
@@ -114,7 +114,7 @@ export function RecommendModal({ problem, onClose }: RecommendModalProps) {
                             placeholder="Search friends..."
                             value={searchQuery}
                             onChange={e => setSearchQuery(e.target.value)}
-                            className="w-full rounded-md border border-border bg-card pl-9 pr-3 py-2 text-sm text-foreground placeholder-zinc-500 focus:border-emerald-500 focus:outline-none"
+                            className="w-full rounded-md border border-border bg-card pl-9 pr-3 py-2 text-sm text-foreground placeholder-zinc-500 focus:border-primary focus:outline-none"
                         />
                     </div>
 
@@ -128,7 +128,7 @@ export function RecommendModal({ problem, onClose }: RecommendModalProps) {
                                 No friends found.
                             </div>
                         ) : (
-                            <div className="divide-y divide-zinc-800 border-t border-border">
+                            <div className="divide-y divide-border border-t border-border">
                                 {filteredFriends.map(friend => {
                                     const isSelected = selectedFriends.has(friend.id);
                                     return (
@@ -145,7 +145,7 @@ export function RecommendModal({ problem, onClose }: RecommendModalProps) {
                                                         className="h-9 w-9 rounded-full bg-muted"
                                                     />
 
-                                                    <div className={`absolute bottom-0 right-0 h-2.5 w-2.5 rounded-full border-2 border-zinc-900 ${friend.is_online ? "bg-primary" : "bg-zinc-500"}`} />
+                                                    <div className={`absolute bottom-0 right-0 h-2.5 w-2.5 rounded-full border-2 border-background ${friend.is_online ? "bg-primary" : "bg-zinc-500"}`} />
                                                 </div>
                                                 <div className="text-left flex flex-col">
                                                     <span className="text-sm font-medium text-foreground">{friend.username}</span>
@@ -167,7 +167,7 @@ export function RecommendModal({ problem, onClose }: RecommendModalProps) {
                             onChange={e => setNote(e.target.value)}
                             placeholder="Add a note... (optional)"
                             maxLength={140}
-                            className="w-full resize-none rounded-md border border-border bg-card p-3 text-sm text-foreground placeholder-zinc-500 focus:border-emerald-500 focus:outline-none"
+                            className="w-full resize-none rounded-md border border-border bg-card p-3 text-sm text-foreground placeholder-zinc-500 focus:border-primary focus:outline-none"
                             rows={2}
                         />
                         <div className="mt-1 text-right text-xs text-muted-foreground">{note.length}/140</div>

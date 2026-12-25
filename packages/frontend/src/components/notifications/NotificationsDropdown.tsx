@@ -124,7 +124,7 @@ export function NotificationsDropdown() {
     <div className="relative" ref={dropdownRef}>
       <button
         onClick={() => setIsOpen(!isOpen)}
-        className="relative flex h-8 w-8 items-center justify-center rounded-md text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
+        className="relative flex h-8 w-8 items-center justify-center rounded-md opacity-90 transition-opacity hover:opacity-100"
       >
         <Bell size={18} />
         {unreadCount > 0 && (
@@ -135,15 +135,15 @@ export function NotificationsDropdown() {
       </button>
 
       {isOpen && (
-        <div className="absolute right-0 z-50 mt-2 flex max-h-[400px] w-80 flex-col overflow-hidden rounded-md border border-border bg-background shadow-xl sm:w-96">
+        <div className="fixed inset-x-3 top-16 z-50 flex max-h-[400px] flex-col overflow-hidden rounded-md border border-border bg-background text-foreground shadow-xl sm:absolute sm:inset-x-auto sm:right-0 sm:top-full sm:mt-2 sm:w-96">
           <div className="flex items-center justify-between border-b border-border bg-card/50 p-3">
-            <h3 className="font-mono text-sm font-semibold text-foreground">
+            <h3 className="text-sm font-semibold text-foreground">
               Notifications
             </h3>
             {unreadCount > 0 && (
               <button
                 onClick={markAllAsRead}
-                className="font-mono text-xs text-primary transition-colors hover:text-emerald-400"
+                className="text-xs text-primary transition-colors hover:text-primary"
               >
                 Mark all as read
               </button>

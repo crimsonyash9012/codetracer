@@ -73,7 +73,7 @@ export default function RecursionStack({ frames = [], returnFlash = null }: Recu
                 borderRadius: 6,
                 padding: '5px 8px',
                 fontSize: 12,
-                fontFamily: 'monospace',
+                fontFamily: "'JetBrains Mono', monospace",
                 transition: 'all 150ms ease',
               }}
             >
@@ -97,7 +97,7 @@ export default function RecursionStack({ frames = [], returnFlash = null }: Recu
           style={{
             fontSize: 11,
             color: 'hsl(var(--viz-active-text))',
-            fontFamily: 'monospace',
+            fontFamily: "'JetBrains Mono', monospace",
             padding: '3px 6px',
             background: 'hsl(var(--viz-active-bg))',
             borderRadius: 4,
